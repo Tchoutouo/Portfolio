@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>YVALTT — Recherche UX et architecture</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#101B20}a:hover{color:#53616A}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 72px 64px 88px; background: #F5F7F2; color: #101B20; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 80px">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 64px; padding-bottom: 32px; border-bottom: 1px solid #101B20">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <span style="font-size: 16px; color: #53616A">Phase 1 sur 5</span>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 56px; line-height: 1.04; letter-spacing: -0.03em; max-width: 15ch">Recherche UX et architecture de l'information</h1>
+    </div>
+    <p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: #53616A">Qui visite le portfolio, ce que chacun vient vérifier, et le chemin le plus court vers sa réponse. Profils établis à partir de votre parcours et de vos objectifs ; à confirmer par trois entretiens courts (un recruteur, un responsable technique, un chercheur).</p>
+  </div>
+
+  <!-- AUDIENCES -->
+  <div style="display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 32px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Quatre publics, quatre questions</h2>
+      <span style="font-size: 15px; color: #53616A">La page d'accueil doit répondre aux quatre en moins de dix secondes.</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+      <sc-for list="{{audiences}}" as="a" hint-placeholder-count="4">
+        <div style="background: #FFFFFF; border: 1px solid #D3DBD2; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{a.color}}; border: 1px solid #101B20; box-sizing: border-box; flex: 0 0 14px"></span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px">{{a.name}}</span></div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #53616A">{{a.visit}}</p>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid #E3E8E1"><span style="font-size: 14px; font-weight: 600">Vient vérifier</span><span style="font-size: 15px; line-height: 1.55">{{a.needs}}</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 600">Ce qui le convainc</span><span style="font-size: 15px; line-height: 1.55">{{a.proof}}</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding: 12px 14px; background: #E9EEE7; border-radius: 8px"><span style="font-size: 14px; font-weight: 600">Action attendue</span><span style="font-size: 15px; line-height: 1.5">{{a.action}}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- JOURNEYS -->
+  <div style="display: flex; flex-direction: column; gap: 28px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Parcours clés</h2>
+    <div style="display: grid; grid-template-columns: 220px repeat(4, minmax(0, 1fr)); gap: 0 12px; font-size: 14px; color: #53616A; padding-bottom: 10px; border-bottom: 1px solid #101B20">
+      <span>Public</span><span>Arrivée</span><span>Premier écran</span><span>Preuve consultée</span><span>Action</span>
+    </div>
+    <div style="display: flex; flex-direction: column; margin-top: -18px">
+      <sc-for list="{{journeys}}" as="j" hint-placeholder-count="4">
+        <div style="display: grid; grid-template-columns: 220px repeat(4, minmax(0, 1fr)); gap: 12px; align-items: center; padding: 18px 0; border-bottom: 1px solid #D3DBD2">
+          <span style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{j.color}}; border: 1px solid #101B20; box-sizing: border-box; flex: 0 0 12px"></span>{{j.who}}</span>
+          <span style="display: flex; align-items: center; gap: 12px"><span style="flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #D3DBD2; background: #FFFFFF; font-size: 15px; line-height: 1.4">{{j.s1}}</span><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#53616A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6-6 6"></path></svg></span>
+          <span style="display: flex; align-items: center; gap: 12px"><span style="flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #D3DBD2; background: #FFFFFF; font-size: 15px; line-height: 1.4">{{j.s2}}</span><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#53616A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6-6 6"></path></svg></span>
+          <span style="display: flex; align-items: center; gap: 12px"><span style="flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #D3DBD2; background: #FFFFFF; font-size: 15px; line-height: 1.4">{{j.s3}}</span><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#53616A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6-6 6"></path></svg></span>
+          <span style="padding: 12px 14px; border-radius: 8px; background: #101B20; color: #F5F7F2; font-size: 15px; line-height: 1.4; font-weight: 500">{{j.s4}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- SITEMAP -->
+  <div style="display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 32px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Plan du site</h2>
+      <span style="font-size: 15px; color: #53616A">Trois clics au maximum depuis n'importe quelle page vers le CV ou le contact.</span>
+    </div>
+    <div style="display: flex; gap: 48px; align-items: flex-start">
+      <div style="position: relative; width: 1000px; height: 568px; flex: 0 0 1000px; background: #FFFFFF; border: 1px solid #D3DBD2; border-radius: 14px">
+        <svg aria-hidden="true" width="8" height="48" viewBox="0 0 8 48" preserveAspectRatio="none" style="position: absolute; left: 496px; top: 152px; width: 8px; height: 48px; overflow: visible; fill: none; stroke: #53616A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 48"></path></svg>
+        <svg aria-hidden="true" width="720" height="8" viewBox="0 0 720 8" preserveAspectRatio="none" style="position: absolute; left: 140px; top: 196px; width: 720px; height: 8px; overflow: visible; fill: none; stroke: #53616A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 720 4"></path></svg>
+        <svg role="img" aria-label="De Accueil vers Projets" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 136px; top: 200px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #53616A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#53616A" stroke="none" style="stroke: none; fill: #53616A; fill: context-stroke"></path></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+        <svg role="img" aria-label="De Accueil vers À propos" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 496px; top: 200px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #53616A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#53616A" stroke="none" style="stroke: none; fill: #53616A; fill: context-stroke"></path></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+        <svg role="img" aria-label="De Accueil vers Contact" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 856px; top: 200px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #53616A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#53616A" stroke="none" style="stroke: none; fill: #53616A; fill: context-stroke"></path></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+        <svg role="img" aria-label="De Projets vers Étude de cas" width="8" height="95" viewBox="0 0 8 95" preserveAspectRatio="none" style="position: absolute; left: 136px; top: 344px; width: 8px; height: 95px; overflow: visible; fill: none; stroke: #53616A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#53616A" stroke="none" style="stroke: none; fill: #53616A; fill: context-stroke"></path></marker></defs><path d="M 4 0 L 4 91" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+        <div style="position: absolute; left: 320px; top: 32px; width: 360px; height: 120px; box-sizing: border-box; padding: 12px 20px; display: flex; align-items: center; justify-content: center; text-align: center; background: #C6F15B; color: #101B20; border-radius: 10px; font-size: 14px; line-height: 1.45"><span><b style="font-size: 17px">Accueil</b><br>positionnement, études de cas, compétences, recherche, parcours, contact</span></div>
+        <div style="position: absolute; left: 20px; top: 248px; width: 240px; height: 96px; box-sizing: border-box; padding: 10px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; border: 1px solid #A9B4A8; border-radius: 10px; font-size: 14px; line-height: 1.45"><span><b style="font-size: 17px">Projets</b><br>index filtrable IA, Web, Data</span></div>
+        <div style="position: absolute; left: 380px; top: 248px; width: 240px; height: 96px; box-sizing: border-box; padding: 10px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; border: 1px solid #A9B4A8; border-radius: 10px; font-size: 14px; line-height: 1.45"><span><b style="font-size: 17px">À propos</b><br>parcours, publications, CV</span></div>
+        <div style="position: absolute; left: 740px; top: 248px; width: 240px; height: 96px; box-sizing: border-box; padding: 10px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; border: 1px solid #A9B4A8; border-radius: 10px; font-size: 14px; line-height: 1.45"><span><b style="font-size: 17px">Contact</b><br>formulaire avec objet</span></div>
+        <div style="position: absolute; left: 20px; top: 440px; width: 240px; height: 96px; box-sizing: border-box; padding: 10px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #101B20; color: #F5F7F2; border-radius: 10px; font-size: 14px; line-height: 1.45"><span><b style="font-size: 17px">Étude de cas</b><br>contexte, rôle, architecture, résultats</span></div>
+        <div style="position: absolute; left: 380px; top: 456px; width: 600px; font-size: 14px; line-height: 1.55; color: #53616A">Navigation principale : Projets, À propos, Contact et thème. Sur mobile, un menu plein écran. Le pied de page répète CV, GitHub, LinkedIn et Google Scholar.</div>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 22px">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px">Décisions d'architecture</span>
+        <sc-for list="{{decisions}}" as="d" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid #D3DBD2"><span style="font-size: 16px; font-weight: 600">{{d.title}}</span><span style="font-size: 15px; line-height: 1.55; color: #53616A">{{d.text}}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIORITIES -->
+  <div style="display: flex; flex-direction: column; gap: 28px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Priorités fonctionnelles</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <sc-for list="{{priorities}}" as="p" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 14px; background: {{p.bg}}; color: {{p.fg}}; border: 1px solid {{p.bd}}">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">{{p.title}}</span><span style="font-size: 14px; opacity: 0.8">{{p.when}}</span></div>
+          <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5">
+            <sc-for list="{{p.items}}" as="it" hint-placeholder-count="5"><li>{{it}}</li></sc-for>
+          </ul>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- PRINCIPLES -->
+  <div style="display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; padding-top: 32px; border-top: 1px solid #101B20">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em; line-height: 1.1">Principes qui guident la conception</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px">
+      <sc-for list="{{principles}}" as="pr" hint-placeholder-count="6">
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 600">{{pr.title}}</span><span style="font-size: 15px; line-height: 1.6; color: #53616A">{{pr.text}}</span></div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      audiences: [
+        { name: 'Recruteur tech', color: '#C6F15B', visit: '30 à 90 secondes, souvent sur mobile depuis LinkedIn ou un e-mail de candidature.', needs: 'Le poste visé, les années d\'expérience, la stack, la ville et la disponibilité.', proof: 'Un intitulé clair, des employeurs et des résultats chiffrés, un CV à jour et lisible par un ATS.', action: 'Télécharger le CV ou transmettre le profil.' },
+        { name: 'Responsable technique', color: '#00C9D8', visit: '5 à 10 minutes, sur ordinateur, avant ou après un entretien.', needs: 'Le rôle réel sur chaque projet, la façon de raisonner, la qualité du code.', proof: 'Des études de cas avec architecture, compromis et résultats mesurés, et un lien vers le code.', action: 'Lire une étude de cas, ouvrir GitHub, proposer un échange.' },
+        { name: 'Chercheur', color: '#835CFF', visit: 'Quelques minutes, à la suite d\'une candidature en master recherche ou en doctorat.', needs: 'Les thèmes de recherche, les publications et leur statut, la rigueur de la méthode.', proof: 'Articles parus ou soumis, protocoles d\'évaluation, lien vers Google Scholar.', action: 'Lire un article et répondre à la candidature.' },
+        { name: 'Client freelance', color: '#F47721', visit: '2 à 5 minutes, souvent sur recommandation.', needs: 'Ce qui peut être livré, des missions comparables, la façon de travailler.', proof: 'Six ans de freelance, des missions ERP et fintech, un contact simple.', action: 'Décrire son projet dans le formulaire.' }
+      ],
+      journeys: [
+        { who: 'Recruteur tech', color: '#C6F15B', s1: 'Lien LinkedIn ou CV', s2: 'Accueil : intitulé, années, ville', s3: 'Parcours et chiffres clés', s4: 'Télécharger le CV' },
+        { who: 'Responsable technique', color: '#00C9D8', s1: 'GitHub ou recommandation', s2: 'Accueil : étude de cas vedette', s3: 'Étude de cas KG-Builder', s4: 'Écrire un message' },
+        { who: 'Chercheur', color: '#835CFF', s1: 'E-mail de candidature', s2: 'Accueil : raccourci Recherche', s3: 'Publications et axes', s4: 'Proposer un échange' },
+        { who: 'Client freelance', color: '#F47721', s1: 'Recommandation', s2: 'Accueil : raccourci Missions', s3: 'Projets ERP et fintech', s4: 'Formulaire, objet mission' }
+      ],
+      decisions: [
+        { title: 'Un raccourci par public dès l\'accueil', text: 'Sous le titre, trois liens mènent au CV, aux publications et aux missions : chaque public trouve sa porte sans parcourir la page.' },
+        { title: 'Les études de cas avant les compétences', text: 'Les compétences sont démontrées par les projets ; le graphe vient ensuite comme synthèse.' },
+        { title: 'Recherche intégrée à À propos', text: 'Trois articles ne justifient pas encore une page dédiée ; elle sera créée à partir de cinq.' },
+        { title: 'Contact avec objet', text: 'Le formulaire demande s\'il s\'agit d\'un poste, d\'une mission ou d\'une collaboration de recherche, pour répondre plus vite.' }
+      ],
+      priorities: [
+        { title: 'Indispensable', when: 'version 1', bg: '#101B20', fg: '#F5F7F2', bd: '#101B20', items: ['Accueil : identité, positionnement, CV en un clic', 'Études de cas : contexte, rôle, architecture, résultats', 'Index des projets filtrable', 'Publications avec leur statut', 'Formulaire de contact avec objet', 'Thèmes clair et sombre, clavier, mouvement réduit'] },
+        { title: 'Important', when: 'version 1.1', bg: '#FFFFFF', fg: '#101B20', bd: '#D3DBD2', items: ['Version anglaise complète', 'Graphe de compétences interactif (maquetté)', 'Captures et schémas d\'architecture réels', 'Aperçus de partage et métadonnées'] },
+        { title: 'Plus tard', when: 'après lancement', bg: '#E9EEE7', fg: '#101B20', bd: '#E9EEE7', items: ['Notes techniques et articles de blog', 'Scène 3D WebGL du hero', 'Démos en ligne des projets', 'Page Recherche dédiée'] }
+      ],
+      principles: [
+        { title: 'Répondre en dix secondes', text: 'Qui, quoi, quelle preuve, comment vous joindre : tout est visible sans défiler à 1440 × 900.' },
+        { title: 'La preuve avant l\'effet', text: 'Chaque projet affiche un rôle et un résultat vérifiable avant tout visuel.' },
+        { title: 'Un chemin court par public', text: 'Trois clics au plus vers le CV, une étude de cas, une publication ou le formulaire.' },
+        { title: 'Le mouvement explique', text: 'Le prisme signe la marque ; toute autre animation répond à une action du visiteur.' },
+        { title: 'Lisible partout', text: 'Contraste AA, navigation au clavier, cibles de 44 px, mise en page dès 360 px de large.' },
+        { title: 'Rien d\'inventé', text: 'Une information manquante devient un champ à compléter, jamais une donnée approximative.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

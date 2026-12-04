@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>YVALTT — Plan d'implémentation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+@keyframes yv-fade{from{opacity:0}to{opacity:1}}
+@keyframes yv-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes yv-orbit{to{transform:rotate(360deg)}}
+@keyframes yv-travel{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes yv-travel-v{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes yv-beat{0%,100%{box-shadow:0 0 0 0 rgba(198,241,91,.45)}50%{box-shadow:0 0 0 6px rgba(198,241,91,0)}}
+.yv-root{transition:background-color .3s ease, color .3s ease}
+.yv-up{animation:yv-up .8s cubic-bezier(.2,.8,.2,1) both}
+.yv-foot a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;padding-bottom:2px;transition:background-size .28s cubic-bezier(.2,.8,.2,1),color .15s}
+.yv-foot a:hover,.yv-foot a:focus-visible{background-size:100% 1.5px;color:var(--footHi,var(--fg))}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.yv-ul{text-decoration:none !important;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;padding-bottom:2px;transition:background-size .28s cubic-bezier(.2,.8,.2,1),color .15s}
+.yv-ul:hover,.yv-ul:focus-visible{background-size:100% 1.5px;color:var(--link) !important}
+.yv-navlink{transition:background-color .15s,color .15s}
+.yv-navlink:hover{color:var(--fg) !important;background:var(--navHover) !important}
+.yv-navlink[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--link)}
+.yv-lang{transition:background-color .15s,color .15s}
+.yv-lang[aria-pressed="false"]:hover{color:var(--fg) !important}
+@media (max-width:1199px){.yv-hide-md{display:none !important}}
+@media (max-width:1320px){.yv-navlink{padding:0 12px !important}}
+@media (max-width:1023px){.yv-nav-links{display:none !important}button[aria-controls="yv-menu"]{display:flex !important}}
+@media (max-width:759px){.yv-hdr{padding:12px 16px !important}.yv-lang{min-width:34px !important;padding:0 8px !important}}
+.yv-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.yv-top{position:fixed;right:24px;bottom:24px;z-index:30;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--hair);background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s linear 0s,background-color .15s,color .15s}
+.yv-top[data-show="false"]{opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility 0s linear .25s}
+.yv-top:hover{background:#C6F15B;color:#101B20;border-color:#C6F15B}
+.yv-top-ring{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg);pointer-events:none;overflow:visible}
+.yv-top-ring circle{fill:none;stroke:#F47721;stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--p, 0)) * 100)}
+@media (max-width:759px){.yv-top{right:16px;bottom:16px;width:48px;height:48px}}
+@media (prefers-reduced-motion: reduce){.yv-top,.yv-top[data-show="false"]{transition:none}}
+.yv-foot a.yv-fsoc{background-image:none;padding-bottom:0}
+.yv-fsoc:not(.yv-flogo){width:40px;height:40px;border-radius:50%;border:1px solid #2A3A40;color:#DDE3E0;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:border-color .15s,color .15s,background-color .15s}
+.yv-fsoc:not(.yv-flogo):hover{border-color:#C6F15B;color:#C6F15B;background:rgba(198,241,91,.06)}
+.yv-fchip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #2A3A40;background:rgba(245,247,242,.03);font-size:13px;font-weight:500;color:#DDE3E0}
+@media (max-width:899px){.yv-fgrid{grid-template-columns:minmax(0,1fr) !important;gap:32px !important;padding-top:44px !important}.yv-fcol{align-items:center !important;text-align:center}.yv-fleft p{margin:0 auto !important}.yv-fmid{order:-1}.yv-fbot{justify-content:center !important;text-align:center}}
+@media (prefers-reduced-motion: reduce){.yv-fsoc{transition:none}}
+.yv-qlink{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);text-decoration:none;font-size:14px;font-weight:500;transition:border-color .15s,background-color .15s,color .15s}
+.yv-qlink:hover{border-color:var(--line);background:var(--navHover);color:var(--fg)}
+.yv-qlink svg{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.yv-qlink:hover svg{transform:translateX(2px)}
+@media (prefers-reduced-motion: reduce){.yv-ul,.yv-navlink,.yv-lang,.yv-qlink,.yv-qlink svg{transition:none}}
+@media (max-width:759px){.yv-cgrid{grid-template-columns:minmax(0,1fr) !important}.yv-cname{font-size:24px !important}}
+.yv-btn{transition:background-color .12s, border-color .12s}
+.yv-primary:hover{background:#D4F77E !important}
+.yv-ht{display:flex;align-items:center;gap:24px;width:100%;align-self:stretch}
+.yv-ht>.yv-hl{flex:1 1 0;height:1px;min-width:16px}
+.yv-jump{transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .2s}
+.yv-jump:hover{transform:translateY(-3px);border-color:var(--line) !important}
+[data-motion] .yv-rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1)}
+[data-motion] .yv-rv[data-in]{opacity:1;transform:none}
+[data-motion] .yv-tlrow .yv-tlL{opacity:0;transform:translateX(-24px);transition:opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1)}
+[data-motion] .yv-tlrow .yv-tlR{opacity:0;transform:translateX(24px);transition:opacity .5s ease .08s, transform .6s cubic-bezier(.2,.8,.2,1) .08s}
+[data-motion] .yv-tlrow .yv-dot{transform:scale(.4);opacity:.5;transition:transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s}
+[data-motion] .yv-tlrow[data-in] .yv-tlL,[data-motion] .yv-tlrow[data-in] .yv-tlR{opacity:1;transform:none}
+[data-motion] .yv-tlrow[data-in] .yv-dot{transform:none;opacity:1}
+.yv-tlgrid{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);grid-template-areas:"l c r";align-items:start}
+.yv-tlL{grid-area:l;justify-self:end;width:100%;max-width:480px}
+.yv-tlC{grid-area:c;display:flex;justify-content:center;padding-top:22px}
+.yv-tlR{grid-area:r;justify-self:start;width:100%;max-width:480px}
+.yv-tick-l{position:absolute;top:30px;right:-36px;width:36px;height:1px}
+.yv-tick-r{position:absolute;top:30px;left:-36px;width:36px;height:1px}
+.yv-orbit{animation:yv-orbit 48s linear infinite}
+.yv-travel{animation:yv-travel 3.2s ease-in-out infinite}
+.yv-beat{animation:yv-beat 2.4s ease-in-out infinite}
+.yv-copy{transition:background-color .12s, border-color .12s}
+.yv-copy:hover{border-color:var(--fg) !important}
+.yv-in{transition:border-color .15s, box-shadow .15s}
+.yv-in:focus{outline:none;border-color:var(--focus) !important;box-shadow:0 0 0 3px var(--ring)}
+.yv-in::placeholder{color:var(--muted);opacity:.75}
+@keyframes yv-spin{to{transform:rotate(360deg)}}
+.yv-spinner{animation:yv-spin .8s linear infinite}
+.yv-show-sm{display:none}
+@media (max-width:1099px){
+  .yv-fgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .yv-frail{display:none !important}
+}
+@media (max-width:759px){
+  .yv-nav-links{display:none !important}
+  .yv-navgap{gap:8px !important}
+  .yv-show-sm{display:flex !important}
+  .yv-hide-sm{display:none !important}
+  .yv-stack{grid-template-columns:minmax(0,1fr) !important}
+  .yv-sec{padding-top:56px !important;padding-bottom:56px !important}
+  .yv-ht{gap:14px !important}
+  .yv-tlline{left:15px !important}
+  .yv-tlgrid{grid-template-columns:30px minmax(0,1fr);grid-template-areas:"c l" "c r";row-gap:14px}
+  .yv-tlC{justify-content:flex-start;padding-left:7px}
+  .yv-tlL,.yv-tlR{max-width:none;justify-self:stretch}
+  .yv-tick-l,.yv-tick-r{display:none}
+  .yv-tlhead{display:none !important}
+  .yv-cat-sm{display:inline-flex !important}
+  .yv-fgrid{grid-template-columns:minmax(0,1fr) !important}
+  .yv-contact{flex-direction:column !important;align-items:stretch !important}
+  .yv-link-h{display:none !important}
+  .yv-link-v{display:block !important}
+  .yv-photo{width:240px !important;height:240px !important;align-self:center}
+  .yv-form{padding:22px 18px !important}
+  .yv-ccard{padding:22px 18px !important}
+  .yv-cval{font-size:13px !important}
+}
+@media (prefers-reduced-motion: reduce){
+  .yv-up,.yv-orbit,.yv-travel,.yv-beat,.yv-spinner{animation:none}
+  .yv-root,.yv-ul,.yv-btn,.yv-jump,.yv-copy{transition:none}
+  [data-motion] .yv-rv,[data-motion] .yv-tlrow .yv-tlL,[data-motion] .yv-tlrow .yv-tlR,[data-motion] .yv-tlrow .yv-dot{opacity:1;transform:none;transition:none}
+  .yv-travel{display:none}
+}
+.dc-li{display:flex;gap:10px;font-size:15px;line-height:1.55}
+.dc-li::before{content:"";flex:0 0 6px;height:6px;margin-top:9px;border-radius:50%;background:var(--accent)}
+.dc-code{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+</style>
+</helmet>
+<div class="yv-root" style="--bg: {{t.bg}}; --surface: {{t.surface}}; --surface2: {{t.surface2}}; --fg: {{t.fg}}; --muted: {{t.muted}}; --border: {{t.border}}; --focus: {{t.focus}}; --link: {{t.link}}; --hair: {{t.hair}}; --line: {{t.line}}; --accent: {{t.accent}}; --card: {{t.card}}; --lift: {{t.lift}}; --research: {{t.research}}; --field: {{t.field}}; --ring: {{t.ring}}; --err: {{t.error}}; --navHover: {{t.navHover}}; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow-x: clip; position: relative">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden"><defs><symbol id="ct-i-copy" viewBox="0 0 24 24"><path d="M9 8h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></symbol><symbol id="ct-i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"></path></symbol><symbol id="ct-i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"></path></symbol><symbol id="ct-i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol><symbol id="ct-i-in" viewBox="0 0 24 24"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.6-1.9 3.6 0 4.1 2.3 4.1 5.3V20h-3.5v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"></path></symbol><symbol id="ct-i-mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3 6l9 7 9-7"></path></symbol><symbol id="ct-i-tel" viewBox="0 0 24 24"><path d="M5 3.5h4l2 5-2.5 1.5a11 11 0 0 0 5.5 5.5l1.5-2.5 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"></path></symbol><symbol id="ct-i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></symbol></defs></svg>
+  <section style="max-width: 1360px; margin: 0 auto; padding: 64px 40px 80px; display: flex; flex-direction: column; gap: 36px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 860px">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent)">Livraison · pour Claude Code</span>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 56px; line-height: 1.02; letter-spacing: -0.03em">Plan d'implémentation</h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.6; color: var(--muted)">Ce qu'il faut construire à partir de ces maquettes : Next.js (App Router, TypeScript), Tailwind CSS, next-intl, Motion. Le détail complet est dans le fichier IMPLEMENTATION.md fourni avec les maquettes.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="border-radius: 20px; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--lift); padding: 24px; display: flex; flex-direction: column; gap: 14px; grid-column: span 1"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; font-size: 21px">Plan du site · français</h2><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/fr · Accueil</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/fr/projets · Tous les projets</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/fr/projets/[slug] · Projet ou étude de cas</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/fr/recherche · Publications</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/fr/blog · Articles</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/fr/blog/[slug] · Article</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/fr/a-propos · Parcours, formations, contact</li></ul></div><div style="border-radius: 20px; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--lift); padding: 24px; display: flex; flex-direction: column; gap: 14px; grid-column: span 1"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; font-size: 21px">Plan du site · anglais</h2><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/en · Home</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/en/projects</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/en/projects/[slug]</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/en/research</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/en/blog</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/en/blog/[slug]</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/en/about</li></ul><p style="margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5">Chaque page déclare sa traduction (hreflang) et une adresse canonique. Le bouton FR / EN mène à la même page dans l'autre langue.</p></div><div style="border-radius: 20px; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--lift); padding: 24px; display: flex; flex-direction: column; gap: 14px; grid-column: span 1"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; font-size: 21px">Points d'entrée techniques</h2><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">POST /api/contact</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">POST /api/assistant (réponse en flux)</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/sitemap.xml · /robots.txt</li><li class="dc-code" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hair)">/og/[type]/[slug] · images de partage</li></ul></div><div style="border-radius: 20px; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--lift); padding: 24px; display: flex; flex-direction: column; gap: 14px; grid-column: span 1"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; font-size: 21px">Formulaire de contact</h2><div style="display: flex; flex-direction: column; gap: 6px"><div style="padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2)"><span style="font-weight: 600; font-size: 14.5px">Navigateur</span><span style="display: block; font-size: 13px; color: var(--muted); line-height: 1.45">Validation immédiate des champs (déjà maquettée)</span></div><span aria-hidden="true" style="align-self: center; color: var(--muted)">↓</span><div style="padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2)"><span style="font-weight: 600; font-size: 14.5px">/api/contact</span><span style="display: block; font-size: 13px; color: var(--muted); line-height: 1.45">Validation Zod, champ piège, Turnstile, 5 envois par heure et par IP</span></div><span aria-hidden="true" style="align-self: center; color: var(--muted)">↓</span><div style="padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2)"><span style="font-weight: 600; font-size: 14.5px">SMTP Gmail</span><span style="display: block; font-size: 13px; color: var(--muted); line-height: 1.45">Envoi depuis yvantchoutouo13@gmail.com</span></div><span aria-hidden="true" style="align-self: center; color: var(--muted)">↓</span><div style="padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2)"><span style="font-weight: 600; font-size: 14.5px">Deux e-mails</span><span style="display: block; font-size: 13px; color: var(--muted); line-height: 1.45">Notification à Yvan + accusé de réception au visiteur</span></div></div></div><div style="border-radius: 20px; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--lift); padding: 24px; display: flex; flex-direction: column; gap: 14px; grid-column: span 1"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; font-size: 21px">Assistant IA</h2><div style="display: flex; flex-direction: column; gap: 6px"><div style="padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2)"><span style="font-weight: 600; font-size: 14.5px">Widget</span><span style="display: block; font-size: 13px; color: var(--muted); line-height: 1.45">Avatar, 4 états, panneau de conversation</span></div><span aria-hidden="true" style="align-self: center; color: var(--muted)">↓</span><div style="padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2)"><span style="font-weight: 600; font-size: 14.5px">/api/assistant</span><span style="display: block; font-size: 13px; color: var(--muted); line-height: 1.45">Limite par visiteur, filtre des sujets</span></div><span aria-hidden="true" style="align-self: center; color: var(--muted)">↓</span><div style="padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2)"><span style="font-weight: 600; font-size: 14.5px">Index du portfolio</span><span style="display: block; font-size: 13px; color: var(--muted); line-height: 1.45">Projets, parcours, publications, services (FR/EN)</span></div><span aria-hidden="true" style="align-self: center; color: var(--muted)">↓</span><div style="padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2)"><span style="font-weight: 600; font-size: 14.5px">OpenAI</span><span style="display: block; font-size: 13px; color: var(--muted); line-height: 1.45">Réponse à partir des extraits + liens sources</span></div></div></div><div style="border-radius: 20px; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--lift); padding: 24px; display: flex; flex-direction: column; gap: 14px; grid-column: span 1"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; font-size: 21px">Variables d'environnement (.env, jamais dans Git)</h2><table style="width: 100%; border-collapse: collapse"><tr><td class="dc-code" style="padding: 6px 8px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top">CONTACT_TO</td><td style="padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted)">yvantchoutouo13@gmail.com</td></tr><tr><td class="dc-code" style="padding: 6px 8px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top">SMTP_HOST / SMTP_PORT</td><td style="padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted)">smtp.gmail.com / 465</td></tr><tr><td class="dc-code" style="padding: 6px 8px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top">SMTP_USER</td><td style="padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted)">yvantchoutouo13@gmail.com</td></tr><tr><td class="dc-code" style="padding: 6px 8px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top">SMTP_PASS</td><td style="padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted)">mot de passe d'application Gmail (à créer)</td></tr><tr><td class="dc-code" style="padding: 6px 8px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top">TURNSTILE_SITE_KEY / SECRET</td><td style="padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted)">anti-spam Cloudflare</td></tr><tr><td class="dc-code" style="padding: 6px 8px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top">OPENAI_API_KEY</td><td style="padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted)">clé dédiée au portfolio</td></tr><tr><td class="dc-code" style="padding: 6px 8px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top">OPENAI_MODEL</td><td style="padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted)">modèle choisi</td></tr><tr><td class="dc-code" style="padding: 6px 8px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top">ASSISTANT_DAILY_LIMIT</td><td style="padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted)">messages par visiteur</td></tr><tr><td class="dc-code" style="padding: 6px 8px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top">UMAMI_WEBSITE_ID</td><td style="padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted)">statistiques</td></tr><tr><td class="dc-code" style="padding: 6px 8px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top">NEXT_PUBLIC_SITE_URL</td><td style="padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted)">https://yvaltt.com</td></tr></table></div><div style="border-radius: 20px; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--lift); padding: 24px; display: flex; flex-direction: column; gap: 14px; grid-column: span 1"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; font-size: 21px">Référencement</h2><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><li class="dc-li"><span>Titre et description par page et par langue</span></li><li class="dc-li"><span>hreflang FR/EN + adresse canonique</span></li><li class="dc-li"><span>sitemap.xml et robots.txt générés</span></li><li class="dc-li"><span>Images de partage par type de page (voir le plan dédié)</span></li><li class="dc-li"><span>Données structurées : Person (LinkedIn, GitHub, Scholar), ScholarlyArticle, BlogPosting</span></li><li class="dc-li"><span>Polices et images optimisées (AVIF/WebP), objectif Lighthouse ≥ 95</span></li></ul></div><div style="border-radius: 20px; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--lift); padding: 24px; display: flex; flex-direction: column; gap: 14px; grid-column: span 1"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; font-size: 21px">Accessibilité · audit des maquettes</h2><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><li class="dc-li"><span>Contrastes du texte ≥ 4,5:1 dans les deux thèmes (texte principal 16,2:1, texte secondaire 9,6:1 sombre et 5,9:1 clair)</span></li><li class="dc-li"><span>Corrigé : le « + » orange des chiffres clés passait à 2,6:1 en thème clair, il utilise maintenant l'orange foncé (5,4:1)</span></li><li class="dc-li"><span>Graphe des compétences : ajouter la navigation au clavier entre les nœuds</span></li><li class="dc-li"><span>Fenêtres et assistant : piège de focus, Échap, retour du focus</span></li><li class="dc-li"><span>Toutes les animations s'arrêtent si l'utilisateur réduit les animations</span></li></ul></div><div style="border-radius: 20px; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--lift); padding: 24px; display: flex; flex-direction: column; gap: 14px; grid-column: span 1"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; font-size: 21px">Mesure d'audience · Umami</h2><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><li class="dc-li"><span>Auto-hébergé sur le VPS, sans cookies : pas de bandeau de consentement</span></li><li class="dc-li"><span>Événements : clic « Me contacter », envoi du formulaire, ouverture de l'assistant, téléchargement du CV, changement de langue</span></li><li class="dc-li"><span>Tableau de bord privé sur un sous-domaine (ex. stats.yvaltt.com)</span></li></ul></div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: (() => { try { return localStorage.getItem('yv-lang') === 'en' ? 'en' : 'fr'; } catch (e) { return 'fr'; } })(), theme: null, menu: false, top: false };
+  }
+  _toTop() {
+    let reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const a = document.querySelector('.yv-navwrap a'); if (a) { try { a.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  componentDidMount() {
+    this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const root = document.querySelector('.yv-root');
+    if (root && !this._reduce && 'IntersectionObserver' in window) root.setAttribute('data-motion', '');
+    this._bind();
+    this._onStore = (e) => { if (e.key === 'yv-lang' && (e.newValue === 'fr' || e.newValue === 'en') && e.newValue !== this.state.lang) this.setState({ lang: e.newValue }); };
+    window.addEventListener('storage', this._onStore);
+    this._onTopScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const b = document.querySelector('.yv-top'); if (b) b.style.setProperty('--p', Math.min(1, y / max).toFixed(3));
+      const on = y > 640; if (on !== !!this.state.top) this.setState({ top: on });
+    };
+    window.addEventListener('scroll', this._onTopScroll, { passive: true });
+    this._onTopScroll();
+    try { document.documentElement.lang = this.state.lang; } catch (e) {}
+  }
+  componentDidUpdate() { this._bind(); try { document.documentElement.lang = this.state.lang || 'fr'; } catch (e) {} }
+  componentWillUnmount() {
+    window.removeEventListener('storage', this._onStore);
+    window.removeEventListener('scroll', this._onTopScroll);
+    if (this._io) this._io.disconnect();
+  }
+  _bind() {
+    document.querySelectorAll('svg[data-ic]').forEach((svg) => {
+      const k = svg.getAttribute('data-ic'); if (!k) return;
+      let u = svg.querySelector('use');
+      if (!u) { u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); svg.appendChild(u); }
+      if (u.getAttribute('href') !== '#ct-i-' + k) u.setAttribute('href', '#ct-i-' + k);
+    });
+    if (!('IntersectionObserver' in window)) return;
+    if (!this._io) this._io = new IntersectionObserver((ents) => { ents.forEach((en) => { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); this._io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.yv-rv:not([data-obs])').forEach((el) => { el.setAttribute('data-obs', ''); this._io.observe(el); });
+  }
+  renderVals() {
+    const dark = (this.state.theme || this.props.theme || 'dark') === 'dark';
+    const t = dark
+      ? { bg: '#101B20', surface: '#132027', surface2: '#0C1519', fg: '#F5F7F2', muted: '#B5C2C4', border: '#2A3A40', focus: '#C6F15B', link: '#C6F15B', field: '#6B7C82', ring: 'rgba(198,241,91,0.25)', error: '#FF8A80',
+          hair: 'rgba(244,119,33,0.28)', line: 'rgba(244,119,33,0.7)', accent: '#F47721', card: 'linear-gradient(180deg, #15252C 0%, #0E191E 100%)', lift: '0 18px 40px rgba(0,0,0,0.35)', research: '#00C9D8', researchFg: '#101B20', researchLine: '#00C9D8' }
+      : { bg: '#F5F7F2', surface: '#FFFFFF', surface2: '#FFFFFF', fg: '#101B20', muted: '#53616A', border: '#D3DBD2', focus: '#101B20', link: '#3F5A00', field: '#8C978B', ring: 'rgba(16,27,32,0.15)', error: '#B42318',
+          hair: 'rgba(166,74,12,0.24)', line: 'rgba(166,74,12,0.6)', accent: '#A64A0C', card: 'linear-gradient(180deg, #FFFFFF 0%, #F0F3EE 100%)', lift: '0 14px 32px rgba(16,27,32,0.08)', research: '#007A84', researchFg: '#FFFFFF', researchLine: '#007A84' };
+    Object.assign(t, dark ? { navBg: 'rgba(16,27,32,0.88)', navPill: 'rgba(12,21,25,0.7)', navActive: '#1F3138', navHover: 'rgba(245,247,242,0.06)', ring: 'rgba(198,241,91,0.25)', error: '#FF8A80', field: '#6B7C82' } : { navBg: 'rgba(245,247,242,0.9)', navPill: 'rgba(255,255,255,0.7)', navActive: 'rgba(16,27,32,0.09)', navHover: 'rgba(16,27,32,0.05)', ring: 'rgba(16,27,32,0.15)', error: '#B42318', field: '#8C978B' });
+
+    const TXN = {
+      fr: { home: 'accueil', nResearch: 'Recherche', nBlog: 'Blog', fTag: 'Ingénieur logiciel et IA, basé à Hanoï. Je conçois des applications, des agents IA et des formations.', fAvail: 'Disponible immédiatement', fKicker: 'Sous le capot', fBuilt: 'Conçu et développé de A à Z avec', fStack: 'Technologies du site', fHosted: 'Bilingue FR / EN · auto-hébergé sur VPS', fFollow: 'Me retrouver', fCv: 'Télécharger le CV (PDF)', fRights: 'Tous droits réservés.', toTop: 'Revenir en haut de la page', navLabel: 'Navigation principale', nProjects: 'Projets', nServices: 'Services', nSkills: 'Compétences', nAbout: 'À propos', nContact: 'Contact', ctaNav: 'Me contacter', langLabel: 'Langue du site', toLight: 'Activer le thème clair', toDark: 'Activer le thème sombre', menu: 'Menu', close: 'Fermer',
+        cHow: 'Comment me contacter ?', cClock: 'Heure locale à Hanoï :', cCity: 'Hanoï', phone: 'Téléphone', vn: 'Vietnam', cm: 'Cameroun', copy: 'Copier', copied: 'Copié', copiedStatus: 'Copié dans le presse-papiers.', photoAlt: 'Portrait d\'Yvan Valdes Tchoutouo Tcheunjio',
+        orMsg: 'ou par message', fTitle: 'Envoyez-moi un message', fIntro1: 'Je réponds par e-mail, depuis Hanoï (UTC+7). Les champs marqués', fIntro2: 'sont obligatoires.', fName: 'Nom', fNamePh: 'Votre nom', fMail: 'E-mail', fMailPh: 'votre@email.com', fSubj: 'Sujet', fMsg: 'Message', fMsgPh: 'Parlez-moi du poste, de la mission ou de votre besoin…',
+        fOk: 'J\'accepte que mes données (nom, e-mail, message) soient traitées pour me recontacter.', fLegal: 'Responsable : Yvan Valdes Tchoutouo Tcheunjio. Finalité : réponse à votre message. Conservation : durée de l\'échange, puis suppression sous 12 mois. Droits RGPD : contact@yvaltt.com · CNIL.',
+        errName: 'Indiquez votre nom.', errMail: 'Saisissez une adresse complète, par exemple nom@entreprise.com.', errMsg: 'Écrivez au moins 10 caractères.', errOk: 'Cochez cette case pour envoyer le message.',
+        send: 'Envoyer le message', sending: 'Envoi en cours', sentTitle: 'Message envoyé', sentAgain: 'Envoyer un autre message', subjPh: 'Sélectionnez un sujet', noSubj: 'sans sujet précisé',
+        subjects: [['poste', 'Un poste'], ['dev', 'Une mission de développement logiciel'], ['ia', 'Une intégration IA ou un agent IA'], ['recherche', 'Une collaboration de recherche'], ['formation', 'Une formation en IA'], ['autre', 'Autre']],
+        errNames: { name: 'le nom', mail: 'l\'e-mail', msg: 'le message', ok: 'le consentement' },
+        errSum: (n, list) => 'Vérifiez ' + (n > 1 ? n + ' champs' : '1 champ') + ' : ' + list + '.',
+        sent: (nm, sj, ml) => 'Merci ' + nm + '. Votre message (' + sj + ') est bien parti ; la réponse arrivera à ' + ml + '.' },
+      en: { home: 'home', nResearch: 'Research', nBlog: 'Blog', fTag: 'Software and AI engineer based in Hanoi. I build applications, AI agents and training programmes.', fAvail: 'Available now', fKicker: 'Under the hood', fBuilt: 'Designed and built from scratch with', fStack: 'Site technologies', fHosted: 'Bilingual FR / EN · self-hosted on a VPS', fFollow: 'Find me', fCv: 'Download my CV (PDF)', fRights: 'All rights reserved.', toTop: 'Back to top', navLabel: 'Main navigation', nProjects: 'Projects', nServices: 'Services', nSkills: 'Skills', nAbout: 'About', nContact: 'Contact', ctaNav: 'Contact me', langLabel: 'Site language', toLight: 'Switch to light theme', toDark: 'Switch to dark theme', menu: 'Menu', close: 'Close',
+        cHow: 'How to reach me?', cClock: 'Local time in Hanoi:', cCity: 'Hanoi', phone: 'Phone', vn: 'Vietnam', cm: 'Cameroon', copy: 'Copy', copied: 'Copied', copiedStatus: 'Copied to clipboard.', photoAlt: 'Portrait of Yvan Valdes Tchoutouo Tcheunjio',
+        orMsg: 'or send a message', fTitle: 'Send me a message', fIntro1: 'I reply by email, from Hanoi (UTC+7). Fields marked', fIntro2: 'are required.', fName: 'Name', fNamePh: 'Your name', fMail: 'Email', fMailPh: 'you@email.com', fSubj: 'Subject', fMsg: 'Message', fMsgPh: 'Tell me about the role, the project or your needs…',
+        fOk: 'I agree that my data (name, email, message) may be processed so I can get back to you.', fLegal: 'Controller: Yvan Valdes Tchoutouo Tcheunjio. Purpose: replying to your message. Retention: for the duration of the exchange, then deleted within 12 months. GDPR rights: contact@yvaltt.com · CNIL.',
+        errName: 'Please enter your name.', errMail: 'Enter a full address, for example name@company.com.', errMsg: 'Write at least 10 characters.', errOk: 'Tick this box to send your message.',
+        send: 'Send message', sending: 'Sending', sentTitle: 'Message sent', sentAgain: 'Send another message', subjPh: 'Choose a subject', noSubj: 'no subject',
+        subjects: [['poste', 'A job opportunity'], ['dev', 'A software development project'], ['ia', 'An AI integration or AI agent'], ['recherche', 'A research collaboration'], ['formation', 'AI training'], ['autre', 'Other']],
+        errNames: { name: 'name', mail: 'email', msg: 'message', ok: 'consent' },
+        errSum: (n, list) => 'Please check ' + (n > 1 ? n + ' fields' : '1 field') + ': ' + list + '.',
+        sent: (nm, sj, ml) => 'Thank you ' + nm + '. Your message (' + sj + ') has been sent; the reply will go to ' + ml + '.' }
+    };
+
+    const PTX = { fr: {  }, en: {  } };
+    const LANG = this.state.lang || 'fr', EN = LANG === 'en';
+    const tx = Object.assign({}, TXN[LANG], PTX[LANG]);
+    const X = (fr, en) => EN ? en : fr;
+    const NAV_CURRENT = "", NAV_CONTACT = "Contact.dc.html#contact", NAV_HREF = {"projects": "Projects.dc.html", "services": "Home.dc.html#services", "skills": "Home.dc.html#competences", "about": "Contact.dc.html", "research": "Publications.dc.html", "blog": "Blog.dc.html"};
+    const navItems = [['projects', NAV_HREF.projects, 'nProjects'], ['skills', NAV_HREF.skills, 'nSkills'], ['services', NAV_HREF.services, 'nServices'], ['research', NAV_HREF.research, 'nResearch'], ['blog', NAV_HREF.blog, 'nBlog'], ['about', NAV_HREF.about, 'nAbout'], ['contact', NAV_CONTACT, 'nContact']];
+    const nav = navItems.map(([k, href, key]) => { const on = k === NAV_CURRENT; return { href, label: tx[key], current: on ? 'page' : 'false', fg: on ? t.fg : t.muted, mfg: on ? t.fg : t.fg, bg: on ? t.navActive : 'transparent' }; });
+    const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([code, label, title]) => { const on = code === LANG; return { code, label, title, pressed: on ? 'true' : 'false', bg: on ? '#C6F15B' : 'transparent', fg: on ? '#101B20' : t.muted, pick: () => { try { localStorage.setItem('yv-lang', code); } catch (e) {} if (this.state.lang !== code) this.setState({ lang: code }); } }; });
+    const navVals = { topShow: this.state.top ? 'true' : 'false', toTop: () => this._toTop(), nav, langs, lang: LANG, navCtaHref: NAV_CONTACT, themeAria: dark ? tx.toLight : tx.toDark, menuLabel: this.state.menu ? tx.close : tx.menu, closeMenu: () => { if (this.state.menu) this.setState({ menu: false }); } };
+    return Object.assign({
+      t, isDark: dark, isLight: !dark, tx,
+      toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }),
+      menuOpen: this.state.menu, menuExpanded: this.state.menu ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menu: !this.state.menu })
+    }, {}, navVals);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>YVALTT — Étude de cas GOO AI</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+@keyframes yv-fade{from{opacity:0}to{opacity:1}}
+@keyframes yv-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes yv-orbit{to{transform:rotate(360deg)}}
+@keyframes yv-travel{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes yv-travel-v{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes yv-beat{0%,100%{box-shadow:0 0 0 0 rgba(198,241,91,.45)}50%{box-shadow:0 0 0 6px rgba(198,241,91,0)}}
+.yv-root{transition:background-color .3s ease, color .3s ease}
+.yv-up{animation:yv-up .8s cubic-bezier(.2,.8,.2,1) both}
+.yv-foot a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;padding-bottom:2px;transition:background-size .28s cubic-bezier(.2,.8,.2,1),color .15s}
+.yv-foot a:hover,.yv-foot a:focus-visible{background-size:100% 1.5px;color:var(--footHi,var(--fg))}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.yv-ul{text-decoration:none !important;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;padding-bottom:2px;transition:background-size .28s cubic-bezier(.2,.8,.2,1),color .15s}
+.yv-ul:hover,.yv-ul:focus-visible{background-size:100% 1.5px;color:var(--link) !important}
+.yv-navlink{transition:background-color .15s,color .15s}
+.yv-navlink:hover{color:var(--fg) !important;background:var(--navHover) !important}
+.yv-navlink[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--link)}
+.yv-lang{transition:background-color .15s,color .15s}
+.yv-lang[aria-pressed="false"]:hover{color:var(--fg) !important}
+@media (max-width:1199px){.yv-hide-md{display:none !important}}
+@media (max-width:1320px){.yv-navlink{padding:0 12px !important}}
+@media (max-width:1023px){.yv-nav-links{display:none !important}button[aria-controls="yv-menu"]{display:flex !important}}
+@media (max-width:759px){.yv-hdr{padding:12px 16px !important}.yv-lang{min-width:34px !important;padding:0 8px !important}}
+.yv-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.yv-top{position:fixed;right:24px;bottom:24px;z-index:30;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--hair);background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s linear 0s,background-color .15s,color .15s}
+.yv-top[data-show="false"]{opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility 0s linear .25s}
+.yv-top:hover{background:#C6F15B;color:#101B20;border-color:#C6F15B}
+.yv-top-ring{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg);pointer-events:none;overflow:visible}
+.yv-top-ring circle{fill:none;stroke:#F47721;stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--p, 0)) * 100)}
+@media (max-width:759px){.yv-top{right:16px;bottom:16px;width:48px;height:48px}}
+@media (prefers-reduced-motion: reduce){.yv-top,.yv-top[data-show="false"]{transition:none}}
+.yv-foot a.yv-fsoc{background-image:none;padding-bottom:0}
+.yv-fsoc:not(.yv-flogo){width:40px;height:40px;border-radius:50%;border:1px solid #2A3A40;color:#DDE3E0;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:border-color .15s,color .15s,background-color .15s}
+.yv-fsoc:not(.yv-flogo):hover{border-color:#C6F15B;color:#C6F15B;background:rgba(198,241,91,.06)}
+.yv-fchip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #2A3A40;background:rgba(245,247,242,.03);font-size:13px;font-weight:500;color:#DDE3E0}
+@media (max-width:899px){.yv-fgrid{grid-template-columns:minmax(0,1fr) !important;gap:32px !important;padding-top:44px !important}.yv-fcol{align-items:center !important;text-align:center}.yv-fleft p{margin:0 auto !important}.yv-fmid{order:-1}.yv-fbot{justify-content:center !important;text-align:center}}
+@media (prefers-reduced-motion: reduce){.yv-fsoc{transition:none}}
+.yv-qlink{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);text-decoration:none;font-size:14px;font-weight:500;transition:border-color .15s,background-color .15s,color .15s}
+.yv-qlink:hover{border-color:var(--line);background:var(--navHover);color:var(--fg)}
+.yv-qlink svg{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.yv-qlink:hover svg{transform:translateX(2px)}
+@media (prefers-reduced-motion: reduce){.yv-ul,.yv-navlink,.yv-lang,.yv-qlink,.yv-qlink svg{transition:none}}
+@media (max-width:759px){.yv-cgrid{grid-template-columns:minmax(0,1fr) !important}.yv-cname{font-size:24px !important}}
+.yv-btn{transition:background-color .12s, border-color .12s}
+.yv-primary:hover{background:#D4F77E !important}
+.yv-ht{display:flex;align-items:center;gap:24px;width:100%;align-self:stretch}
+.yv-ht>.yv-hl{flex:1 1 0;height:1px;min-width:16px}
+.yv-jump{transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .2s}
+.yv-jump:hover{transform:translateY(-3px);border-color:var(--line) !important}
+[data-motion] .yv-rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1)}
+[data-motion] .yv-rv[data-in]{opacity:1;transform:none}
+[data-motion] .yv-tlrow .yv-tlL{opacity:0;transform:translateX(-24px);transition:opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1)}
+[data-motion] .yv-tlrow .yv-tlR{opacity:0;transform:translateX(24px);transition:opacity .5s ease .08s, transform .6s cubic-bezier(.2,.8,.2,1) .08s}
+[data-motion] .yv-tlrow .yv-dot{transform:scale(.4);opacity:.5;transition:transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s}
+[data-motion] .yv-tlrow[data-in] .yv-tlL,[data-motion] .yv-tlrow[data-in] .yv-tlR{opacity:1;transform:none}
+[data-motion] .yv-tlrow[data-in] .yv-dot{transform:none;opacity:1}
+.yv-tlgrid{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);grid-template-areas:"l c r";align-items:start}
+.yv-tlL{grid-area:l;justify-self:end;width:100%;max-width:480px}
+.yv-tlC{grid-area:c;display:flex;justify-content:center;padding-top:22px}
+.yv-tlR{grid-area:r;justify-self:start;width:100%;max-width:480px}
+.yv-tick-l{position:absolute;top:30px;right:-36px;width:36px;height:1px}
+.yv-tick-r{position:absolute;top:30px;left:-36px;width:36px;height:1px}
+.yv-orbit{animation:yv-orbit 48s linear infinite}
+.yv-travel{animation:yv-travel 3.2s ease-in-out infinite}
+.yv-beat{animation:yv-beat 2.4s ease-in-out infinite}
+.yv-copy{transition:background-color .12s, border-color .12s}
+.yv-copy:hover{border-color:var(--fg) !important}
+.yv-in{transition:border-color .15s, box-shadow .15s}
+.yv-in:focus{outline:none;border-color:var(--focus) !important;box-shadow:0 0 0 3px var(--ring)}
+.yv-in::placeholder{color:var(--muted);opacity:.75}
+@keyframes yv-spin{to{transform:rotate(360deg)}}
+.yv-spinner{animation:yv-spin .8s linear infinite}
+.yv-show-sm{display:none}
+@media (max-width:1099px){
+  .yv-fgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .yv-frail{display:none !important}
+}
+@media (max-width:759px){
+  .yv-nav-links{display:none !important}
+  .yv-navgap{gap:8px !important}
+  .yv-show-sm{display:flex !important}
+  .yv-hide-sm{display:none !important}
+  .yv-stack{grid-template-columns:minmax(0,1fr) !important}
+  .yv-sec{padding-top:56px !important;padding-bottom:56px !important}
+  .yv-ht{gap:14px !important}
+  .yv-tlline{left:15px !important}
+  .yv-tlgrid{grid-template-columns:30px minmax(0,1fr);grid-template-areas:"c l" "c r";row-gap:14px}
+  .yv-tlC{justify-content:flex-start;padding-left:7px}
+  .yv-tlL,.yv-tlR{max-width:none;justify-self:stretch}
+  .yv-tick-l,.yv-tick-r{display:none}
+  .yv-tlhead{display:none !important}
+  .yv-cat-sm{display:inline-flex !important}
+  .yv-fgrid{grid-template-columns:minmax(0,1fr) !important}
+  .yv-contact{flex-direction:column !important;align-items:stretch !important}
+  .yv-link-h{display:none !important}
+  .yv-link-v{display:block !important}
+  .yv-photo{width:240px !important;height:240px !important;align-self:center}
+  .yv-form{padding:22px 18px !important}
+  .yv-ccard{padding:22px 18px !important}
+  .yv-cval{font-size:13px !important}
+}
+@media (prefers-reduced-motion: reduce){
+  .yv-up,.yv-orbit,.yv-travel,.yv-beat,.yv-spinner{animation:none}
+  .yv-root,.yv-ul,.yv-btn,.yv-jump,.yv-copy{transition:none}
+  [data-motion] .yv-rv,[data-motion] .yv-tlrow .yv-tlL,[data-motion] .yv-tlrow .yv-tlR,[data-motion] .yv-tlrow .yv-dot{opacity:1;transform:none;transition:none}
+  .yv-travel{display:none}
+}
+.cs-cover{aspect-ratio:21 / 9;border-radius:20px;background:#0C1519;border:1px solid #2A3A40;position:relative;overflow:hidden}
+.cs-cover-solv{background-image:url(/_blob/1adb9c46d92c5b6182102ab86859fac9);background-size:cover;background-position:center top}
+.cs-chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:500}
+.cs-arch-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.cs-node{flex:1 1 150px;max-width:230px;min-width:0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);display:flex;flex-direction:column;gap:4px;text-align:center}
+.cs-node[data-tone="ai"]{border-color:#C6F15B}
+.cs-node[data-tone="data"]{border-color:#00C9D8}
+.cs-node[data-tone="app"]{border-color:#F47721}
+.cs-down{display:flex;justify-content:center;color:var(--muted)}
+.cs-next:hover .cs-next-t,.cs-next:focus-visible .cs-next-t{background-size:100% 3px}
+.cs-next-t{background-image:linear-gradient(#F47721,#F47721);background-repeat:no-repeat;background-position:0 100%;background-size:0% 3px;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:759px){.cs-cover{aspect-ratio:4 / 3}.cs-node{flex-basis:100%;max-width:none}}
+</style>
+</helmet>
+<div class="yv-root" style="--bg: {{t.bg}}; --surface: {{t.surface}}; --surface2: {{t.surface2}}; --fg: {{t.fg}}; --muted: {{t.muted}}; --border: {{t.border}}; --focus: {{t.focus}}; --link: {{t.link}}; --hair: {{t.hair}}; --line: {{t.line}}; --accent: {{t.accent}}; --card: {{t.card}}; --lift: {{t.lift}}; --research: {{t.research}}; --field: {{t.field}}; --ring: {{t.ring}}; --err: {{t.error}}; --navHover: {{t.navHover}}; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow-x: clip; position: relative">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden"><defs><symbol id="ct-i-copy" viewBox="0 0 24 24"><path d="M9 8h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></symbol><symbol id="ct-i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"></path></symbol><symbol id="ct-i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"></path></symbol><symbol id="ct-i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol><symbol id="ct-i-in" viewBox="0 0 24 24"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.6-1.9 3.6 0 4.1 2.3 4.1 5.3V20h-3.5v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"></path></symbol><symbol id="ct-i-mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3 6l9 7 9-7"></path></symbol><symbol id="ct-i-tel" viewBox="0 0 24 24"><path d="M5 3.5h4l2 5-2.5 1.5a11 11 0 0 0 5.5 5.5l1.5-2.5 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"></path></symbol><symbol id="ct-i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></symbol></defs></svg>
+  <!-- HEADER -->
+  <div class="yv-navwrap" style="position: sticky; top: 0; z-index: 25; background: {{t.navBg}}; border-bottom: 1px solid var(--hair); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px)">
+  <header class="yv-hdr" style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 16px">
+    <a href="Home.dc.html" aria-label="YVALTT, {{tx.home}}" style="flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-decoration: none">
+      <svg width="26" height="32" viewBox="0 0 160 195" aria-hidden="true"><polygon points="0,0 48,58 78,90 78,133 25,190 48,100" fill="#A3D900"></polygon><polygon points="0,0 75,0 48,58" fill="#C6F15B"></polygon><polygon points="75,0 156,0 105,50 130,80 78,90 48,58" fill="#F47721"></polygon><polygon points="78,90 130,80 130,125 78,160" fill="#E85D24"></polygon><polygon points="110,50 117,43 125,51 118,60" fill="#C6F15B"></polygon></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.01em">YVALTT</span>
+    </a>
+    <nav class="yv-nav-links" aria-label="{{tx.navLabel}}" style="margin: 0 auto; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; border: 1px solid var(--hair); background: {{t.navPill}}">
+      <sc-for list="{{nav}}" as="nv" hint-placeholder-count="5">
+        <a href="{{nv.href}}" class="yv-navlink" aria-current="{{nv.current}}" style="height: 36px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; white-space: nowrap; text-decoration: none; color: {{nv.fg}}; background: {{nv.bg}}">{{nv.label}}</a>
+      </sc-for>
+    </nav>
+    <div class="yv-navgap" style="flex: 0 0 auto; margin-left: auto; display: flex; align-items: center; gap: 8px">
+      <div role="group" aria-label="{{tx.langLabel}}" style="display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--border)">
+        <sc-for list="{{langs}}" as="lg" hint-placeholder-count="2">
+          <button type="button" class="yv-lang" onClick="{{lg.pick}}" aria-pressed="{{lg.pressed}}" aria-label="{{lg.title}}" lang="{{lg.code}}" style="height: 34px; min-width: 42px; padding: 0 10px; border-radius: 999px; border: none; background: {{lg.bg}}; color: {{lg.fg}}; font: 700 12px Inter, sans-serif; letter-spacing: 0.08em; cursor: pointer">{{lg.label}}</button>
+        </sc-for>
+      </div>
+      <button type="button" class="yv-btn" onClick="{{toggleTheme}}" aria-label="{{themeAria}}" style="width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+      </button>
+      <a href="{{navCtaHref}}" class="yv-btn yv-primary yv-hide-md" style="height: 42px; padding: 0 18px; border-radius: 999px; background: #C6F15B; color: #101B20; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; --focus: #C6F15B">{{tx.ctaNav}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <button type="button" class="yv-show-sm yv-btn" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" aria-controls="yv-menu" style="height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--fg); background: transparent; color: var(--fg); font: 500 15px Inter, sans-serif; align-items: center; cursor: pointer">{{menuLabel}}</button>
+    </div>
+  </header>
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+    <nav id="yv-menu" aria-label="Menu" style="position: absolute; left: 0; right: 0; top: 100%; z-index: 24; max-height: calc(100vh - 67px); overflow-y: auto; box-sizing: border-box; background: var(--bg); border-bottom: 1px solid var(--hair); padding: 4px 16px 20px; display: flex; flex-direction: column">
+      <sc-for list="{{nav}}" as="nv" hint-placeholder-count="5">
+        <a href="{{nv.href}}" aria-current="{{nv.current}}" onClick="{{closeMenu}}" style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; padding: 14px 0; border-bottom: 1px solid var(--hair); text-decoration: none; display: flex; align-items: center; justify-content: space-between; color: {{nv.mfg}}">{{nv.label}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </sc-for>
+      <a href="{{navCtaHref}}" onClick="{{closeMenu}}" class="yv-btn yv-primary" style="margin-top: 18px; height: 52px; border-radius: 999px; background: #C6F15B; color: #101B20; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none; --focus: #C6F15B">{{tx.ctaNav}}</a>
+    </nav>
+  </sc-if>
+  </div>
+
+  <!-- CASE STUDY -->
+  <section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 36px; display: flex; flex-direction: column; gap: 22px">
+    <nav aria-label="{{tx.crumb}}" style="font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px"><a href="Projects.dc.html" class="yv-ul">{{tx.nProjects}}</a><span aria-hidden="true">/</span><span aria-current="page" style="color: var(--fg)">{{cs.title}}</span></nav>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <span class="cs-chip" style="color: var(--accent)">{{cs.kind}}</span>
+      <sc-if value="{{cs.team}}" hint-placeholder-val="{{ false }}"><span class="cs-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" data-ic="user"></svg>{{tx.team}}</span></sc-if>
+      <sc-if value="{{cs.hasRibbon}}" hint-placeholder-val="{{ false }}"><span class="cs-chip" style="background: #C6F15B; color: #101B20; border-color: #C6F15B">{{cs.ribbon}}</span></sc-if>
+    </div>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(44px, 6vw, 84px); line-height: 1; letter-spacing: -0.035em">{{cs.title}}</h1>
+    <p style="margin: 0; max-width: 34em; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.5; color: var(--muted)">{{cs.lede}}</p>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 64px">
+    <div class="{{cs.coverCls}}">
+      <sc-if value="{{cs.motif}}" hint-placeholder-val="{{ true }}"><svg style="position: absolute; inset: 0; width: 100%; height: 100%" viewBox="0 0 1150 490" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#B5C2C4" stroke-width="1.2" opacity="0.35"><line x1="220" y1="150" x2="440" y2="250"></line><line x1="440" y1="250" x2="640" y2="130"></line><line x1="440" y1="250" x2="560" y2="390"></line><line x1="640" y1="130" x2="800" y2="290"></line><line x1="560" y1="390" x2="800" y2="290"></line><line x1="220" y1="150" x2="260" y2="370"></line><line x1="260" y1="370" x2="440" y2="250"></line><line x1="800" y1="290" x2="930" y2="170"></line></g><g stroke="#C6F15B" stroke-width="2.5"><line x1="440" y1="250" x2="640" y2="130"></line><line x1="440" y1="250" x2="560" y2="390"></line></g><circle cx="220" cy="150" r="10" fill="#00C9D8"></circle><circle cx="440" cy="250" r="26" fill="#C6F15B"></circle><circle cx="640" cy="130" r="14" fill="#F47721"></circle><circle cx="560" cy="390" r="12" fill="#00C9D8"></circle><circle cx="800" cy="290" r="15" fill="#835CFF"></circle><circle cx="260" cy="370" r="9" fill="#00C9D8"></circle><circle cx="930" cy="170" r="10" fill="#00C9D8"></circle></svg></sc-if>
+      <sc-if value="{{cs.motif}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 20px; bottom: 16px; font-size: 14px; color: #B5C2C4">{{tx.shot}}</span></sc-if>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 104px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
+    <aside aria-label="{{tx.facts}}" style="flex: 1 1 260px; min-width: 0; max-width: 340px; position: sticky; top: 96px">
+      <dl style="margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--fg)">
+        <sc-for list="{{cs.facts}}" as="f" hint-placeholder-count="5">
+          <div style="padding: 15px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 13px; color: var(--muted)">{{f.k}}</dt><dd style="margin: 0; font-size: {{f.size}}; font-weight: {{f.weight}}; line-height: 1.45; font-family: {{f.font}}">{{f.v}}</dd></div>
+        </sc-for>
+        <div style="padding: 16px 0; display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{cs.links}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" target="{{l.target}}" rel="noopener" class="yv-qlink" style="color: var(--link)">{{l.label}}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-for>
+        </div>
+      </dl>
+    </aside>
+
+    <article style="flex: 999 1 560px; min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em">{{tx.hContext}}</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--muted)">{{cs.context}}</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em">{{tx.hProblem}}</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--muted)">{{cs.problem}}</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em">{{tx.hArch}}</h2>
+        <figure style="margin: 0; padding: 24px; border-radius: 20px; border: 1px solid var(--hair); background: var(--card); display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{cs.arch}}" as="row" hint-placeholder-count="3">
+            <sc-if value="{{row.notFirst}}" hint-placeholder-val="{{ true }}"><div class="cs-down" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v17M3 13l6 6 6-6"></path></svg></div></sc-if>
+            <div class="cs-arch-row"><sc-for list="{{row.nodes}}" as="nd" hint-placeholder-count="3"><div class="cs-node" data-tone="{{nd.tone}}"><span style="font-weight: 600; font-size: 15px">{{nd.label}}</span><span style="font-size: 13px; color: var(--muted); line-height: 1.4">{{nd.sub}}</span></div></sc-for></div>
+          </sc-for>
+          <figcaption style="margin-top: 6px; font-size: 13px; color: var(--muted); text-align: center">{{cs.archNote}}</figcaption>
+        </figure>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em">{{tx.hSteps}}</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+          <sc-for list="{{cs.steps}}" as="s" hint-placeholder-count="5">
+            <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--border)">
+              <span style="width: 36px; height: 36px; border-radius: 50%; background: {{s.dot}}; color: {{s.ink}}; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; border: 1.5px solid {{s.ring}}; box-sizing: border-box">{{s.n}}</span>
+              <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 600">{{s.title}}</span><span style="font-size: 16px; line-height: 1.6; color: var(--muted)">{{s.text}}</span></span>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em">{{tx.hResults}}</h2>
+        <div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.03em; color: var(--accent)">{{cs.metric}}</span><span style="font-size: 16px; color: var(--muted)">{{cs.metricLabel}}</span></div>
+        <p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--muted)">{{cs.results}}</p>
+        <sc-if value="{{cs.hasTable}}" hint-placeholder-val="{{ false }}">
+          <div style="overflow-x: auto"><table style="width: 100%; min-width: 320px; border-collapse: collapse; font-size: 16px">
+            <caption style="text-align: left; font-size: 14px; color: var(--muted); padding-bottom: 10px">{{cs.tableCap}}</caption>
+            <thead><tr><th scope="col" style="text-align: left; font-weight: 500; color: var(--muted); font-size: 14px; padding: 12px 0; border-bottom: 1px solid var(--fg)">{{tx.model}}</th><th scope="col" style="text-align: right; font-weight: 500; color: var(--muted); font-size: 14px; padding: 12px 0; border-bottom: 1px solid var(--fg)">F1</th></tr></thead>
+            <tbody><sc-for list="{{cs.table}}" as="r" hint-placeholder-count="3"><tr><th scope="row" style="text-align: left; font-weight: 400; padding: 16px 0; border-bottom: 1px solid var(--border)">{{r.m}}</th><td style="padding: 16px 0; border-bottom: 1px solid var(--border); text-align: right; color: var(--muted)">{{r.v}}</td></tr></sc-for></tbody>
+          </table></div>
+        </sc-if>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em">{{tx.hLearn}}</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--muted)">{{cs.learn}}</p>
+      </div>
+    </article>
+  </section>
+
+  <section style="border-top: 1px solid var(--hair)">
+    <a href="{{cs.nextHref}}" class="cs-next" style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; text-decoration: none; color: var(--fg)">
+      <span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; color: var(--muted)">{{tx.nextCase}}</span><span class="cs-next-t" style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 44px); letter-spacing: -0.025em; padding-bottom: 4px">{{cs.nextTitle}}</span></span>
+      <span style="width: 64px; height: 64px; border-radius: 50%; background: #C6F15B; color: #101B20; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+    </a>
+  </section>
+
+  <footer class="yv-foot" style="background: #0C1519; color: #B5C2C4; border-top: 1px solid #2A3A40; --focus: #C6F15B; --footHi: #F5F7F2">
+    <div class="yv-fgrid" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 40px; align-items: start">
+      <div class="yv-fcol yv-fleft" style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+        <a href="Home.dc.html" class="yv-fsoc yv-flogo" aria-label="YVALTT, {{tx.home}}" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #F5F7F2"><svg width="26" height="32" viewBox="0 0 160 195" aria-hidden="true"><polygon points="0,0 48,58 78,90 78,133 25,190 48,100" fill="#A3D900"></polygon><polygon points="0,0 75,0 48,58" fill="#C6F15B"></polygon><polygon points="75,0 156,0 105,50 130,80 78,90 48,58" fill="#F47721"></polygon><polygon points="78,90 130,80 130,125 78,160" fill="#E85D24"></polygon><polygon points="110,50 117,43 125,51 118,60" fill="#C6F15B"></polygon></svg><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.01em">YVALTT</span></a>
+        <p style="margin: 0; max-width: 30ch; font-size: 14px; line-height: 1.6">{{tx.fTag}}</p>
+        <span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid #2A3A40; font-size: 12.5px; color: #DDE3E0"><span class="yv-beat" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #C6F15B"></span>{{tx.fAvail}}</span>
+      </div>
+      <div class="yv-fcol yv-fmid" style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F47721">{{tx.fKicker}}</span>
+        <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 18px; color: #F5F7F2">{{tx.fBuilt}}</p>
+        <ul aria-label="{{tx.fStack}}" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 440px">
+          <li class="yv-fchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#F5F7F2" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"></path></svg>Next.js</li><li class="yv-fchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#61DAFB" aria-hidden="true"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"></path></svg>React</li><li class="yv-fchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#4F9BE8" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"></path></svg>TypeScript</li><li class="yv-fchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#38BDF8" aria-hidden="true"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"></path></svg>Tailwind CSS</li><li class="yv-fchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#2496ED" aria-hidden="true"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"></path></svg>Docker</li>
+        </ul>
+        <span style="font-size: 12.5px; color: #8A999D">{{tx.fHosted}}</span>
+      </div>
+      <div class="yv-fcol yv-fright" style="display: flex; flex-direction: column; align-items: flex-end; gap: 14px">
+        <span style="font-size: 13px; color: #8A999D">{{tx.fFollow}}</span>
+        <div style="display: flex; gap: 8px">
+          <a href="https://www.linkedin.com/in/valdes-tchoutouo-337b861b0/" target="_blank" rel="noopener" class="yv-fsoc" aria-label="LinkedIn" title="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.6-1.9 3.6 0 4.1 2.3 4.1 5.3V20h-3.5v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"></path></svg></a><a href="https://github.com/Tchoutouo" target="_blank" rel="noopener" class="yv-fsoc" aria-label="GitHub" title="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a href="#" target="_blank" rel="noopener" class="yv-fsoc" aria-label="Google Scholar" title="Google Scholar"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></svg></a><a href="mailto:contact@yvaltt.com" class="yv-fsoc" aria-label="contact@yvaltt.com" title="contact@yvaltt.com"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h18v13H3zM3 6l9 7 9-7"></path></svg></a>
+        </div>
+        <a href="#" style="font-size: 14px; font-weight: 500; color: #C6F15B">{{tx.fCv}}</a>
+      </div>
+    </div>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+      <div class="yv-fbot" style="padding: 18px 0 28px; border-top: 1px solid #1E2C32; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: #8A999D">
+        <span>© 2026 Yvan Tchoutouo · YVALTT</span>
+        <span>{{tx.fRights}}</span>
+      </div>
+    </div>
+  </footer>
+  <button type="button" class="yv-top" data-show="{{topShow}}" onClick="{{toTop}}" aria-label="{{tx.toTop}}" title="{{tx.toTop}}">
+    <svg class="yv-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" pathLength="100"></circle></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":3560}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: (() => { try { return localStorage.getItem('yv-lang') === 'en' ? 'en' : 'fr'; } catch (e) { return 'fr'; } })(), theme: null, menu: false, top: false };
+  }
+  _toTop() {
+    let reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const a = document.querySelector('.yv-navwrap a'); if (a) { try { a.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  componentDidMount() {
+    this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const root = document.querySelector('.yv-root');
+    if (root && !this._reduce && 'IntersectionObserver' in window) root.setAttribute('data-motion', '');
+    this._bind();
+    this._onStore = (e) => { if (e.key === 'yv-lang' && (e.newValue === 'fr' || e.newValue === 'en') && e.newValue !== this.state.lang) this.setState({ lang: e.newValue }); };
+    window.addEventListener('storage', this._onStore);
+    this._onTopScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const b = document.querySelector('.yv-top'); if (b) b.style.setProperty('--p', Math.min(1, y / max).toFixed(3));
+      const on = y > 640; if (on !== !!this.state.top) this.setState({ top: on });
+    };
+    window.addEventListener('scroll', this._onTopScroll, { passive: true });
+    this._onTopScroll();
+    try { document.documentElement.lang = this.state.lang; } catch (e) {}
+  }
+  componentDidUpdate() { this._bind(); try { document.documentElement.lang = this.state.lang || 'fr'; } catch (e) {} }
+  componentWillUnmount() {
+    window.removeEventListener('storage', this._onStore);
+    window.removeEventListener('scroll', this._onTopScroll);
+    if (this._io) this._io.disconnect();
+  }
+  _bind() {
+    document.querySelectorAll('svg[data-ic]').forEach((svg) => {
+      const k = svg.getAttribute('data-ic'); if (!k) return;
+      let u = svg.querySelector('use');
+      if (!u) { u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); svg.appendChild(u); }
+      if (u.getAttribute('href') !== '#ct-i-' + k) u.setAttribute('href', '#ct-i-' + k);
+    });
+    if (!('IntersectionObserver' in window)) return;
+    if (!this._io) this._io = new IntersectionObserver((ents) => { ents.forEach((en) => { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); this._io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.yv-rv:not([data-obs])').forEach((el) => { el.setAttribute('data-obs', ''); this._io.observe(el); });
+  }
+  renderVals() {
+    const dark = (this.state.theme || this.props.theme || 'dark') === 'dark';
+    const t = dark
+      ? { bg: '#101B20', surface: '#132027', surface2: '#0C1519', fg: '#F5F7F2', muted: '#B5C2C4', border: '#2A3A40', focus: '#C6F15B', link: '#C6F15B', field: '#6B7C82', ring: 'rgba(198,241,91,0.25)', error: '#FF8A80',
+          hair: 'rgba(244,119,33,0.28)', line: 'rgba(244,119,33,0.7)', accent: '#F47721', card: 'linear-gradient(180deg, #15252C 0%, #0E191E 100%)', lift: '0 18px 40px rgba(0,0,0,0.35)', research: '#00C9D8', researchFg: '#101B20', researchLine: '#00C9D8' }
+      : { bg: '#F5F7F2', surface: '#FFFFFF', surface2: '#FFFFFF', fg: '#101B20', muted: '#53616A', border: '#D3DBD2', focus: '#101B20', link: '#3F5A00', field: '#8C978B', ring: 'rgba(16,27,32,0.15)', error: '#B42318',
+          hair: 'rgba(166,74,12,0.24)', line: 'rgba(166,74,12,0.6)', accent: '#A64A0C', card: 'linear-gradient(180deg, #FFFFFF 0%, #F0F3EE 100%)', lift: '0 14px 32px rgba(16,27,32,0.08)', research: '#007A84', researchFg: '#FFFFFF', researchLine: '#007A84' };
+    Object.assign(t, dark ? { navBg: 'rgba(16,27,32,0.88)', navPill: 'rgba(12,21,25,0.7)', navActive: '#1F3138', navHover: 'rgba(245,247,242,0.06)', ring: 'rgba(198,241,91,0.25)', error: '#FF8A80', field: '#6B7C82' } : { navBg: 'rgba(245,247,242,0.9)', navPill: 'rgba(255,255,255,0.7)', navActive: 'rgba(16,27,32,0.09)', navHover: 'rgba(16,27,32,0.05)', ring: 'rgba(16,27,32,0.15)', error: '#B42318', field: '#8C978B' });
+
+    const TXN = {
+      fr: { home: 'accueil', nResearch: 'Recherche', nBlog: 'Blog', fTag: 'Ingénieur logiciel et IA, basé à Hanoï. Je conçois des applications, des agents IA et des formations.', fAvail: 'Disponible immédiatement', fKicker: 'Sous le capot', fBuilt: 'Conçu et développé de A à Z avec', fStack: 'Technologies du site', fHosted: 'Bilingue FR / EN · auto-hébergé sur VPS', fFollow: 'Me retrouver', fCv: 'Télécharger le CV (PDF)', fRights: 'Tous droits réservés.', toTop: 'Revenir en haut de la page', navLabel: 'Navigation principale', nProjects: 'Projets', nServices: 'Services', nSkills: 'Compétences', nAbout: 'À propos', nContact: 'Contact', ctaNav: 'Me contacter', langLabel: 'Langue du site', toLight: 'Activer le thème clair', toDark: 'Activer le thème sombre', menu: 'Menu', close: 'Fermer',
+        cHow: 'Comment me contacter ?', cClock: 'Heure locale à Hanoï :', cCity: 'Hanoï', phone: 'Téléphone', vn: 'Vietnam', cm: 'Cameroun', copy: 'Copier', copied: 'Copié', copiedStatus: 'Copié dans le presse-papiers.', photoAlt: 'Portrait d\'Yvan Valdes Tchoutouo Tcheunjio',
+        orMsg: 'ou par message', fTitle: 'Envoyez-moi un message', fIntro1: 'Je réponds par e-mail, depuis Hanoï (UTC+7). Les champs marqués', fIntro2: 'sont obligatoires.', fName: 'Nom', fNamePh: 'Votre nom', fMail: 'E-mail', fMailPh: 'votre@email.com', fSubj: 'Sujet', fMsg: 'Message', fMsgPh: 'Parlez-moi du poste, de la mission ou de votre besoin…',
+        fOk: 'J\'accepte que mes données (nom, e-mail, message) soient traitées pour me recontacter.', fLegal: 'Responsable : Yvan Valdes Tchoutouo Tcheunjio. Finalité : réponse à votre message. Conservation : durée de l\'échange, puis suppression sous 12 mois. Droits RGPD : contact@yvaltt.com · CNIL.',
+        errName: 'Indiquez votre nom.', errMail: 'Saisissez une adresse complète, par exemple nom@entreprise.com.', errMsg: 'Écrivez au moins 10 caractères.', errOk: 'Cochez cette case pour envoyer le message.',
+        send: 'Envoyer le message', sending: 'Envoi en cours', sentTitle: 'Message envoyé', sentAgain: 'Envoyer un autre message', subjPh: 'Sélectionnez un sujet', noSubj: 'sans sujet précisé',
+        subjects: [['poste', 'Un poste'], ['dev', 'Une mission de développement logiciel'], ['ia', 'Une intégration IA ou un agent IA'], ['recherche', 'Une collaboration de recherche'], ['formation', 'Une formation en IA'], ['autre', 'Autre']],
+        errNames: { name: 'le nom', mail: 'l\'e-mail', msg: 'le message', ok: 'le consentement' },
+        errSum: (n, list) => 'Vérifiez ' + (n > 1 ? n + ' champs' : '1 champ') + ' : ' + list + '.',
+        sent: (nm, sj, ml) => 'Merci ' + nm + '. Votre message (' + sj + ') est bien parti ; la réponse arrivera à ' + ml + '.' },
+      en: { home: 'home', nResearch: 'Research', nBlog: 'Blog', fTag: 'Software and AI engineer based in Hanoi. I build applications, AI agents and training programmes.', fAvail: 'Available now', fKicker: 'Under the hood', fBuilt: 'Designed and built from scratch with', fStack: 'Site technologies', fHosted: 'Bilingual FR / EN · self-hosted on a VPS', fFollow: 'Find me', fCv: 'Download my CV (PDF)', fRights: 'All rights reserved.', toTop: 'Back to top', navLabel: 'Main navigation', nProjects: 'Projects', nServices: 'Services', nSkills: 'Skills', nAbout: 'About', nContact: 'Contact', ctaNav: 'Contact me', langLabel: 'Site language', toLight: 'Switch to light theme', toDark: 'Switch to dark theme', menu: 'Menu', close: 'Close',
+        cHow: 'How to reach me?', cClock: 'Local time in Hanoi:', cCity: 'Hanoi', phone: 'Phone', vn: 'Vietnam', cm: 'Cameroon', copy: 'Copy', copied: 'Copied', copiedStatus: 'Copied to clipboard.', photoAlt: 'Portrait of Yvan Valdes Tchoutouo Tcheunjio',
+        orMsg: 'or send a message', fTitle: 'Send me a message', fIntro1: 'I reply by email, from Hanoi (UTC+7). Fields marked', fIntro2: 'are required.', fName: 'Name', fNamePh: 'Your name', fMail: 'Email', fMailPh: 'you@email.com', fSubj: 'Subject', fMsg: 'Message', fMsgPh: 'Tell me about the role, the project or your needs…',
+        fOk: 'I agree that my data (name, email, message) may be processed so I can get back to you.', fLegal: 'Controller: Yvan Valdes Tchoutouo Tcheunjio. Purpose: replying to your message. Retention: for the duration of the exchange, then deleted within 12 months. GDPR rights: contact@yvaltt.com · CNIL.',
+        errName: 'Please enter your name.', errMail: 'Enter a full address, for example name@company.com.', errMsg: 'Write at least 10 characters.', errOk: 'Tick this box to send your message.',
+        send: 'Send message', sending: 'Sending', sentTitle: 'Message sent', sentAgain: 'Send another message', subjPh: 'Choose a subject', noSubj: 'no subject',
+        subjects: [['poste', 'A job opportunity'], ['dev', 'A software development project'], ['ia', 'An AI integration or AI agent'], ['recherche', 'A research collaboration'], ['formation', 'AI training'], ['autre', 'Other']],
+        errNames: { name: 'name', mail: 'email', msg: 'message', ok: 'consent' },
+        errSum: (n, list) => 'Please check ' + (n > 1 ? n + ' fields' : '1 field') + ': ' + list + '.',
+        sent: (nm, sj, ml) => 'Thank you ' + nm + '. Your message (' + sj + ') has been sent; the reply will go to ' + ml + '.' }
+    };
+
+    const PTX = { fr: { crumb: 'Fil d\'Ariane', team: 'Projet réalisé en équipe', shot: '[Capture à venir]', facts: 'Fiche du projet', hContext: 'Contexte', hProblem: 'Problème', hArch: 'Architecture', hSteps: 'Démarche', hResults: 'Résultats', hLearn: 'Ce que j\'en retiens', model: 'Modèle', nextCase: 'Étude de cas suivante' }, en: { crumb: 'Breadcrumb', team: 'Team project', shot: '[Screenshot coming]', facts: 'Project facts', hContext: 'Context', hProblem: 'Problem', hArch: 'Architecture', hSteps: 'Approach', hResults: 'Results', hLearn: 'What I take away', model: 'Model', nextCase: 'Next case study' } };
+    const LANG = this.state.lang || 'fr', EN = LANG === 'en';
+    const tx = Object.assign({}, TXN[LANG], PTX[LANG]);
+    const X = (fr, en) => EN ? en : fr;
+    const CS_ID = 'goo';
+
+    const F = (k, v, big) => ({ k, v, size: big ? '22px' : '16px', weight: big ? '600' : '400', font: big ? "'Space Grotesk', sans-serif" : 'Inter, sans-serif' });
+    const N = (label, sub, tone) => ({ label, sub, tone: tone || 'plain' });
+    const plain = (n, title, text) => ({ n, title, text, dot: 'transparent', ink: t.fg, ring: t.border });
+    const col = (n, title, text, c) => ({ n, title, text, dot: c, ink: '#101B20', ring: c });
+    const TODO = X('[à préciser]', '[to be confirmed]');
+    const CASES = {
+      kgb: { title: 'KG-Builder', kind: X('IA · graphes de connaissances', 'AI · knowledge graphs'), team: false, ribbon: X('Étude de cas', 'Case study'), motif: true, coverCls: 'cs-cover',
+        lede: X('Transformer du texte en graphe de connaissances avec un pipeline hybride NLP et LLM, puis mesurer quel modèle s\'en sort le mieux.', 'Turning text into a knowledge graph with a hybrid NLP and LLM pipeline, then measuring which model performs best.'),
+        facts: [F(X('Rôle', 'Role'), TODO), F(X('Cadre et période', 'Setting and period'), TODO), F(X('Modèles comparés', 'Models compared'), 'Mistral-large, Mixtral-8x7B, Llama-3.1-8B'), F(X('Meilleur résultat', 'Best result'), X('93,4 % de F1', '93.4% F1'), true)],
+        links: [[X('Code source', 'Source code'), 'https://github.com/Tchoutouo/KG-Builder']],
+        context: X('[Le corpus de départ, son volume, et pourquoi une extraction manuelle ne suffisait pas.]', '[The source corpus, its size, and why manual extraction was not enough.]'),
+        problem: X('[Les limites observées des approches existantes et l\'objectif visé.]', '[The limits observed in existing approaches and the goal.]'),
+        arch: [[N('Corpus', X('Textes sources', 'Source texts'))], [N(X('Analyse NLP', 'NLP analysis'), X('Repérage des entités', 'Entity detection'), 'data'), N(X('Extraction LLM', 'LLM extraction'), 'Mistral · Mixtral · Llama', 'ai')], [N(X('Fusion et validation', 'Merge and validation'), TODO, 'app')], [N(X('Graphe de connaissances', 'Knowledge graph'), X('Triplets évalués', 'Evaluated triples'), 'data')]],
+        archNote: X('Pipeline hybride : les deux analyses alimentent la même étape de fusion.', 'Hybrid pipeline: both analyses feed the same merge step.'),
+        steps: [plain('1', X('Préparation du corpus', 'Corpus preparation'), X('[Sources et nettoyage à préciser.]', '[Sources and cleaning to be confirmed.]')), col('2', X('Analyse NLP', 'NLP analysis'), X('Traitement linguistique classique pour repérer les éléments du texte.', 'Classic linguistic processing to detect the elements of the text.'), '#00C9D8'), col('3', X('Extraction par LLM', 'LLM extraction'), X('Trois modèles testés : Mistral-large, Mixtral-8x7B et Llama-3.1-8B.', 'Three models tested: Mistral-large, Mixtral-8x7B and Llama-3.1-8B.'), '#C6F15B'), col('4', X('Fusion et validation', 'Merge and validation'), X('[Méthode de combinaison des deux approches à préciser.]', '[How the two approaches are combined, to be confirmed.]'), '#F47721'), plain('5', X('Graphe de connaissances', 'Knowledge graph'), X('Le graphe obtenu est évalué ; meilleur F1 de 93,4 %.', 'The resulting graph is evaluated; best F1 of 93.4%.'))],
+        metric: X('93,4 %', '93.4%'), metricLabel: X('de F1 au meilleur score', 'best F1 score'),
+        results: X('Les scores de chaque modèle et le jeu d\'évaluation restent à renseigner.', 'The per-model scores and the evaluation set are still to be added.'),
+        table: [['Mistral-large', X('[à renseigner]', '[to add]')], ['Mixtral-8x7B', X('[à renseigner]', '[to add]')], ['Llama-3.1-8B', X('[à renseigner]', '[to add]')]], tableCap: X('F1 sur l\'extraction de triplets, par modèle', 'F1 on triple extraction, by model'),
+        learn: X('[Deux ou trois enseignements concrets, et la suite envisagée.]', '[Two or three concrete lessons, and what comes next.]'), next: 'goo' },
+      goo: { title: 'GOO AI', kind: X('Assistant IA de l\'ERP Kagoo · Mobility Cloud', 'AI assistant for the Kagoo ERP · Mobility Cloud'), team: true, ribbon: '', motif: true, coverCls: 'cs-cover',
+        lede: X('Un assistant IA intégré à Kagoo OS : des agents qui interrogent les données de l\'ERP en langage naturel, avec un copilote SQL sous garde-fou et un RAG couplé à un graphe de connaissances.', 'An AI assistant built into Kagoo OS: agents that query the ERP data in natural language, with a guarded SQL copilot and RAG coupled with a knowledge graph.'),
+        facts: [F(X('Rôle', 'Role'), X('Architecte, de la stratégie à la mise en production', 'Architect, from strategy to production')), F(X('Cadre', 'Setting'), X('Mobility Cloud (Kagoo), travail en équipe', 'Mobility Cloud (Kagoo), team work')), F(X('Période', 'Period'), TODO), F('Stack', 'Python, FastAPI, LangGraph, LangChain, OpenAI, Neo4j, pgvector, Docker'), F(X('Point clé', 'Key point'), X('Copilote SQL avec garde-fou de sécurité', 'SQL copilot with a security guardrail'), true)],
+        links: [],
+        context: X('[Le besoin des utilisateurs de Kagoo OS et ce qui a motivé un assistant IA.]', '[What Kagoo OS users needed and what motivated an AI assistant.]'),
+        problem: X('[Les contraintes : sécurité des données de chaque client, fiabilité des requêtes, coûts.]', '[The constraints: security of each customer\'s data, query reliability, costs.]'),
+        arch: [[N('Kagoo OS', X('ERP multi-tenant', 'Multi-tenant ERP'), 'app')], [N(X('API GOO AI', 'GOO AI API'), 'FastAPI')], [N(X('Agents', 'Agents'), X('Orchestration LangGraph', 'LangGraph orchestration'), 'ai')], [N(X('Copilote SQL', 'SQL copilot'), X('Garde-fou de sécurité', 'Security guardrail'), 'data'), N('RAG', 'pgvector', 'data'), N(X('Graphe de connaissances', 'Knowledge graph'), 'Neo4j', 'data')], [N(X('Modèle de langage', 'Language model'), 'OpenAI', 'ai')]],
+        archNote: X('Vue d\'ensemble des composants ; les flux détaillés restent à préciser.', 'Component overview; detailed flows to be confirmed.'),
+        steps: [plain('1', X('Cadrage avec l\'équipe', 'Scoping with the team'), X('[Cas d\'usage prioritaires à préciser.]', '[Priority use cases to be confirmed.]')), col('2', X('Agents LangGraph', 'LangGraph agents'), X('Orchestration des étapes et choix de l\'outil adapté à chaque question.', 'Orchestrating the steps and picking the right tool for each question.'), '#C6F15B'), col('3', X('Copilote SQL', 'SQL copilot'), X('Génération de requêtes sur les données de l\'ERP, encadrée par un garde-fou de sécurité.', 'Query generation over the ERP data, framed by a security guardrail.'), '#00C9D8'), col('4', X('RAG et graphe', 'RAG and graph'), X('Recherche dans les documents (pgvector) et dans les relations (Neo4j).', 'Search across documents (pgvector) and relations (Neo4j).'), '#00C9D8'), plain('5', X('Mise en production', 'Going live'), X('Services conteneurisés avec Docker. [Détails à préciser.]', 'Services containerised with Docker. [Details to be confirmed.]'))],
+        metric: 'SQL', metricLabel: X('copilote avec garde-fou de sécurité', 'copilot with a security guardrail'),
+        results: X('[Indicateurs à préciser : adoption, temps gagné, qualité des réponses.]', '[Metrics to be confirmed: adoption, time saved, answer quality.]'),
+        table: [], tableCap: '', learn: X('[Deux ou trois enseignements concrets, et la suite envisagée.]', '[Two or three concrete lessons, and what comes next.]'), next: 'solv' },
+      solv: { title: 'Solvilo', kind: X('IA · résolution des différends', 'AI · dispute resolution'), team: false, ribbon: X('En ligne', 'Live'), motif: false, coverCls: 'cs-cover cs-cover-solv',
+        lede: X('Une plateforme qui aide à résoudre les différends à l\'amiable : elle structure les faits, les preuves et le droit applicable, puis propose un accord que les parties révisent et signent.', 'A platform that helps settle disputes amicably: it structures the facts, the evidence and the applicable law, then proposes an agreement that the parties review and sign.'),
+        facts: [F(X('Rôle', 'Role'), X('Architecte, de la conception au déploiement', 'Architect, from design to deployment')), F('Architecture', 'Microservices'), F('Stack', 'Spring Boot, FastAPI, React, LLM, OCR'), F(X('Langues', 'Languages'), 'FR · EN · ES · AR'), F(X('Point clé', 'Key point'), X('8 modules, de l\'indexation du dossier au protocole d\'accord', '8 modules, from case indexing to the settlement agreement'), true)],
+        links: [[X('Voir le site', 'Visit the site'), 'https://solvilo.ai']],
+        context: X('[Le besoin : qui utilise Solvilo et pourquoi un accord amiable assisté par IA.]', '[The need: who uses Solvilo and why an AI-assisted amicable agreement.]'),
+        problem: X('[Les contraintes : confidentialité des dossiers, fiabilité juridique, plusieurs langues.]', '[The constraints: case confidentiality, legal reliability, several languages.]'),
+        arch: [[N(X('Interface', 'Interface'), 'React', 'app')], [N(X('Services métier', 'Business services'), 'Spring Boot'), N(X('Données et IA', 'Data and AI'), 'FastAPI', 'ai')], [N('LLM', X('Proposition d\'accord', 'Agreement proposal'), 'ai'), N('OCR', X('Indexation des pièces', 'Document indexing'), 'data')]],
+        archNote: X('Architecture en microservices ; les échanges entre services restent à détailler.', 'Microservices architecture; inter-service exchanges to be detailed.'),
+        steps: [plain('1', X('Analyse du besoin', 'Needs analysis'), X('[À préciser.]', '[To be confirmed.]')), col('2', X('Architecture microservices', 'Microservices architecture'), X('Spring Boot pour le métier, FastAPI pour le traitement des données et l\'IA, React pour l\'interface.', 'Spring Boot for the business logic, FastAPI for data processing and AI, React for the interface.'), '#F47721'), col('3', X('Indexation du dossier', 'Case indexing'), X('OCR des pièces, puis structuration des faits et des preuves.', 'OCR of the documents, then structuring of facts and evidence.'), '#00C9D8'), col('4', X('Proposition d\'accord', 'Agreement proposal'), X('Rédaction assistée par LLM, révisée puis signée par les parties.', 'LLM-assisted drafting, reviewed then signed by the parties.'), '#C6F15B'), plain('5', X('Déploiement', 'Deployment'), X('Mise en ligne de la plateforme. [Infrastructure à préciser.]', 'Platform launch. [Infrastructure to be confirmed.]'))],
+        metric: '8', metricLabel: X('modules en ligne, en 4 langues', 'modules live, in 4 languages'),
+        results: X('[Indicateurs d\'usage à préciser.]', '[Usage metrics to be confirmed.]'),
+        table: [], tableCap: '', learn: X('[Deux ou trois enseignements concrets, et la suite envisagée.]', '[Two or three concrete lessons, and what comes next.]'), next: 'kgb' }
+    };
+    const FILE = { kgb: 'CaseStudy.dc.html', goo: 'CaseStudyGoo.dc.html', solv: 'CaseStudySolvilo.dc.html' };
+    const C0 = CASES[CS_ID];
+    const cs = Object.assign({}, C0, {
+      hasRibbon: !!C0.ribbon, hasTable: C0.table.length > 0,
+      links: C0.links.map(([label, href]) => ({ label, href, target: /^https?:/.test(href) ? '_blank' : '_self' })),
+      arch: C0.arch.map((nodes, i) => ({ notFirst: i > 0, nodes })),
+      table: C0.table.map(([m, v]) => ({ m, v })),
+      nextHref: FILE[C0.next], nextTitle: CASES[C0.next].title
+    });
+    const NAV_CURRENT = "projects", NAV_CONTACT = "Contact.dc.html#contact", NAV_HREF = {"projects": "Projects.dc.html", "services": "Home.dc.html#services", "skills": "Home.dc.html#competences", "about": "Contact.dc.html", "research": "Publications.dc.html", "blog": "Blog.dc.html"};
+    const navItems = [['projects', NAV_HREF.projects, 'nProjects'], ['skills', NAV_HREF.skills, 'nSkills'], ['services', NAV_HREF.services, 'nServices'], ['research', NAV_HREF.research, 'nResearch'], ['blog', NAV_HREF.blog, 'nBlog'], ['about', NAV_HREF.about, 'nAbout'], ['contact', NAV_CONTACT, 'nContact']];
+    const nav = navItems.map(([k, href, key]) => { const on = k === NAV_CURRENT; return { href, label: tx[key], current: on ? 'page' : 'false', fg: on ? t.fg : t.muted, mfg: on ? t.fg : t.fg, bg: on ? t.navActive : 'transparent' }; });
+    const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([code, label, title]) => { const on = code === LANG; return { code, label, title, pressed: on ? 'true' : 'false', bg: on ? '#C6F15B' : 'transparent', fg: on ? '#101B20' : t.muted, pick: () => { try { localStorage.setItem('yv-lang', code); } catch (e) {} if (this.state.lang !== code) this.setState({ lang: code }); } }; });
+    const navVals = { topShow: this.state.top ? 'true' : 'false', toTop: () => this._toTop(), nav, langs, lang: LANG, navCtaHref: NAV_CONTACT, themeAria: dark ? tx.toLight : tx.toDark, menuLabel: this.state.menu ? tx.close : tx.menu, closeMenu: () => { if (this.state.menu) this.setState({ menu: false }); } };
+    return Object.assign({
+      t, isDark: dark, isLight: !dark, tx,
+      toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }),
+      menuOpen: this.state.menu, menuExpanded: this.state.menu ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menu: !this.state.menu })
+    }, { cs }, navVals);
+  }
+}
+</script>
+</body>
+</html>

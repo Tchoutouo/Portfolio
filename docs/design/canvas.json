@@ -1,0 +1,234 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Artboard-drcp.dc.html": {
+      "h": 600,
+      "handmade": true,
+      "page": "page-gvv37z",
+      "title": "Artboard 1",
+      "w": 800,
+      "x": 0,
+      "y": 0
+    },
+    "CaseStudy.dc.html": {
+      "expand": "fill",
+      "h": 3600,
+      "is_interactive": true,
+      "title": "Étude de cas · KG-Builder",
+      "w": 1440,
+      "x": 1520,
+      "y": 17380
+    },
+    "Contact.dc.html": {
+      "expand": "fill",
+      "h": 5520,
+      "is_interactive": true,
+      "title": "À propos · parcours, formations, contact",
+      "w": 1440,
+      "x": 3040,
+      "y": 17380
+    },
+    "Home.dc.html": {
+      "expand": "fill",
+      "h": 7890,
+      "is_interactive": true,
+      "title": "Accueil · bureau, thème sombre",
+      "w": 1440,
+      "x": 0,
+      "y": 4860
+    },
+    "Main.dc.html": {
+      "h": 4460,
+      "title": "Phases 2-3 · Design system YVALTT",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Mobile.dc.html": {
+      "h": 8000,
+      "is_interactive": true,
+      "title": "Accueil · mobile 390",
+      "w": 390,
+      "x": 1520,
+      "y": 4860
+    },
+    "Projects.dc.html": {
+      "expand": "fill",
+      "h": 2640,
+      "is_interactive": true,
+      "title": "Projets · tous les projets",
+      "w": 1440,
+      "x": 0,
+      "y": 17380
+    },
+    "Research.dc.html": {
+      "h": 3300,
+      "title": "Phase 1 · Recherche UX et architecture",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "CaseStudyGoo.dc.html": {
+      "expand": "fill",
+      "h": 3560,
+      "is_interactive": true,
+      "title": "Étude de cas · GOO AI",
+      "w": 1440,
+      "x": 4560,
+      "y": 17380
+    },
+    "CaseStudySolvilo.dc.html": {
+      "expand": "fill",
+      "h": 3280,
+      "is_interactive": true,
+      "title": "Étude de cas · Solvilo",
+      "w": 1440,
+      "x": 6080,
+      "y": 17380
+    },
+    "Publications.dc.html": {
+      "expand": "fill",
+      "h": 1970,
+      "is_interactive": true,
+      "title": "Recherche · publications",
+      "w": 1440,
+      "x": 0,
+      "y": 23540
+    },
+    "Blog.dc.html": {
+      "expand": "fill",
+      "h": 1950,
+      "is_interactive": true,
+      "title": "Blog · liste des articles",
+      "w": 1440,
+      "x": 1520,
+      "y": 23540
+    },
+    "Article.dc.html": {
+      "expand": "fill",
+      "h": 2170,
+      "is_interactive": true,
+      "title": "Blog · modèle d'article",
+      "w": 1440,
+      "x": 3040,
+      "y": 23540
+    },
+    "Assistant.dc.html": {
+      "expand": "fill",
+      "h": 1420,
+      "is_interactive": true,
+      "title": "Assistant IA · avatar et spécifications",
+      "w": 1440,
+      "x": 4560,
+      "y": 23540
+    },
+    "ShareImages.dc.html": {
+      "expand": "fill",
+      "h": 2400,
+      "is_interactive": true,
+      "title": "Livraison · images de partage",
+      "w": 1440,
+      "x": 0,
+      "y": 26350
+    },
+    "Emails.dc.html": {
+      "expand": "fill",
+      "h": 1030,
+      "is_interactive": true,
+      "title": "Livraison · e-mails du formulaire",
+      "w": 1440,
+      "x": 1520,
+      "y": 26350
+    },
+    "Implementation.dc.html": {
+      "expand": "fill",
+      "h": 1760,
+      "is_interactive": true,
+      "title": "Livraison · plan d'implémentation",
+      "w": 1440,
+      "x": 3040,
+      "y": 26350
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-21T22:10:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "Recherche UX et design system",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "Page d'accueil",
+      "w": 240,
+      "x": 0,
+      "y": 4540
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Pages intérieures",
+      "w": 240,
+      "x": 0,
+      "y": 17060
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Recherche, blog et assistant IA",
+      "w": 240,
+      "x": 0,
+      "y": 23220
+    },
+    "t5": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Livraison : partage, e-mails, implémentation",
+      "w": 240,
+      "x": 0,
+      "y": 26030
+    }
+  },
+  "order": [
+    "Research.dc.html",
+    "Main.dc.html",
+    "Home.dc.html",
+    "Mobile.dc.html",
+    "Projects.dc.html",
+    "CaseStudy.dc.html",
+    "Contact.dc.html",
+    "CaseStudyGoo.dc.html",
+    "CaseStudySolvilo.dc.html",
+    "Publications.dc.html",
+    "Blog.dc.html",
+    "Article.dc.html",
+    "Assistant.dc.html",
+    "ShareImages.dc.html",
+    "Emails.dc.html",
+    "Implementation.dc.html",
+    "Artboard-drcp.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Page 1"
+    },
+    {
+      "id": "page-gvv37z",
+      "name": "Page 2"
+    }
+  ],
+  "title": "Portfolio YVALTT"
+}
