@@ -61,7 +61,7 @@
 
 ---
 
-### Tâche 1 : socle du projet
+### Task 1: socle du projet
 
 **Fichiers :**
 - Créer :
@@ -105,7 +105,7 @@ it('répond ok', async () => {
 - [ ] **Étape 5 : vérifier.** `npm test`, `npm run lint`, `npm run typecheck` et `npm run build` passent.
 - [ ] **Étape 6 : commit.** `chore: socle Next.js 16, TypeScript strict, Vitest et Playwright`
 
-### Tâche 2 : langues, mise en page racine, jetons, thème et polices
+### Task 2: langues, mise en page racine, jetons, thème et polices
 
 **Fichiers :**
 - Créer :
@@ -161,7 +161,7 @@ it('répond ok', async () => {
 - [ ] **Étape 5 : vérifier.** `npm test` passe, puis `npx playwright test theme locale` passe.
 - [ ] **Étape 6 : commit.** `feat: langues FR/EN, jetons de la charte, thème sans flash et polices`
 
-### Tâche 3 : modèle de contenu (`missing`, schémas, `content:todo`)
+### Task 3: modèle de contenu (`missing`, schémas, `content:todo`)
 
 **Fichiers :**
 - Créer : `src/lib/content/missing.ts`, `src/lib/content/schemas.ts`, `scripts/content-todo.ts`.
@@ -203,7 +203,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npm test` passe.
 - [ ] **Étape 5 : commit.** `feat: valeurs manquantes masquées en production et liste content:todo`
 
-### Tâche 4 : contenus extraits des maquettes
+### Task 4: contenus extraits des maquettes
 
 **Fichiers :**
 - Créer :
@@ -261,7 +261,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 5 : vérifier.** `npm test` passe et `npm run content:todo` affiche la liste.
 - [ ] **Étape 6 : commit.** `feat: contenus FR/EN extraits des maquettes, validés par Zod`
 
-### Tâche 5 : icônes, logo et composants de base
+### Task 5: icônes, logo et composants de base
 
 **Fichiers :**
 - Créer :
@@ -284,7 +284,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npm test` passe.
 - [ ] **Étape 5 : commit.** `feat: sprite d'icônes, logo Y et titres de section`
 
-### Tâche 6 : en-tête, footer et retour en haut
+### Task 6: en-tête, footer et retour en haut
 
 **Fichiers :**
 - Créer :
@@ -327,7 +327,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npm test` passe, puis `npx playwright test layout` passe.
 - [ ] **Étape 5 : commit.** `feat: en-tête, menu mobile, footer et retour en haut`
 
-### Tâche 7 : accueil (présentation, veilleuse, projets phares, fenêtre « Détails »)
+### Task 7: accueil (présentation, veilleuse, projets phares, fenêtre « Détails »)
 
 **Fichiers :**
 - Créer :
@@ -364,7 +364,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npx playwright test home` passe.
 - [ ] **Étape 5 : commit.** `feat: accueil, présentation, veilleuse, projets phares et fenêtre Détails`
 
-### Tâche 8 : accueil (compétences, services et interface de contact)
+### Task 8: accueil (compétences, services et interface de contact)
 
 **Fichiers :**
 - Créer :
@@ -408,7 +408,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npm test` passe, puis `npx playwright test contact-form` passe.
 - [ ] **Étape 5 : commit.** `feat: compétences, services et interface de contact`
 
-### Tâche 9 : accueil (graphe des relations)
+### Task 9: accueil (graphe des relations)
 
 **Fichiers :**
 - Créer :
@@ -452,7 +452,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npm test` passe, puis `npx playwright test graph` passe.
 - [ ] **Étape 5 : commit.** `feat: graphe des relations, chargé à l'approche et utilisable au clavier`
 
-### Tâche 10 : page Projets
+### Task 10: page Projets
 
 **Fichiers :**
 - Créer :
@@ -481,7 +481,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npm test` passe, puis `npx playwright test projects` passe.
 - [ ] **Étape 5 : commit.** `feat: page Projets avec filtres et compteur`
 
-### Tâche 11 : études de cas et pages de projet
+### Task 11: études de cas et pages de projet
 
 **Fichiers :**
 - Créer :
@@ -515,7 +515,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npm test` passe, puis `npx playwright test case-studies` passe.
 - [ ] **Étape 5 : commit.** `feat: études de cas complètes et pages de projet légères`
 
-### Tâche 12 : À propos
+### Task 12: À propos
 
 **Fichiers :**
 - Créer :
@@ -539,7 +539,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npx playwright test about` passe.
 - [ ] **Étape 5 : commit.** `feat: page À propos avec parcours et formations`
 
-### Tâche 13 : Publications
+### Task 13: Publications
 
 **Fichiers :**
 - Créer :
@@ -563,7 +563,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npx playwright test research` passe.
 - [ ] **Étape 5 : commit.** `feat: page Publications avec filtres et citation BibTeX`
 
-### Tâche 14 : blog et modèle d'article
+### Task 14: blog et modèle d'article
 
 **Fichiers :**
 - Créer :
@@ -598,7 +598,7 @@ expect(collectMissing({ fr: { role: m, tags: ['x', m] } })).toEqual([
 - [ ] **Étape 4 : vérifier.** `npm test` passe, puis `npx playwright test blog` passe.
 - [ ] **Étape 5 : commit.** `feat: blog, modèle d'article MDX et article d'exemple en brouillon`
 
-### Tâche 15 : pages 404 et d'erreur, contrôles transverses et comparaison avec les maquettes
+### Task 15: pages 404 et d'erreur, contrôles transverses et comparaison avec les maquettes
 
 **Fichiers :**
 - Créer :
