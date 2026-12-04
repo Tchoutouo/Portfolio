@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { content } from '@content/index';
 import { isMissing } from '@/lib/content/missing';
@@ -100,3 +102,14 @@ describe('références internes', () => {
     expect(projectNodes.filter((n) => !n.project || !slugs.has(n.project))).toEqual([]);
   });
 });
+
+describe('fichiers servis', () => {
+  it('un CV déclaré par un chemin local existe dans public/', () => {
+    for (const value of Object.values(content.profile.cv)) {
+      if (typeof value === 'string' && value.startsWith('/')) {
+        expect(existsSync(join(process.cwd(), 'public', value)), value).toBe(true);
+      }
+    }
+  });
+});
+

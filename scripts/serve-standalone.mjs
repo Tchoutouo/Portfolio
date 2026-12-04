@@ -16,10 +16,16 @@ cpSync(`${root}.next/static`, `${standalone}/.next/static`, { recursive: true })
 if (existsSync(`${root}public`)) cpSync(`${root}public`, `${standalone}/public`, { recursive: true });
 
 const port = process.argv[2] ?? process.env.PORT ?? '3000';
+// « localhost », pas 127.0.0.1 : Next ramène 127.0.0.1 à « localhost » dans l'URL que voit le
+// proxy, mais pas dans l'origine du serveur. Une réécriture de next-intl (/en/projects/… vers
+// /en/projets/…) passerait pour externe et repasserait par le proxy, qui redirige en boucle.
+// Le HOSTNAME hérité (nom de la machine, que certains shells exportent) est ignoré pour la même
+// raison. Dans l'image Docker, qui lance server.js sans ce script : HOSTNAME=0.0.0.0.
+const hostname = 'localhost';
 const server = spawn(process.execPath, ['server.js'], {
   cwd: standalone,
   stdio: 'inherit',
-  env: { ...process.env, PORT: port, HOSTNAME: process.env.HOSTNAME ?? '127.0.0.1' },
+  env: { ...process.env, PORT: port, HOSTNAME: hostname },
 });
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.kill(signal));
 server.on('exit', (code) => process.exit(code ?? 0));

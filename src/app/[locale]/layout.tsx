@@ -2,6 +2,8 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import { BackToTop } from '@/components/layout/BackToTop';
+import { Footer } from '@/components/layout/Footer';
 import { routing } from '@/i18n/routing';
 import { themeInitScript } from '@/lib/theme';
 import '../globals.css';
@@ -51,7 +53,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="yv-root">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {children}
+          <Footer />
+          <BackToTop />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

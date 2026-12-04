@@ -50,6 +50,14 @@ export function show(value: RichText | undefined, placeholders: boolean = SHOW_P
   return parts.join(' ');
 }
 
+/**
+ * Une valeur résolue utilisable comme vraie donnée (adresse, lien) : `null` si elle manque
+ * ou si c'est l'emplacement affiché en développement. Aucun texte réel ne contient « [ ».
+ */
+export function known(value: string | null): string | null {
+  return value !== null && !value.includes('[') ? value : null;
+}
+
 export type MissingEntry = { path: string; placeholder: string };
 
 function segmentFor(item: unknown, index: number): string {

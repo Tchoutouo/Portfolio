@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collectMissing, isMissing, missing, show } from '@/lib/content/missing';
+import { collectMissing, isMissing, known, missing, show } from '@/lib/content/missing';
 import { richTextSchema, textSchema } from '@/lib/content/schemas';
 
 const m = missing('[à préciser]');
@@ -67,5 +67,13 @@ describe('schémas de texte', () => {
 
   it('refusent une phrase en fragments sans fragment manquant : c’est alors un texte simple', () => {
     expect(richTextSchema.safeParse(['GraphRAG', 'Clustering']).success).toBe(false);
+  });
+});
+
+describe('known', () => {
+  it('ne garde qu’une valeur réelle : ni null, ni emplacement affiché en développement', () => {
+    expect(known('https://github.com/Tchoutouo')).toBe('https://github.com/Tchoutouo');
+    expect(known(null)).toBeNull();
+    expect(known('[Lien Google Scholar à préciser]')).toBeNull();
   });
 });

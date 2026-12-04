@@ -1,0 +1,123 @@
+/*
+ * En-tête, menu mobile, pied de page et retour en haut (Home.dc.html, <helmet><style>).
+ * Même règle de cascade que base.css : !important l'emporte sur les utilitaires, le reste leur cède.
+ */
+@layer components {
+  /* En-tête */
+  .yv-navlink { transition: background-color 0.15s, color 0.15s; }
+  .yv-navlink:hover { color: var(--fg) !important; background: var(--navHover) !important; }
+  .yv-navlink[aria-current='page']::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--link);
+  }
+  .yv-lang { transition: background-color 0.15s, color 0.15s; }
+  .yv-lang:not([aria-current]):hover { color: var(--fg) !important; }
+
+  /* Pied de page : couleurs fixes, sombre dans les deux thèmes. */
+  .yv-foot a {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1.5px;
+    padding-bottom: 2px;
+    transition: background-size 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.15s;
+  }
+  .yv-foot a:hover, .yv-foot a:focus-visible { background-size: 100% 1.5px; color: var(--footHi, var(--fg)); }
+  .yv-foot a.yv-fsoc { background-image: none; padding-bottom: 0; }
+  .yv-fsoc:not(.yv-flogo) {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #2a3a40;
+    color: #dde3e0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+  }
+  .yv-fsoc:not(.yv-flogo):hover { border-color: #c6f15b; color: #c6f15b; background: rgba(198, 241, 91, 0.06); }
+  .yv-fchip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid #2a3a40;
+    background: rgba(245, 247, 242, 0.03);
+    font-size: 13px;
+    font-weight: 500;
+    color: #dde3e0;
+  }
+
+  /* Retour en haut : l'anneau orange suit la progression de lecture (--p, de 0 à 1). */
+  .yv-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 30;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--hair);
+    background: var(--bg);
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    transition: opacity 0.25s, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0s, background-color 0.15s, color 0.15s;
+  }
+  .yv-top[data-show='false'] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0s linear 0.25s;
+  }
+  .yv-top:hover { background: #c6f15b; color: #101b20; border-color: #c6f15b; }
+  .yv-top-ring {
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    transform: rotate(-90deg);
+    pointer-events: none;
+    overflow: visible;
+  }
+  .yv-top-ring circle {
+    fill: none;
+    stroke: #f47721;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc((1 - var(--p, 0)) * 100);
+  }
+
+  @media (max-width: 1320px) {
+    .yv-navlink { padding: 0 12px !important; }
+  }
+  @media (max-width: 1023px) {
+    .yv-nav-links { display: none !important; }
+    button[aria-controls='yv-menu'] { display: flex !important; }
+  }
+  @media (max-width: 899px) {
+    .yv-fgrid { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; padding-top: 44px !important; }
+    .yv-fcol { align-items: center !important; text-align: center; }
+    .yv-fleft p { margin: 0 auto !important; }
+    .yv-fmid { order: -1; }
+    .yv-fbot { justify-content: center !important; text-align: center; }
+  }
+  @media (max-width: 759px) {
+    .yv-hdr { padding: 12px 16px !important; }
+    .yv-lang { min-width: 34px !important; padding: 0 8px !important; }
+    .yv-navgap { gap: 8px !important; }
+    .yv-top { right: 16px; bottom: 16px; width: 48px; height: 48px; }
+  }
+}

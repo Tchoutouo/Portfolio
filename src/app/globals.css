@@ -8,6 +8,7 @@
 
 @import '../styles/tokens.css';
 @import '../styles/base.css';
+@import '../styles/layout.css';
 
 /* Couleurs du thème courant : résolues à l'usage, donc sensibles à data-theme. */
 @theme inline {
