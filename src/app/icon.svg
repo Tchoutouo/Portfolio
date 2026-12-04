@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon : le Y à facettes de l'en-tête, sur fond encre pour rester lisible en onglet clair comme sombre. -->
+  <rect width="64" height="64" rx="14" fill="#101B20"/>
+  <g transform="translate(13.1 9) scale(0.2359)">
+    <polygon points="0,0 48,58 78,90 78,133 25,190 48,100" fill="#A3D900"/>
+    <polygon points="0,0 75,0 48,58" fill="#C6F15B"/>
+    <polygon points="75,0 156,0 105,50 130,80 78,90 48,58" fill="#F47721"/>
+    <polygon points="78,90 130,80 130,125 78,160" fill="#E85D24"/>
+    <polygon points="110,50 117,43 125,51 118,60" fill="#C6F15B"/>
+  </g>
+</svg>

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ICON_NAMES } from '@/lib/icons';
 import { isMissing, type Missing } from './missing';
 
 export const missingSchema: z.ZodType<Missing> = z.object({
@@ -34,12 +35,15 @@ const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 const slug = z.string().regex(/^[a-z0-9-]+$/);
 const url = z.url();
 
+/** Un logo ou pictogramme du sprite public/icons.svg. */
+export const iconNameSchema = z.enum(ICON_NAMES);
+
 // ---------- éléments communs ----------
 
 /** Une technologie : logo du sprite, monogramme (« LG ») ou simple pastille. */
 export const stackItemSchema = z.object({
   label: z.union([z.string().min(1), localized(z.string().min(1))]),
-  icon: z.string().optional(),
+  icon: iconNameSchema.optional(),
   monogram: z.string().optional(),
   pill: z.boolean().optional(),
 });
@@ -190,7 +194,7 @@ export type ResearchTheme = z.infer<typeof researchThemeSchema>;
 // ---------- services, compétences et graphe ----------
 
 export const serviceSchema = withLocales(
-  { id: z.string(), icon: z.string(), logos: z.array(stackItemSchema) },
+  { id: z.string(), icon: iconNameSchema, logos: z.array(stackItemSchema) },
   z.object({ title: z.string(), text: z.string(), items: z.array(z.string()), proof: z.string().optional() }),
 );
 export type Service = z.infer<typeof serviceSchema>;
@@ -202,7 +206,7 @@ export const skillCategorySchema = z.object({
   items: z.array(
     z.object({
       name: z.string(),
-      icon: z.string().optional(),
+      icon: iconNameSchema.optional(),
       monogram: z.string().optional(),
       /** Slugs des projets du portfolio qui utilisent la compétence (anneau orange). */
       usedIn: z.array(slug).optional(),
@@ -227,7 +231,7 @@ export const graphNodeSchema = z.object({
   x: z.number().min(0).max(1000),
   y: z.number().min(0).max(620),
   project: slug.optional(),
-  icon: z.string().optional(),
+  icon: iconNameSchema.optional(),
   monogram: z.string().optional(),
   fr: z.object({ label: z.string(), desc: z.string().optional() }),
   en: z.object({ label: z.string(), desc: z.string().optional() }),
