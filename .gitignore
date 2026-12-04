@@ -1,0 +1,24 @@
+# dépendances
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# environnement : aucun secret dans le dépôt
+.env*
+!.env.example
+
+# tests
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# outillage local
+.superpowers/
+.DS_Store
+*.log
