@@ -1,0 +1,48 @@
+'use client';
+
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+
+type RevealTag = 'div' | 'article' | 'section' | 'li';
+
+type RevealProps = {
+  as?: RevealTag;
+  className?: string;
+  style?: CSSProperties;
+  children?: ReactNode;
+} & Record<`data-${string}`, string | number | undefined>;
+
+let observer: IntersectionObserver | null = null;
+
+/** Un seul observateur pour toute la page, comme dans la maquette (marge basse de 6 %). */
+function getObserver(): IntersectionObserver {
+  observer ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute('data-in', '');
+        observer?.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '0px 0px -6% 0px' },
+  );
+  return observer;
+}
+
+/**
+ * Apparition au défilement : `yv-rv` ne masque le contenu que sous `[data-motion]`, posé par
+ * le script de tête quand le JavaScript tourne sans préférence de mouvement réduit (base.css).
+ * L'élément reçoit `data-in` à son entrée dans l'écran (`yv-in` sert déjà aux champs de formulaire).
+ */
+export function Reveal({ as: Tag = 'div', className, ...props }: RevealProps) {
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !('IntersectionObserver' in window)) return;
+    const io = getObserver();
+    io.observe(element);
+    return () => io.unobserve(element);
+  }, []);
+
+  return <Tag ref={ref as never} className={className ? `yv-rv ${className}` : 'yv-rv'} {...props} />;
+}

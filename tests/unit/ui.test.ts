@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Icon } from '@/components/ui/Icon';
+import { iconColorCss } from '@/components/ui/IconColors';
 import { LogoY } from '@/components/ui/LogoY';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 
@@ -40,3 +41,11 @@ describe('SectionTitle', () => {
     expect(html).not.toContain('<p');
   });
 });
+
+describe('iconColorCss', () => {
+  it('déclare une variable par icône, valeur sombre par défaut et claire sous data-theme="light"', () => {
+    const css = iconColorCss({ python: { dark: '#FFD43B', light: '#3776AB' }, react: { dark: '#61DAFB', light: '#087EA4' } });
+    expect(css).toBe(":root{--ic-python:#FFD43B;--ic-react:#61DAFB}[data-theme='light']{--ic-python:#3776AB;--ic-react:#087EA4}");
+  });
+});
+

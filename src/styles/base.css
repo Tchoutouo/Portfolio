@@ -32,7 +32,11 @@
 @keyframes yv-spin { to { transform: rotate(360deg); } }
 
 @layer components {
-  html { background: var(--bg); }
+  /* La racine des maquettes (.yv-root) coupe tout débordement horizontal (overflow-x: clip).
+     Ici .yv-root est le <body>, dont l'overflow remonte à la fenêtre si <html> reste visible :
+     ce clip sur <html> garde celui du <body> en place. clip ne crée pas de zone de défilement,
+     l'en-tête reste donc collant. */
+  html { background: var(--bg); overflow-x: clip; }
   body { margin: 0; }
   a { color: inherit; }
   a:hover { color: inherit; }

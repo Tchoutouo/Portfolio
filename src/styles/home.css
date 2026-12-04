@@ -1,0 +1,63 @@
+/*
+ * Accueil : présentation (logo Y en 3D, parallaxe) et chiffres avec la veilleuse
+ * (Home.dc.html, <helmet><style>).
+ */
+@keyframes yv-veille {
+  0%, 100% { opacity: 0.15; transform: translate(-50%, -50%) scale(0.8); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+@keyframes yv-veille-t {
+  0%, 100% { text-shadow: 0 0 0 rgba(244, 119, 33, 0); }
+  50% { text-shadow: 0 0 22px rgba(244, 119, 33, 0.72); }
+}
+
+@layer components {
+  /* Chiffres : un halo orange « veille » derrière chaque nombre, décalé de 2 s en 2 s. */
+  .yv-stats { display: flex; padding: 22px 4px; border: 1px solid var(--hair); border-radius: 20px; position: relative; }
+  .yv-stat { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 22px; position: relative; }
+  .yv-stat[data-first='false'] { border-left: 1px solid var(--hair); }
+  .yv-stat dd {
+    order: -1;
+    margin: 0;
+    position: relative;
+    align-self: flex-start;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .yv-stat dt { font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .yv-snum { position: relative; z-index: 1; animation: yv-veille-t 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .yv-plus { color: var(--accent); }
+  .yv-veille {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 170%;
+    height: 190%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(244, 119, 33, 0.62), rgba(244, 119, 33, 0.18) 55%, rgba(244, 119, 33, 0));
+    filter: blur(12px);
+    opacity: 0.15;
+    transform: translate(-50%, -50%) scale(0.8);
+    animation: yv-veille 6s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+    pointer-events: none;
+  }
+
+  @media (max-width: 1099px) {
+    .yv-art { height: 340px !important; }
+  }
+  @media (max-width: 759px) {
+    .yv-art { height: 280px !important; }
+    .yv-stats { padding: 16px 0; }
+    .yv-stat { padding: 0 12px; gap: 8px; }
+    .yv-stat dd { font-size: 34px; }
+    .yv-stat dt { font-size: 13px; }
+  }
+  /* Moins d'animations : la veilleuse reste allumée, sans pulsation. */
+  @media (prefers-reduced-motion: reduce) {
+    .yv-veille { opacity: 0.55; transform: translate(-50%, -50%) scale(0.95); }
+  }
+}

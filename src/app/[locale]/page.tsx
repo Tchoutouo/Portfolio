@@ -1,15 +1,18 @@
 import { setRequestLocale } from 'next-intl/server';
+import { Hero } from '@/components/home/Hero';
 import { Header } from '@/components/layout/Header';
+import { FeaturedProjects } from '@/components/projects/FeaturedProjects';
 
-// Page provisoire : remplacée par l'accueil à la tâche 7.
+// Les sections Compétences, graphe, Services et « Travailler ensemble » arrivent aux tâches 8 et 9.
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params;
   setRequestLocale(locale);
   return (
     <>
       <Header page="home" />
-      <main className="mx-auto max-w-[1200px] px-6 py-12">
-        <h1 className="m-0 font-display text-[40px] font-semibold">YVALTT</h1>
+      <main>
+        <Hero />
+        <FeaturedProjects />
       </main>
     </>
   );

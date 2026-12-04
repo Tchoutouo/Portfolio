@@ -52,3 +52,18 @@ test.describe('menu mobile', () => {
     await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
   });
 });
+
+test.describe('racine de la page', () => {
+  test('coupe tout débordement horizontal, comme .yv-root dans les maquettes ; l’en-tête reste collant', async ({ page }) => {
+    await page.goto('/fr');
+    await page.evaluate(() => {
+      const wide = document.createElement('div');
+      wide.style.cssText = 'width: 3000px; height: 10px';
+      document.querySelector('main')?.append(wide);
+    });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect.poll(() => page.locator('.yv-navwrap').evaluate((el) => el.getBoundingClientRect().top)).toBe(0);
+  });
+});
+

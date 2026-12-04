@@ -1,0 +1,77 @@
+/*
+ * Cartes de projet et fenêtre « Détails » (Home.dc.html, <helmet><style>). La fenêtre est
+ * un <dialog> natif ouvert par showModal() : centrée dans la couche supérieure, fond ::backdrop.
+ */
+@keyframes yv-dlg-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer components {
+  /* Positionnée : les libellés .yv-sr (position: absolute) des cartes restent dans le défileur
+     mobile ; sinon, une fois la carte apparue (transform: none), ils élargissent la page. */
+  .yv-pgrid { position: relative; }
+  .yv-pin { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s, box-shadow 0.3s; }
+  .yv-svc:hover .yv-pin, .yv-pcard:hover .yv-pin, .yv-pcard:focus-within .yv-pin {
+    transform: translateY(-4px);
+    border-color: var(--line) !important;
+    box-shadow: var(--lift);
+  }
+  .yv-art2 { transition: filter 0.3s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .yv-pcard:hover .yv-art2, .yv-pcard:focus-within .yv-art2 { filter: blur(5px) brightness(0.5); transform: scale(1.05); }
+  .yv-acts { opacity: 0; transition: opacity 0.2s ease; }
+  .yv-pcard:hover .yv-acts, .yv-pcard:focus-within .yv-acts { opacity: 1; }
+  .yv-act { transition: background-color 0.12s, border-color 0.12s; }
+  .yv-act:hover { border-color: #f5f7f2 !important; background: rgba(16, 27, 32, 0.92) !important; }
+  .yv-act.yv-primary:hover { background: #d4f77e !important; }
+  .yv-touch { display: none; }
+  .yv-x { transition: background-color 0.12s; }
+  .yv-x:hover { background: var(--surface2) !important; }
+
+  .yv-dlg {
+    width: 720px;
+    max-width: calc(100% - 24px);
+    max-height: calc(100dvh - 48px);
+    box-sizing: border-box;
+    margin: auto;
+    padding: 0;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: var(--dlgBg);
+    color: var(--fg);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .yv-dlg[open] { animation: yv-dlg-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .yv-dlg::backdrop { background: rgba(6, 12, 15, 0.72); }
+
+  @media (hover: none) {
+    .yv-acts { display: none !important; }
+    .yv-touch { display: inline-flex !important; }
+  }
+  @media (max-width: 1099px) {
+    .yv-pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  /* Petit écran : les projets phares défilent à l'horizontale, une carte à 80 %. */
+  @media (max-width: 759px) {
+    .yv-pgrid {
+      display: flex !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      gap: 14px !important;
+      margin: 0 -24px;
+      padding: 8px 24px 14px;
+      scroll-padding: 0 24px;
+    }
+    .yv-pgrid::-webkit-scrollbar { display: none; }
+    .yv-pcard { flex: 0 0 80%; scroll-snap-align: start; }
+    .yv-cover { aspect-ratio: 4 / 3 !important; }
+    .yv-touch { display: inline-flex !important; }
+    .yv-dlg { width: calc(100% - 24px) !important; }
+    .yv-dlg-body { padding: 20px 18px 24px !important; }
+  }
+}
