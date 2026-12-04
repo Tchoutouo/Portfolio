@@ -14,7 +14,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "content:todo": "tsx scripts/content-todo.ts"
   },
   "dependencies": {
     "gray-matter": "~4.0.3",
