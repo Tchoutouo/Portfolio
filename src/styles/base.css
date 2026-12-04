@@ -1,0 +1,143 @@
+/*
+ * Règles communes des maquettes (Home.dc.html, <helmet><style>).
+ * Elles vivent dans @layer components : une règle !important l'emporte sur les utilitaires
+ * Tailwind comme elle l'emportait sur les styles en ligne des maquettes ; une règle normale
+ * leur cède, comme dans les maquettes.
+ */
+
+@keyframes yv-sway {
+  0%, 100% { transform: rotateY(-14deg) rotateX(5deg); }
+  50% { transform: rotateY(14deg) rotateX(-3deg); }
+}
+@keyframes yv-word { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes yv-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes yv-facet {
+  from { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes yv-grow { from { transform: scale(0); } to { transform: none; } }
+@keyframes yv-draw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
+@keyframes yv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes yv-pop {
+  from { opacity: 0; transform: translate(-50%, 14px) scale(0.98); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes yv-orbit { to { transform: rotate(360deg); } }
+@keyframes yv-travel { 0% { left: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes yv-travel-v { 0% { top: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes yv-beat {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 241, 91, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(198, 241, 91, 0); }
+}
+@keyframes yv-spin { to { transform: rotate(360deg); } }
+
+@layer components {
+  html { background: var(--bg); }
+  body { margin: 0; }
+  a { color: inherit; }
+  a:hover { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  .yv-root {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: clip;
+    position: relative;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .yv-root section, .yv-root footer { transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
+
+  /* Apparitions au défilement : seulement si le script de tête a posé data-motion. */
+  [data-motion] .yv-rv { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  [data-motion] .yv-rv[data-in] { opacity: 1; transform: none; }
+
+  .yv-sway { animation: yv-sway 12s ease-in-out infinite; }
+  .yv-tilt { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .yv-par { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .yv-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .yv-w > span { display: inline-block; animation: yv-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .yv-up { animation: yv-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .yv-facet { transform-box: fill-box; transform-origin: 50% 50%; animation: yv-facet 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .yv-grow { transform-box: fill-box; animation: yv-grow 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .yv-draw { stroke-dasharray: 1400; animation: yv-draw 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .yv-depth { animation: yv-fade 0.6s ease both; }
+  .yv-orbit { animation: yv-orbit 48s linear infinite; }
+  .yv-travel { animation: yv-travel 3.2s ease-in-out infinite; }
+  .yv-beat { animation: yv-beat 2.4s ease-in-out infinite; }
+  .yv-spinner { animation: yv-spin 0.8s linear infinite; }
+
+  .yv-btn { transition: background-color 0.12s; }
+  .yv-primary:hover { background: #d4f77e !important; }
+  .yv-chip { transition: background-color 0.12s, border-color 0.12s; }
+  .yv-chip:hover { border-color: var(--fg) !important; }
+
+  .yv-ul {
+    text-decoration: none !important;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1.5px;
+    padding-bottom: 2px;
+    transition: background-size 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.15s;
+  }
+  .yv-ul:hover, .yv-ul:focus-visible { background-size: 100% 1.5px; color: var(--link) !important; }
+
+  .yv-row { text-decoration: none; }
+  .yv-row .yv-title {
+    display: inline-block;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 0.12s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .yv-row:hover .yv-title, .yv-row:focus-visible .yv-title { text-decoration-color: #f47721; transform: translateX(6px); }
+
+  .yv-qlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--hair);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+  }
+  .yv-qlink:hover { border-color: var(--line); background: var(--navHover); color: var(--fg); }
+  .yv-qlink svg { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .yv-qlink:hover svg { transform: translateX(2px); }
+
+  .yv-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .yv-show-sm { display: none; }
+
+  /* Titre de section : ligne orange qui s'efface vers la gauche, puis le titre. */
+  .yv-ht { display: flex; align-items: center; gap: 24px; width: 100%; align-self: stretch; }
+  .yv-ht > .yv-hl { flex: 1 1 0; height: 1px; min-width: 16px; }
+
+  @media (max-width: 1199px) {
+    .yv-hide-md { display: none !important; }
+  }
+  @media (max-width: 759px) {
+    .yv-show-sm { display: flex !important; }
+    .yv-hide-sm { display: none !important; }
+    .yv-stack { grid-template-columns: minmax(0, 1fr) !important; }
+    .yv-left-sm { text-align: left !important; align-items: flex-start !important; }
+    .yv-sec { padding-top: 64px !important; padding-bottom: 64px !important; }
+    .yv-ht { gap: 14px !important; }
+  }
+
+  /* Moins d'animations : toutes les animations et transitions s'arrêtent, contenus visibles. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    [data-motion] .yv-rv { opacity: 1; transform: none; }
+  }
+}

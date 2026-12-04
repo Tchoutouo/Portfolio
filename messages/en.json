@@ -1,0 +1,38 @@
+{
+  "common": {
+    "home": "home",
+    "navLabel": "Main navigation",
+    "nav": {
+      "projects": "Projects",
+      "skills": "Skills",
+      "services": "Services",
+      "research": "Research",
+      "blog": "Blog",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "ctaNav": "Contact me",
+    "langLabel": "Site language",
+    "langName": {
+      "fr": "Français",
+      "en": "English"
+    },
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "menu": "Menu",
+    "close": "Close",
+    "toTop": "Back to top",
+    "crumb": "Breadcrumb"
+  },
+  "footer": {
+    "tag": "Software and AI engineer based in Hanoi. I build applications, AI agents and training programmes.",
+    "avail": "Available now",
+    "kicker": "Under the hood",
+    "built": "Designed and built from scratch with",
+    "stack": "Site technologies",
+    "hosted": "Bilingual FR / EN · self-hosted on a VPS",
+    "follow": "Find me",
+    "cv": "Download my CV (PDF)",
+    "rights": "All rights reserved."
+  }
+}

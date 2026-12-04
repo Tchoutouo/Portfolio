@@ -1,0 +1,42 @@
+/*
+ * Tailwind sans « preflight » : les maquettes reposent sur les styles par défaut du
+ * navigateur (content-box, svg en ligne, marges des titres neutralisées en ligne).
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@import '../styles/tokens.css';
+@import '../styles/base.css';
+
+/* Couleurs du thème courant : résolues à l'usage, donc sensibles à data-theme. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-field: var(--field);
+  --color-link: var(--link);
+  --color-focus: var(--focus);
+  --color-hair: var(--hair);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-coin: var(--coin);
+  --color-ring: var(--ring);
+  --color-err: var(--err);
+}
+
+/* Couleurs de marque, fixes dans les deux thèmes, et polices auto-hébergées. */
+@theme {
+  --color-lime: #c6f15b;
+  --color-orange: #f47721;
+  --color-cyan: #00c9d8;
+  --color-violet: #835cff;
+  --color-ink: #101b20;
+  --color-paper: #f5f7f2;
+  --font-display: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+}

@@ -1,0 +1,91 @@
+/*
+ * Jetons de la charte, repris de l'objet `t` des maquettes (Home.dc.html, renderVals).
+ * Thème sombre par défaut ; le thème clair s'applique avec <html data-theme="light">.
+ * Arbitrage : `--surface2` clair vaut #E9EEE7 (valeur de l'accueil) sur tout le site.
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101b20;
+  --surface: #132027;
+  --surface2: #0c1519;
+  --fg: #f5f7f2;
+  --muted: #b5c2c4;
+  --border: #2a3a40;
+  --field: #6b7c82;
+  --link: #c6f15b;
+  --focus: #c6f15b;
+  --hiEdge: #c6f15b;
+  --tech: #00c9d8;
+  --techFg: #101b20;
+  --research: #00c9d8;
+  --researchFg: #101b20;
+  --researchLine: #00c9d8;
+  --hair: rgba(244, 119, 33, 0.28);
+  --line: rgba(244, 119, 33, 0.7);
+  --accent: #f47721;
+  --coin: #0c1519;
+  --coinRing: rgba(181, 194, 196, 0.16);
+  --coinEdge: #2a3a40;
+  --used: #f47721;
+  --card: linear-gradient(180deg, #15252c 0%, #0e191e 100%);
+  --lift: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --coinShadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  --tipBg: #f5f7f2;
+  --tipFg: #101b20;
+  --dlgBg: #132027;
+  --dot: rgba(181, 194, 196, 0.1);
+  --edge: rgba(244, 119, 33, 0.45);
+  --pulseHalo: rgba(198, 241, 91, 0.22);
+  --selShadow: 0 0 0 4px rgba(198, 241, 91, 0.22);
+  --navBg: rgba(16, 27, 32, 0.88);
+  --statBg: rgba(245, 247, 242, 0.03);
+  --navPill: rgba(12, 21, 25, 0.7);
+  --navActive: #1f3138;
+  --navHover: rgba(245, 247, 242, 0.06);
+  --ring: rgba(198, 241, 91, 0.25);
+  --err: #ff8a80;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f7f2;
+  --surface: #ffffff;
+  --surface2: #e9eee7;
+  --fg: #101b20;
+  --muted: #53616a;
+  --border: #d3dbd2;
+  --field: #8c978b;
+  --link: #3f5a00;
+  --focus: #101b20;
+  --hiEdge: #101b20;
+  --tech: #007a84;
+  --techFg: #ffffff;
+  --research: #007a84;
+  --researchFg: #ffffff;
+  --researchLine: #007a84;
+  --hair: rgba(166, 74, 12, 0.24);
+  --line: rgba(166, 74, 12, 0.6);
+  --accent: #a64a0c;
+  --coin: #ffffff;
+  --coinRing: rgba(16, 27, 32, 0.12);
+  --coinEdge: #d3dbd2;
+  --used: #c2561a;
+  --card: linear-gradient(180deg, #ffffff 0%, #f0f3ee 100%);
+  --lift: 0 14px 32px rgba(16, 27, 32, 0.08);
+  --coinShadow: 0 6px 14px rgba(16, 27, 32, 0.1);
+  --tipBg: #101b20;
+  --tipFg: #f5f7f2;
+  --dlgBg: #ffffff;
+  --dot: rgba(16, 27, 32, 0.09);
+  --edge: rgba(166, 74, 12, 0.4);
+  --pulseHalo: rgba(16, 27, 32, 0.14);
+  --selShadow: 0 0 0 4px rgba(16, 27, 32, 0.12);
+  --navBg: rgba(245, 247, 242, 0.9);
+  --statBg: rgba(255, 255, 255, 0.6);
+  --navPill: rgba(255, 255, 255, 0.7);
+  --navActive: rgba(16, 27, 32, 0.09);
+  --navHover: rgba(16, 27, 32, 0.05);
+  --ring: rgba(16, 27, 32, 0.15);
+  --err: #b42318;
+}

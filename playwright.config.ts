@@ -29,7 +29,7 @@ export default defineConfig({
   ],
   webServer: {
     // Les tests tournent sur le build de production, où les emplacements sont masqués.
-    command: `npm run build && npm run start -- -p ${PORT}`,
+    command: `npm run build && npm run start -- ${PORT}`,
     url: `http://localhost:${PORT}/api/health`,
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,

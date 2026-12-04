@@ -1,0 +1,38 @@
+{
+  "common": {
+    "home": "accueil",
+    "navLabel": "Navigation principale",
+    "nav": {
+      "projects": "Projets",
+      "skills": "Compétences",
+      "services": "Services",
+      "research": "Recherche",
+      "blog": "Blog",
+      "about": "À propos",
+      "contact": "Contact"
+    },
+    "ctaNav": "Me contacter",
+    "langLabel": "Langue du site",
+    "langName": {
+      "fr": "Français",
+      "en": "English"
+    },
+    "toLight": "Activer le thème clair",
+    "toDark": "Activer le thème sombre",
+    "menu": "Menu",
+    "close": "Fermer",
+    "toTop": "Revenir en haut de la page",
+    "crumb": "Fil d'Ariane"
+  },
+  "footer": {
+    "tag": "Ingénieur logiciel et IA, basé à Hanoï. Je conçois des applications, des agents IA et des formations.",
+    "avail": "Disponible immédiatement",
+    "kicker": "Sous le capot",
+    "built": "Conçu et développé de A à Z avec",
+    "stack": "Technologies du site",
+    "hosted": "Bilingue FR / EN · auto-hébergé sur VPS",
+    "follow": "Me retrouver",
+    "cv": "Télécharger le CV (PDF)",
+    "rights": "Tous droits réservés."
+  }
+}
