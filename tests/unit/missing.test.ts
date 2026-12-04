@@ -64,4 +64,8 @@ describe('schémas de texte', () => {
     expect(richTextSchema.safeParse(['Mise en ligne.', m]).success).toBe(true);
     expect(richTextSchema.safeParse([]).success).toBe(false);
   });
+
+  it('refusent une phrase en fragments sans fragment manquant : c’est alors un texte simple', () => {
+    expect(richTextSchema.safeParse(['GraphRAG', 'Clustering']).success).toBe(false);
+  });
 });

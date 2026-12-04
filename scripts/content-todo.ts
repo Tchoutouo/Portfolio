@@ -5,11 +5,15 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { collectTodo, formatTodo, type ContentModule } from '../src/lib/content/todo';
 
+// index.ts regroupe les autres fichiers ; les cartes d'exemple du blog ne sont pas des
+// informations à fournir : elles laissent la place aux vrais articles.
+const SKIPPED = new Set(['index.ts', 'blog-placeholders.ts']);
+
 async function main() {
   const dir = join(process.cwd(), 'content');
   const files = existsSync(dir)
     ? readdirSync(dir)
-        .filter((file) => file.endsWith('.ts') && file !== 'index.ts')
+        .filter((file) => file.endsWith('.ts') && !SKIPPED.has(file))
         .sort()
     : [];
   const modules: ContentModule[] = [];

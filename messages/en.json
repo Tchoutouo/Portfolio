@@ -34,5 +34,262 @@
     "follow": "Find me",
     "cv": "Download my CV (PDF)",
     "rights": "All rights reserved."
+  },
+  "placeholders": {
+    "shot": "[Screenshot coming]"
+  },
+  "home": {
+    "avail": "Available now",
+    "heroName": "I'm Yvan Tchoutouo",
+    "heroRole": ", software and AI engineer",
+    "heroWords": "AI systems, delivered as solid software.",
+    "heroP": "Six years of freelance full-stack development. Today: LLM agents, knowledge graphs and the architecture of an ERP, from strategy to production.",
+    "seeProjects": "See the projects",
+    "cv": "Download my CV",
+    "quick": "Quick access",
+    "qPath": "Career",
+    "featTitle": "Featured projects",
+    "featIntro": "Five products built in a team or solo, from an ERP in production to AI assistants. Each card opens a summary, the role I held and the stack; the full list is on the Projects page.",
+    "allPage": "Projects page",
+    "allTotal": "projects delivered",
+    "stYears": "years of experience",
+    "stProjects": "projects delivered",
+    "stPapers": "research papers accepted",
+    "allText": "Research, freelance engagements, web applications and master's projects, with AI, Web and Data filters.",
+    "allOthers": "A few other projects",
+    "allSee": "See all projects",
+    "swipe": "Swipe to see the featured projects",
+    "skillsTitle": "Skills",
+    "skillsIntro": "The technologies I use, from languages to production, in two branches: AI and data on one side, software engineering on the other.",
+    "skillsLegend": "Orange ring: used in a portfolio project (hover to see which).",
+    "usedIn": "Used in",
+    "relTitle": "How the skills connect",
+    "relIntro": "Each project links domains and technologies. Choose a domain or a node: its neighbours move closer and show their names. Drag a node to rearrange the network.",
+    "relPick": "Highlight a domain",
+    "lgProject": "Project",
+    "lgDomain": "Domain",
+    "lgTech": "Technology",
+    "seeProject": "See the project",
+    "relTip": "Tip: drag a node to rearrange the network, click an item in the panel to navigate.",
+    "mProjects": "Projects: ",
+    "mTechs": "Technologies: ",
+    "types": {
+      "project": "Project",
+      "domain": "Domain",
+      "tech": "Technology"
+    },
+    "linked": "Linked to {count, plural, one {# item} other {# items}}:",
+    "nLinks": "{count, plural, one {# item} other {# items}}",
+    "svcIntro": "From custom software to AI agents, with the rigour of research, and training to upskill your teams.",
+    "examples": "Examples:",
+    "svcCtaTitle": "A product, an agent or a training to plan?",
+    "svcCtaText": "Describe your needs in a few lines: context, timeline and what you expect.",
+    "writeMsg": "Write a message",
+    "workEyebrow": "Contact",
+    "workTitle": "A role, a project, an AI agent or a training? Let's talk.",
+    "workIntro": "Reach me directly by email, phone or LinkedIn, or use the form below."
+  },
+  "projects": {
+    "team": "Team project",
+    "details": "Details",
+    "detailsOf": "for",
+    "closeDlg": "Close the window",
+    "teamLine": "Team project at Mobility Cloud.",
+    "role": "Role",
+    "keyPoint": "Key point",
+    "skillsUsed": "Skills used",
+    "allProjects": "All projects",
+    "pIntro": "All projects: products in production, team work at Mobility Cloud, freelance engagements, applied research and master's projects. Each card opens a summary, the role I held and the stack used.",
+    "pFilter": "Filter projects",
+    "filters": {
+      "all": "All",
+      "ia": "AI",
+      "saas": "ERP and SaaS",
+      "web": "Web",
+      "data": "Data"
+    },
+    "count": "{count, plural, one {# project shown} other {# projects shown}}",
+    "links": {
+      "site": "Visit the site",
+      "code": "View the code",
+      "codeBack": "Back-end code",
+      "codeFront": "Front-end code",
+      "caseStudy": "Case study"
+    }
+  },
+  "caseStudy": {
+    "team": "Team project",
+    "facts": "Project facts",
+    "hContext": "Context",
+    "hProblem": "Problem",
+    "hArch": "Architecture",
+    "hSteps": "Approach",
+    "hResults": "Results",
+    "hLearn": "What I take away",
+    "model": "Model",
+    "nextCase": "Next case study",
+    "links": {
+      "code": "Source code",
+      "site": "Visit the site"
+    }
+  },
+  "about": {
+    "aH1": "Hi, I'm Yvan.",
+    "aP1": "Software and AI engineer, I design web and mobile applications and AI systems. A freelance full-stack developer since 2020, I also work remotely at Mobility Cloud (Kagoo) on back-end AI services; there I was the architect of GOO AI, from strategy to production.",
+    "aP2": "I am completing a Master's degree (M2) in Intelligent Systems and Multimedia at IFI (Vietnam National University, Hanoi), as a double degree with La Rochelle Université. In research, one paper is published (PFIA 2026), a second is accepted at EGC 2027 and a third, based on my internship, is in preparation, on knowledge graphs, GraphRAG and hybrid LLM and ontology approaches.",
+    "aBased": "Based in",
+    "aCity": "Hanoi, Vietnam",
+    "aLangs": "Languages",
+    "aLangsV": "French, English",
+    "aAvail": "Availability",
+    "aAvailV": "Immediate",
+    "aCv": "Download my CV (PDF)",
+    "aOnPage": "On this page",
+    "tlTitle": "Career",
+    "tlIntro": "Research on the left; roles, engagements and commitments on the right. The centre line follows your reading.",
+    "research": "Research",
+    "researchSub": "Publications and research projects",
+    "exp": "Experience",
+    "expSub": "Roles, engagements and commitments",
+    "expOne": "Experience",
+    "edTitle": "Education",
+    "edIntro": "From software engineering in Cameroon to intelligent systems between Hanoi and La Rochelle, complemented by data science from Tokyo, online.",
+    "contactIntro": "A role, a project, an AI agent, a research collaboration or a training? Write to me directly, or use the form.",
+    "jumps": {
+      "career": {
+        "title": "Career",
+        "text": "Research on the left, experience on the right"
+      },
+      "education": {
+        "title": "Education",
+        "text": "Four programmes, from Cameroon to Tokyo"
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "Form, email, phone or LinkedIn"
+      }
+    }
+  },
+  "research": {
+    "pubTitle": "Publications",
+    "pubIntro": "My research papers, on knowledge graphs, GraphRAG and hybrid LLM and ontology approaches.",
+    "pubList": "Papers",
+    "pubFilter": "Filter papers",
+    "pubKw": "Keywords",
+    "pubCite": "Cite (BibTeX)",
+    "pubCopy": "Copy",
+    "pubCopied": "Copied",
+    "pubCopiedSt": "Reference copied.",
+    "filters": {
+      "all": "All",
+      "published": "Published",
+      "accepted": "Accepted",
+      "preparation": "In preparation"
+    },
+    "status": {
+      "accepted": "Accepted",
+      "published": "Published",
+      "preparation": "In preparation"
+    },
+    "read": "Read the paper (DOI)",
+    "soon": "Coming soon",
+    "pubCount": "{count, plural, one {# paper shown} other {# papers shown}}"
+  },
+  "blog": {
+    "blogIntro": "Notes on generative AI, agents, research and software development, drawn from my projects and training sessions.",
+    "blogFilter": "Filter by topic",
+    "blogFeat": "Featured",
+    "categories": {
+      "all": "All",
+      "genai": "Generative AI",
+      "agents": "AI agents",
+      "research": "Research",
+      "dev": "Development",
+      "teaching": "Training"
+    },
+    "blogCount": "{count, plural, one {# article} other {# articles}}"
+  },
+  "article": {
+    "artToc": "Contents",
+    "artNoteT": "Key takeaway",
+    "artCtaT": "Have a project in mind?",
+    "artCta": "AI agent, integration or training: let's talk."
+  },
+  "contact": {
+    "cHow": "How to reach me?",
+    "cClock": "Local time in Hanoi:",
+    "cCity": "Hanoi",
+    "phone": "Phone",
+    "vn": "Vietnam",
+    "cm": "Cameroon",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copiedStatus": "Copied to clipboard.",
+    "photoAlt": "Portrait of Yvan Valdes Tchoutouo Tcheunjio",
+    "orMsg": "or send a message",
+    "copyAria": "Copy {value}",
+    "fTitle": "Send me a message",
+    "fIntro1": "I reply by email, from Hanoi (UTC+7). Fields marked",
+    "fIntro2": "are required.",
+    "fName": "Name",
+    "fNamePh": "Your name",
+    "fMail": "Email",
+    "fMailPh": "you@email.com",
+    "fSubj": "Subject",
+    "fMsg": "Message",
+    "fMsgPh": "Tell me about the role, the project or your needs…",
+    "fOk": "I agree that my data (name, email, message) may be processed so I can get back to you.",
+    "fLegal": "Controller: Yvan Valdes Tchoutouo Tcheunjio. Purpose: replying to your message. Retention: for the duration of the exchange, then deleted within 12 months. GDPR rights: {email} · CNIL.",
+    "msgCount": "{count}/500",
+    "errName": "Please enter your name.",
+    "errMail": "Enter a full address, for example name@company.com.",
+    "errMsg": "Write at least 10 characters.",
+    "errOk": "Tick this box to send your message.",
+    "send": "Send message",
+    "sending": "Sending",
+    "sentTitle": "Message sent",
+    "sentAgain": "Send another message",
+    "subjPh": "Choose a subject",
+    "noSubj": "no subject",
+    "subjects": {
+      "poste": "A job opportunity",
+      "dev": "A software development project",
+      "ia": "An AI integration or AI agent",
+      "recherche": "A research collaboration",
+      "formation": "AI training",
+      "autre": "Other"
+    },
+    "errNames": {
+      "name": "name",
+      "mail": "email",
+      "msg": "message",
+      "ok": "consent"
+    },
+    "errSum": "Please check {count, plural, one {1 field} other {# fields}}: {list}.",
+    "sent": "Thank you {name}. Your message ({subject}) has been sent; the reply will go to {email}."
+  },
+  "assistant": {
+    "aiOpen": "Ask my assistant",
+    "aiTitle": "Yvan's assistant",
+    "aiClose": "Close the assistant",
+    "aiLog": "Conversation with the assistant",
+    "aiTyping": "The assistant is typing",
+    "aiPh": "Ask a question about Yvan…",
+    "aiSend": "Send the question",
+    "aiNote": "AI assistant: it answers from Yvan's background, projects and publications, and can make mistakes. Do not share sensitive information.",
+    "aiIdle": "Online · answers in French and English",
+    "aiListen": "Listening…",
+    "aiThink": "Searching the portfolio…",
+    "aiSpeak": "Answering…",
+    "aiMe": "You:",
+    "aiBot": "Assistant:",
+    "greeting": "Hello! I am Yvan's AI assistant. I answer from his background, projects and publications. What would you like to know?",
+    "suggestions": {
+      "skills": "What are his AI skills?",
+      "solvilo": "Tell me about Solvilo",
+      "publications": "His publications",
+      "available": "Is he available?",
+      "contact": "How to contact him?"
+    }
   }
 }

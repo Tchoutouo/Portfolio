@@ -34,5 +34,262 @@
     "follow": "Me retrouver",
     "cv": "Télécharger le CV (PDF)",
     "rights": "Tous droits réservés."
+  },
+  "placeholders": {
+    "shot": "[Capture à venir]"
+  },
+  "home": {
+    "avail": "Disponible immédiatement",
+    "heroName": "Je suis Yvan Tchoutouo",
+    "heroRole": ", ingénieur logiciel et IA",
+    "heroWords": "Des systèmes d'IA, livrés comme du logiciel solide.",
+    "heroP": "Six ans de développement fullstack en freelance. Aujourd'hui : agents LLM, graphes de connaissances et architecture d'un ERP, de la stratégie à la mise en production.",
+    "seeProjects": "Voir les projets",
+    "cv": "Télécharger le CV",
+    "quick": "Accès direct",
+    "qPath": "Parcours",
+    "featTitle": "Projets phares",
+    "featIntro": "Cinq produits menés en équipe ou en solo, de l'ERP en production aux assistants IA. Chaque carte ouvre un résumé, le rôle tenu et la stack ; la liste complète est sur la page Projets.",
+    "allPage": "Page Projets",
+    "allTotal": "projets réalisés",
+    "stYears": "ans d'expérience",
+    "stProjects": "projets réalisés",
+    "stPapers": "articles de recherche acceptés",
+    "allText": "Recherche, missions freelance, applications web et projets de master, avec filtres IA, Web et Data.",
+    "allOthers": "Quelques autres projets",
+    "allSee": "Voir tous les projets",
+    "swipe": "Faites glisser pour voir les projets phares",
+    "skillsTitle": "Compétences",
+    "skillsIntro": "Les technologies que j'utilise, des langages à la mise en production, en deux branches : IA et données d'un côté, ingénierie logicielle de l'autre.",
+    "skillsLegend": "Anneau orange : utilisée dans un projet du portfolio (survol : lequel).",
+    "usedIn": "Utilisé dans",
+    "relTitle": "Comment les compétences se relient",
+    "relIntro": "Chaque projet relie des domaines et des technologies. Choisissez un domaine ou un nœud : ses voisins se rapprochent et se nomment. Glissez un nœud pour réorganiser le réseau.",
+    "relPick": "Mettre en avant un domaine",
+    "lgProject": "Projet",
+    "lgDomain": "Domaine",
+    "lgTech": "Technologie",
+    "seeProject": "Voir le projet",
+    "relTip": "Astuce : glissez un nœud pour réorganiser le réseau, cliquez sur un élément de la fiche pour naviguer.",
+    "mProjects": "Projets : ",
+    "mTechs": "Technologies : ",
+    "types": {
+      "project": "Projet",
+      "domain": "Domaine",
+      "tech": "Technologie"
+    },
+    "linked": "Relié à {count, plural, one {# élément} other {# éléments}} :",
+    "nLinks": "{count, plural, one {# élément} other {# éléments}}",
+    "svcIntro": "Du logiciel sur mesure aux agents IA, avec la rigueur de la recherche, et des formations pour faire monter vos équipes en compétence.",
+    "examples": "Exemples :",
+    "svcCtaTitle": "Un produit, un agent ou une formation à organiser ?",
+    "svcCtaText": "Décrivez votre besoin en quelques lignes : contexte, délai et ce que vous attendez.",
+    "writeMsg": "Écrire un message",
+    "workEyebrow": "Contact",
+    "workTitle": "Un poste, une mission, un agent IA ou une formation ? Parlons-en.",
+    "workIntro": "Écrivez-moi directement par e-mail, téléphone ou LinkedIn, ou utilisez le formulaire ci-dessous."
+  },
+  "projects": {
+    "team": "En équipe",
+    "details": "Détails",
+    "detailsOf": "du projet",
+    "closeDlg": "Fermer la fenêtre",
+    "teamLine": "Projet réalisé en équipe chez Mobility Cloud.",
+    "role": "Rôle",
+    "keyPoint": "Point clé",
+    "skillsUsed": "Récapitulatif des compétences utilisées",
+    "allProjects": "Tous les projets",
+    "pIntro": "Tous les projets : produits en production, travail d'équipe chez Mobility Cloud, missions freelance, recherche appliquée et projets de master. Chaque carte ouvre un résumé, le rôle tenu et la stack utilisée.",
+    "pFilter": "Filtrer les projets",
+    "filters": {
+      "all": "Tous",
+      "ia": "IA",
+      "saas": "ERP et SaaS",
+      "web": "Web",
+      "data": "Data"
+    },
+    "count": "{count, plural, one {# projet affiché} other {# projets affichés}}",
+    "links": {
+      "site": "Voir le site",
+      "code": "Voir le code",
+      "codeBack": "Code back-end",
+      "codeFront": "Code front-end",
+      "caseStudy": "Étude de cas"
+    }
+  },
+  "caseStudy": {
+    "team": "Projet réalisé en équipe",
+    "facts": "Fiche du projet",
+    "hContext": "Contexte",
+    "hProblem": "Problème",
+    "hArch": "Architecture",
+    "hSteps": "Démarche",
+    "hResults": "Résultats",
+    "hLearn": "Ce que j'en retiens",
+    "model": "Modèle",
+    "nextCase": "Étude de cas suivante",
+    "links": {
+      "code": "Code source",
+      "site": "Voir le site"
+    }
+  },
+  "about": {
+    "aH1": "Bonjour, je suis Yvan.",
+    "aP1": "Ingénieur logiciel et IA, je conçois des applications web et mobiles et des systèmes d'IA. Développeur fullstack en freelance depuis 2020, je travaille aussi à distance chez Mobility Cloud (Kagoo) sur les services IA back-end ; j'y ai été l'architecte de GOO AI, de la stratégie à la mise en production.",
+    "aP2": "Je prépare un Master 2 Systèmes intelligents et multimédia à l'IFI (Université Nationale du Vietnam, Hanoï), en double diplôme avec La Rochelle Université. En recherche, un article est publié (PFIA 2026), un deuxième est accepté à EGC 2027 et un troisième, tiré de mon stage, est en préparation, autour des graphes de connaissances, du GraphRAG et des approches hybrides LLM et ontologies.",
+    "aBased": "Basé à",
+    "aCity": "Hanoï, Vietnam",
+    "aLangs": "Langues",
+    "aLangsV": "Français, anglais",
+    "aAvail": "Disponibilité",
+    "aAvailV": "Immédiate",
+    "aCv": "Télécharger le CV (PDF)",
+    "aOnPage": "Sur cette page",
+    "tlTitle": "Parcours",
+    "tlIntro": "La recherche à gauche, les postes, missions et engagements à droite. La ligne centrale suit votre lecture.",
+    "research": "Recherche",
+    "researchSub": "Publications et projets de recherche",
+    "exp": "Expériences",
+    "expSub": "Postes, missions et engagements",
+    "expOne": "Expérience",
+    "edTitle": "Formations",
+    "edIntro": "Du génie logiciel au Cameroun aux systèmes intelligents entre Hanoï et La Rochelle, complétés par la data science à Tokyo, en ligne.",
+    "contactIntro": "Un poste, une mission, un agent IA, une collaboration de recherche ou une formation ? Écrivez-moi directement, ou utilisez le formulaire.",
+    "jumps": {
+      "career": {
+        "title": "Parcours",
+        "text": "Recherche à gauche, expériences à droite"
+      },
+      "education": {
+        "title": "Formations",
+        "text": "Quatre cursus, du Cameroun à Tokyo"
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "Formulaire, e-mail, téléphone ou LinkedIn"
+      }
+    }
+  },
+  "research": {
+    "pubTitle": "Publications",
+    "pubIntro": "Mes articles de recherche, sur les graphes de connaissances, le GraphRAG et les approches hybrides LLM et ontologies.",
+    "pubList": "Articles",
+    "pubFilter": "Filtrer les articles",
+    "pubKw": "Mots-clés",
+    "pubCite": "Citer (BibTeX)",
+    "pubCopy": "Copier",
+    "pubCopied": "Copié",
+    "pubCopiedSt": "Référence copiée.",
+    "filters": {
+      "all": "Tous",
+      "published": "Publiés",
+      "accepted": "Acceptés",
+      "preparation": "En préparation"
+    },
+    "status": {
+      "accepted": "Accepté",
+      "published": "Publié",
+      "preparation": "En préparation"
+    },
+    "read": "Lire l'article (DOI)",
+    "soon": "Bientôt disponible",
+    "pubCount": "{count, plural, one {# article affiché} other {# articles affichés}}"
+  },
+  "blog": {
+    "blogIntro": "Notes sur l'IA générative, les agents, la recherche et le développement logiciel, tirées de mes projets et de mes formations.",
+    "blogFilter": "Filtrer par thème",
+    "blogFeat": "À la une",
+    "categories": {
+      "all": "Tous",
+      "genai": "IA générative",
+      "agents": "Agents IA",
+      "research": "Recherche",
+      "dev": "Développement",
+      "teaching": "Formation"
+    },
+    "blogCount": "{count, plural, one {# article} other {# articles}}"
+  },
+  "article": {
+    "artToc": "Sommaire",
+    "artNoteT": "À retenir",
+    "artCtaT": "Un projet en tête ?",
+    "artCta": "Agent IA, intégration ou formation : parlons-en."
+  },
+  "contact": {
+    "cHow": "Comment me contacter ?",
+    "cClock": "Heure locale à Hanoï :",
+    "cCity": "Hanoï",
+    "phone": "Téléphone",
+    "vn": "Vietnam",
+    "cm": "Cameroun",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copiedStatus": "Copié dans le presse-papiers.",
+    "photoAlt": "Portrait d'Yvan Valdes Tchoutouo Tcheunjio",
+    "orMsg": "ou par message",
+    "copyAria": "Copier {value}",
+    "fTitle": "Envoyez-moi un message",
+    "fIntro1": "Je réponds par e-mail, depuis Hanoï (UTC+7). Les champs marqués",
+    "fIntro2": "sont obligatoires.",
+    "fName": "Nom",
+    "fNamePh": "Votre nom",
+    "fMail": "E-mail",
+    "fMailPh": "votre@email.com",
+    "fSubj": "Sujet",
+    "fMsg": "Message",
+    "fMsgPh": "Parlez-moi du poste, de la mission ou de votre besoin…",
+    "fOk": "J'accepte que mes données (nom, e-mail, message) soient traitées pour me recontacter.",
+    "fLegal": "Responsable : Yvan Valdes Tchoutouo Tcheunjio. Finalité : réponse à votre message. Conservation : durée de l'échange, puis suppression sous 12 mois. Droits RGPD : {email} · CNIL.",
+    "msgCount": "{count}/500",
+    "errName": "Indiquez votre nom.",
+    "errMail": "Saisissez une adresse complète, par exemple nom@entreprise.com.",
+    "errMsg": "Écrivez au moins 10 caractères.",
+    "errOk": "Cochez cette case pour envoyer le message.",
+    "send": "Envoyer le message",
+    "sending": "Envoi en cours",
+    "sentTitle": "Message envoyé",
+    "sentAgain": "Envoyer un autre message",
+    "subjPh": "Sélectionnez un sujet",
+    "noSubj": "sans sujet précisé",
+    "subjects": {
+      "poste": "Un poste",
+      "dev": "Une mission de développement logiciel",
+      "ia": "Une intégration IA ou un agent IA",
+      "recherche": "Une collaboration de recherche",
+      "formation": "Une formation en IA",
+      "autre": "Autre"
+    },
+    "errNames": {
+      "name": "le nom",
+      "mail": "l'e-mail",
+      "msg": "le message",
+      "ok": "le consentement"
+    },
+    "errSum": "Vérifiez {count, plural, one {1 champ} other {# champs}} : {list}.",
+    "sent": "Merci {name}. Votre message ({subject}) est bien parti ; la réponse arrivera à {email}."
+  },
+  "assistant": {
+    "aiOpen": "Demandez à mon assistant",
+    "aiTitle": "L'assistant d'Yvan",
+    "aiClose": "Fermer l'assistant",
+    "aiLog": "Conversation avec l'assistant",
+    "aiTyping": "L'assistant écrit",
+    "aiPh": "Posez une question sur Yvan…",
+    "aiSend": "Envoyer la question",
+    "aiNote": "Assistant IA : il répond à partir du parcours, des projets et des publications d'Yvan, et peut se tromper. Ne partagez pas d'informations sensibles.",
+    "aiIdle": "En ligne · répond en français et en anglais",
+    "aiListen": "Vous écoute…",
+    "aiThink": "Cherche dans le portfolio…",
+    "aiSpeak": "Répond…",
+    "aiMe": "Vous :",
+    "aiBot": "Assistant :",
+    "greeting": "Bonjour ! Je suis l'assistant IA d'Yvan. Je réponds à partir de son parcours, de ses projets et de ses publications. Que voulez-vous savoir ?",
+    "suggestions": {
+      "skills": "Quelles sont ses compétences en IA ?",
+      "solvilo": "Parle-moi de Solvilo",
+      "publications": "Ses publications",
+      "available": "Est-il disponible ?",
+      "contact": "Comment le contacter ?"
+    }
   }
 }

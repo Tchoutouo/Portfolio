@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { createTranslator } from 'next-intl';
 import en from '../../messages/en.json';
 import fr from '../../messages/fr.json';
 
@@ -24,4 +25,34 @@ it('le français et l’anglais ont exactement les mêmes clés', () => {
 it('aucun texte d’interface n’est vide', () => {
   const empty = [...frKeys, ...enKeys].filter(([, v]) => v.trim() === '').map(([k]) => k);
   expect(empty).toEqual([]);
+});
+
+const placeholderPattern = /\[[^\]]+\]/;
+
+it('un emplacement « [..] » ne vit que sous placeholders (affiché seulement en développement)', () => {
+  const leaks = [...frKeys, ...enKeys]
+    .filter(([key, value]) => placeholderPattern.test(value) && !key.startsWith('placeholders.'))
+    .map(([key]) => key);
+  expect(leaks).toEqual([]);
+});
+
+/** Noms des arguments ICU d'un message : {name}, {count, plural, …}. */
+const argsOf = (message: string) => [...message.matchAll(/\{\s*(\w+)\s*[,}]/g)].map((m) => m[1]).sort();
+
+it('les messages ICU ont les mêmes arguments en français et en anglais', () => {
+  const diff = [...frKeys].filter(([key, value]) => argsOf(value).join() !== argsOf(enKeys.get(key) ?? '').join());
+  expect(diff.map(([key]) => key)).toEqual([]);
+});
+
+it('chaque message se formate sans erreur dans les deux langues', () => {
+  const errors: string[] = [];
+  for (const [locale, messages, keys] of [['fr', fr, frKeys], ['en', en, enKeys]] as const) {
+    // Clés parcourues dynamiquement : la signature typée de next-intl n'a pas d'intérêt ici.
+    const t = createTranslator({ locale, messages, onError: (error) => errors.push(`${locale} : ${error.message}`) }) as unknown as (
+      key: string,
+      values: Record<string, number>,
+    ) => string;
+    for (const [key, value] of keys) t(key, Object.fromEntries(argsOf(value).map((name) => [name, 2])));
+  }
+  expect(errors).toEqual([]);
 });
