@@ -25,7 +25,7 @@ export function FeaturedGrid({ projects, placeholders, children }: Props) {
 
   return (
     <>
-      <div className="yv-pgrid grid grid-cols-[repeat(4,minmax(0,1fr))] gap-7">
+      <div className="yv-pgrid yv-swipe grid grid-cols-[repeat(4,minmax(0,1fr))] gap-7">
         {projects.map((project, i) => (
           <ProjectCard
             key={project.slug}

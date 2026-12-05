@@ -19,6 +19,4 @@
     transition: max-width 0.3s ease, opacity 0.2s;
   }
   .yv-edge { transition: opacity 0.25s, stroke 0.25s; }
-  .yv-chip { transition: background-color 0.12s, border-color 0.12s; }
-  .yv-chip:hover { border-color: var(--fg) !important; }
 }

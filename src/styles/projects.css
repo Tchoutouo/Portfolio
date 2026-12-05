@@ -54,9 +54,13 @@
   @media (max-width: 1099px) {
     .yv-pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   }
-  /* Petit écran : les projets phares défilent à l'horizontale, une carte à 80 %. */
+  /*
+   * Petit écran : la page Projets empile ses cartes sur une colonne (Projects.dc.html) ; les
+   * projets phares de l'accueil (.yv-swipe) défilent à l'horizontale, une carte à 80 %.
+   */
   @media (max-width: 759px) {
-    .yv-pgrid {
+    .yv-pgrid { grid-template-columns: minmax(0, 1fr) !important; gap: 20px !important; }
+    .yv-swipe {
       display: flex !important;
       overflow-x: auto;
       overflow-y: hidden;
@@ -67,8 +71,8 @@
       padding: 8px 24px 14px;
       scroll-padding: 0 24px;
     }
-    .yv-pgrid::-webkit-scrollbar { display: none; }
-    .yv-pcard { flex: 0 0 80%; scroll-snap-align: start; }
+    .yv-swipe::-webkit-scrollbar { display: none; }
+    .yv-swipe .yv-pcard { flex: 0 0 80%; scroll-snap-align: start; }
     .yv-cover { aspect-ratio: 4 / 3 !important; }
     .yv-touch { display: inline-flex !important; }
     .yv-dlg { width: calc(100% - 24px) !important; }

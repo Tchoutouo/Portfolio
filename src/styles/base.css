@@ -73,6 +73,9 @@
   .yv-spinner { animation: yv-spin 0.8s linear infinite; }
 
   .yv-btn { transition: background-color 0.12s; }
+  /* Pastilles de filtre (graphe de l'accueil, page Projets). */
+  .yv-chip { transition: background-color 0.12s, border-color 0.12s; }
+  .yv-chip:hover { border-color: var(--fg) !important; }
   .yv-primary:hover { background: #d4f77e !important; }
   .yv-chip { transition: background-color 0.12s, border-color 0.12s; }
   .yv-chip:hover { border-color: var(--fg) !important; }
