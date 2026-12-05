@@ -1,0 +1,52 @@
+/*
+ * Coordonnées, photo et formulaire (Home.dc.html et Contact.dc.html, <helmet><style>).
+ * Même règle de cascade que base.css : !important l'emporte sur les utilitaires, le reste leur cède.
+ */
+@keyframes yv-orbit { to { transform: rotate(360deg); } }
+@keyframes yv-travel {
+  0% { left: 0; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes yv-travel-v {
+  0% { top: 0; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes yv-beat {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 241, 91, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(198, 241, 91, 0); }
+}
+@keyframes yv-spin { to { transform: rotate(360deg); } }
+
+@layer components {
+  .yv-orbit { animation: yv-orbit 48s linear infinite; }
+  .yv-travel { animation: yv-travel 3.2s ease-in-out infinite; }
+  .yv-travel-v { animation: yv-travel-v 2.6s ease-in-out infinite; }
+  .yv-beat { animation: yv-beat 2.4s ease-in-out infinite; }
+  .yv-spinner { animation: yv-spin 0.8s linear infinite; }
+
+  .yv-copy { transition: background-color 0.12s, border-color 0.12s; }
+  .yv-copy:hover { border-color: var(--fg) !important; }
+
+  .yv-in { transition: border-color 0.15s, box-shadow 0.15s; }
+  .yv-in:focus { outline: none; border-color: var(--focus) !important; box-shadow: 0 0 0 3px var(--ring); }
+  .yv-in::placeholder { color: var(--muted); opacity: 0.75; }
+
+  @media (max-width: 759px) {
+    .yv-contact { flex-direction: column !important; align-items: stretch !important; }
+    .yv-link-h { display: none !important; }
+    .yv-link-v { display: block !important; }
+    .yv-photo { width: 240px !important; height: 240px !important; align-self: center; }
+    .yv-form { padding: 22px 18px !important; }
+    .yv-ccard { padding: 22px 18px !important; }
+    .yv-cname { font-size: 24px !important; }
+    .yv-cgrid { grid-template-columns: minmax(0, 1fr) !important; }
+    .yv-stack { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .yv-travel, .yv-travel-v { display: none; }
+  }
+}

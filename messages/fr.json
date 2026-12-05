@@ -245,6 +245,8 @@
     "errMail": "Saisissez une adresse complète, par exemple nom@entreprise.com.",
     "errMsg": "Écrivez au moins 10 caractères.",
     "errOk": "Cochez cette case pour envoyer le message.",
+    "errUnavailable": "Le formulaire est indisponible pour le moment. Écrivez-moi directement à <mail>{email}</mail> : je réponds aussi vite.",
+    "errRate": "Vous avez envoyé plusieurs messages en peu de temps. Réessayez un peu plus tard, ou écrivez-moi directement à <mail>{email}</mail>.",
     "send": "Envoyer le message",
     "sending": "Envoi en cours",
     "sentTitle": "Message envoyé",

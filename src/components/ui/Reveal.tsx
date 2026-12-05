@@ -6,6 +6,7 @@ type RevealTag = 'div' | 'article' | 'section' | 'li';
 
 type RevealProps = {
   as?: RevealTag;
+  id?: string;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;

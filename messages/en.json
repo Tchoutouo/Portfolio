@@ -245,6 +245,8 @@
     "errMail": "Enter a full address, for example name@company.com.",
     "errMsg": "Write at least 10 characters.",
     "errOk": "Tick this box to send your message.",
+    "errUnavailable": "The form is unavailable right now. Write to me directly at <mail>{email}</mail>: I reply just as quickly.",
+    "errRate": "You have sent several messages in a short time. Try again a little later, or write to me directly at <mail>{email}</mail>.",
     "send": "Send message",
     "sending": "Sending",
     "sentTitle": "Message sent",

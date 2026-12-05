@@ -44,15 +44,28 @@ it('les messages ICU ont les mêmes arguments en français et en anglais', () =>
   expect(diff.map(([key]) => key)).toEqual([]);
 });
 
+/** Balises de texte riche d'un message : <mail>…</mail>. */
+const tagsOf = (message: string) => [...message.matchAll(/<(\w+)>/g)].map((m) => m[1]).sort();
+
+it('les balises de texte riche sont les mêmes en français et en anglais', () => {
+  const diff = [...frKeys].filter(([key, value]) => tagsOf(value).join() !== tagsOf(enKeys.get(key) ?? '').join());
+  expect(diff.map(([key]) => key)).toEqual([]);
+});
+
 it('chaque message se formate sans erreur dans les deux langues', () => {
   const errors: string[] = [];
   for (const [locale, messages, keys] of [['fr', fr, frKeys], ['en', en, enKeys]] as const) {
     // Clés parcourues dynamiquement : la signature typée de next-intl n'a pas d'intérêt ici.
-    const t = createTranslator({ locale, messages, onError: (error) => errors.push(`${locale} : ${error.message}`) }) as unknown as (
-      key: string,
-      values: Record<string, number>,
-    ) => string;
-    for (const [key, value] of keys) t(key, Object.fromEntries(argsOf(value).map((name) => [name, 2])));
+    const t = createTranslator({ locale, messages, onError: (error) => errors.push(`${locale} : ${error.message}`) }) as unknown as {
+      (key: string, values: Record<string, number>): string;
+      markup: (key: string, values: Record<string, number | ((chunks: string) => string)>) => string;
+    };
+    for (const [key, value] of keys) {
+      const args = Object.fromEntries(argsOf(value).map((name) => [name, 2]));
+      const tags = tagsOf(value);
+      if (tags.length === 0) t(key, args);
+      else t.markup(key, { ...args, ...Object.fromEntries(tags.map((tag) => [tag, (chunks: string) => chunks])) });
+    }
   }
   expect(errors).toEqual([]);
 });
