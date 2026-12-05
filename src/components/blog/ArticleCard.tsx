@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import type { BlogTheme } from '@/lib/content/schemas';
-import { BlogMotif } from './BlogMotif';
+import { GraphMotif } from '@/components/ui/GraphMotif';
 
 export type BlogCard = {
   key: string;
@@ -52,7 +52,7 @@ export function ArticleCard({ card, color, featured = false }: Props) {
   const inner: ReactNode = featured ? (
     <>
       <span className="blog-thumb">
-        <BlogMotif color="#C6F15B" />
+        <GraphMotif color="#C6F15B" />
         <span className="pg-status absolute top-4.5 left-4.5 bg-lime text-ink">{t('blogFeat')}</span>
       </span>
       <span className="flex flex-col justify-center gap-3.5 p-8">
@@ -65,7 +65,7 @@ export function ArticleCard({ card, color, featured = false }: Props) {
   ) : (
     <>
       <span className="blog-thumb">
-        <BlogMotif color={color} />
+        <GraphMotif color={color} />
       </span>
       <span className="flex flex-auto flex-col gap-2.5 p-5">
         <span className="text-[12.5px] font-semibold" style={{ color: TEXT_COLOR[color] ?? color }}>

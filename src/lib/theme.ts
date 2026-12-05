@@ -23,3 +23,18 @@ export function applyTheme(theme: Theme): void {
     // Stockage indisponible (navigation privée stricte) : le choix vaut pour la page.
   }
 }
+
+/** Thème mémorisé, sombre par défaut : la règle du script de tête. */
+export function storedTheme(): Theme {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
+/** Réapplique le thème mémorisé, quand le script de tête n'a pas pu s'exécuter. */
+export function restoreTheme(): void {
+  document.documentElement.setAttribute('data-theme', storedTheme());
+}
+

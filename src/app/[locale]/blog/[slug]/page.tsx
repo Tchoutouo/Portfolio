@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { ArticleLayout } from '@/components/blog/ArticleLayout';
@@ -6,12 +7,19 @@ import { routing, type Locale } from '@/i18n/routing';
 import { formatArticleDate, getArticle, listArticles } from '@/lib/blog';
 import { SHOW_PLACEHOLDERS } from '@/lib/content/missing';
 import { getBlog, getProfile } from '@/lib/content/resolve';
+import { pageTitle } from '@/lib/title';
 
 // Seuls les articles listés sont construits : en production, ni brouillon ni article inconnu.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => listArticles(locale).map(({ slug }) => ({ locale, slug })));
+}
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/blog/[slug]'>): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const meta = listArticles(locale as Locale).find((article) => article.slug === slug);
+  return meta ? { title: pageTitle(meta.title) } : {};
 }
 
 /** Un article du blog (Article.dc.html), écrit en MDX dans content/blog/{fr,en}/<slug>.mdx. */

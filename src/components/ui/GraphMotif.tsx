@@ -1,5 +1,8 @@
-/** Motif de graphe des tuiles du blog (Blog.dc.html, Article.dc.html) : le nœud central prend la couleur donnée. */
-export function BlogMotif({ color }: { color: string }) {
+/**
+ * Motif de graphe des tuiles du blog (Blog.dc.html, Article.dc.html), repris par les pages 404
+ * et d'erreur : le nœud central prend la couleur donnée.
+ */
+export function GraphMotif({ color }: { color: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
       <g stroke="#B5C2C4" strokeWidth="1" opacity="0.3">

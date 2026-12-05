@@ -126,6 +126,12 @@ test.describe('page À propos sur téléphone', () => {
     await expect(row.locator('article').nth(0).getByText('Recherche', { exact: true })).toBeVisible();
   });
 
+  test('la légende des deux colonnes disparaît : chaque carte porte sa catégorie', async ({ page }) => {
+    await page.goto('/fr/a-propos');
+    await expect(timeline(page).getByText('Publications et projets de recherche', { exact: true })).toBeHidden();
+    await expect(timeline(page).getByText('Postes, missions et engagements', { exact: true })).toBeHidden();
+  });
+
   test('rien n’est coupé au bord de l’écran', async ({ page }) => {
     // Sans animation : on mesure la mise en page, pas l'état de départ des apparitions.
     await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -11,7 +11,8 @@ export async function Toc({ entries }: { entries: TocEntry[] }) {
       </span>
       <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
         {entries.map(({ id, label }) => (
-          <li key={id}>
+          // En flex, le lien compte ses 2 px de soulignement dans la hauteur de l'entrée (maquette).
+          <li key={id} className="flex">
             <a href={`#${id}`} className="yv-ul text-muted">
               {label}
             </a>

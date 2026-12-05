@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArchDiagram } from '@/components/case-study/ArchDiagram';
@@ -13,12 +14,19 @@ import { content } from '@content/index';
 import { routing, type Locale } from '@/i18n/routing';
 import { SHOW_PLACEHOLDERS } from '@/lib/content/missing';
 import { getProjectPage, nextProject, type ProjectPage } from '@/lib/content/resolve';
+import { pageTitle } from '@/lib/title';
 
 // Les 16 projets, dans les deux langues ; tout autre slug répond 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => content.projects.map((project) => ({ locale, slug: project.slug })));
+}
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/projets/[slug]'>): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const page = getProjectPage(locale as Locale, slug);
+  return page ? { title: pageTitle(page.project.title) } : {};
 }
 
 /**

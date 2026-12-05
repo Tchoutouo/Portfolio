@@ -109,7 +109,8 @@
     .yv-tlC { justify-content: flex-start; padding-left: 7px; }
     .yv-tlL, .yv-tlR { max-width: none; justify-self: stretch; }
     .yv-tick-l, .yv-tick-r { display: none; }
-    .yv-tlhead { display: none; }
+    /* !important comme dans la maquette : la règle doit l'emporter sur l'utilitaire grid de l'élément. */
+    .yv-tlhead { display: none !important; }
     .yv-cat-sm {
       position: static;
       width: auto;

@@ -1,9 +1,17 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Header } from '@/components/layout/Header';
 import { PublicationsList } from '@/components/research/PublicationsList';
 import { Themes } from '@/components/research/Themes';
 import type { Locale } from '@/i18n/routing';
 import { getPublications } from '@/lib/content/resolve';
+import { pageTitle } from '@/lib/title';
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/recherche'>): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: locale as Locale, namespace: 'research' });
+  return { title: pageTitle(t('pubTitle')) };
+}
 
 /**
  * Page Publications (Publications.dc.html) : thèmes de recherche, puis articles filtrables.

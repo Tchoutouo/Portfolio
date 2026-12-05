@@ -5,7 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { splitFeatured, visibleBlogFilters, type BlogFilter } from '@/lib/blog-filter';
 import type { BlogTheme } from '@/lib/content/schemas';
 import { ArticleCard, type BlogCard } from './ArticleCard';
-import { BlogMotif } from './BlogMotif';
+import { GraphMotif } from '@/components/ui/GraphMotif';
 
 type Props = {
   /** Articles du plus récent au plus ancien, puis cartes d'emplacement (développement). */
@@ -43,7 +43,7 @@ export function BlogIndex({ cards, colors, header }: Props) {
         {cards.length === 0 ? (
           <div className="pg-card blog-feat">
             <span className="blog-thumb">
-              <BlogMotif color="#C6F15B" />
+              <GraphMotif color="#C6F15B" />
             </span>
             <p className="m-0 self-center p-8 font-display text-[30px] leading-[1.15] font-semibold tracking-[-0.02em]">{t('soon')}</p>
           </div>

@@ -298,5 +298,21 @@
       "available": "Is he available?",
       "contact": "How to contact him?"
     }
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Page not found",
+    "text": "This address doesn't lead to any page on the site: it may have changed, or contain a typo.",
+    "home": "Back to home",
+    "projects": "See the projects",
+    "more": "Or go to:",
+    "langHome": "English home page"
+  },
+  "errorPage": {
+    "eyebrow": "Error",
+    "title": "Something went wrong",
+    "text": "This page couldn't be displayed. Try again; if the problem persists, go back to the home page.",
+    "retry": "Try again",
+    "home": "Back to home"
   }
 }

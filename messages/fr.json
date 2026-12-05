@@ -298,5 +298,21 @@
       "available": "Est-il disponible ?",
       "contact": "Comment le contacter ?"
     }
+  },
+  "notFound": {
+    "eyebrow": "Erreur 404",
+    "title": "Page introuvable",
+    "text": "Cette adresse ne mène à aucune page du site : elle a peut-être changé, ou contient une faute de frappe.",
+    "home": "Retour à l'accueil",
+    "projects": "Voir les projets",
+    "more": "Ou bien :",
+    "langHome": "Accueil en français"
+  },
+  "errorPage": {
+    "eyebrow": "Erreur",
+    "title": "Une erreur est survenue",
+    "text": "Cette page n'a pas pu s'afficher. Réessayez ; si le problème persiste, revenez à l'accueil.",
+    "retry": "Réessayer",
+    "home": "Retour à l'accueil"
   }
 }

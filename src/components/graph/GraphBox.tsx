@@ -217,9 +217,13 @@ export function GraphBox({ data, selected, live }: GraphBoxProps) {
             {node.icon ? (
               <Icon name={node.icon} size={18} fill={iconFill(node.icon)} className="flex-[0_0_18px]" />
             ) : node.type === 'tech' ? (
-              <span className="flex-[0_0_18px] text-center font-display text-[11px] font-bold" aria-hidden="true">
-                {node.monogram}
-              </span>
+              // Monogramme en contenu CSS : il tient lieu de logo, comme les icônes ; le texte visible
+              // reste l'étiquette, que le nom du bouton contient (WCAG 2.5.3).
+              <span
+                data-monogram={node.monogram}
+                className="flex-[0_0_18px] text-center font-display text-[11px] font-bold before:content-[attr(data-monogram)]"
+                aria-hidden="true"
+              />
             ) : null}
             <span className="yv-lbl" aria-hidden="true" style={style.label}>
               {node.label}

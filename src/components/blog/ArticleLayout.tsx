@@ -2,8 +2,8 @@ import { getTranslations } from 'next-intl/server';
 import { Avatar } from '@/components/ui/Avatar';
 import { Link } from '@/i18n/navigation';
 import type { Article } from '@/lib/blog';
-import { BlogMotif } from './BlogMotif';
 import { Toc } from './Toc';
+import { GraphMotif } from '@/components/ui/GraphMotif';
 
 type Props = {
   article: Article;
@@ -44,7 +44,7 @@ export async function ArticleLayout({ article, author, date, color, placeholders
       </header>
       <div className="mx-auto max-w-275 px-6 pb-6">
         <div className="art-cover">
-          <BlogMotif color={color} />
+          <GraphMotif color={color} />
           {placeholders ? <span className="absolute bottom-3.5 left-4.5 text-[13px] text-[#B5C2C4]">{t('placeholders.artFig')}</span> : null}
         </div>
       </div>
@@ -52,10 +52,11 @@ export async function ArticleLayout({ article, author, date, color, placeholders
         {toc.length > 0 ? <Toc entries={toc} /> : null}
         <div className="art-body">
           {content}
+          {/* Les deux lignes gardent l'interligne 1,75 du corps de l'article, comme dans la maquette. */}
           <div className="pg-card mt-6 flex flex-wrap items-center justify-between gap-4 p-6.5">
             <span className="flex flex-col gap-1">
-              <span className="font-display text-[20px] leading-[1.3] font-semibold">{t('article.artCtaT')}</span>
-              <span className="text-[15px] leading-normal text-muted">{t('article.artCta')}</span>
+              <span className="font-display text-[20px] font-semibold">{t('article.artCtaT')}</span>
+              <span className="text-[15px] text-muted">{t('article.artCta')}</span>
             </span>
             <Link
               href={{ pathname: '/', hash: 'travailler' }}

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Header } from '@/components/layout/Header';
 import { ProjectsGrid } from '@/components/projects/ProjectsGrid';
@@ -5,6 +6,13 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import type { Locale } from '@/i18n/routing';
 import { SHOW_PLACEHOLDERS } from '@/lib/content/missing';
 import { getProjects } from '@/lib/content/resolve';
+import { pageTitle } from '@/lib/title';
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/projets'>): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: locale as Locale, namespace: 'common.nav' });
+  return { title: pageTitle(t('projects')) };
+}
 
 /** Page Projets (Projects.dc.html) : tous les projets, filtrables par catégorie. */
 export default async function ProjectsPage({ params }: PageProps<'/[locale]/projets'>) {

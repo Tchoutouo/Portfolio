@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { BlogCard } from '@/components/blog/ArticleCard';
 import { BlogIndex } from '@/components/blog/BlogIndex';
@@ -5,6 +6,13 @@ import { Header } from '@/components/layout/Header';
 import type { Locale } from '@/i18n/routing';
 import { formatArticleDate, listArticles } from '@/lib/blog';
 import { getBlog, type BlogPlaceholderView } from '@/lib/content/resolve';
+import { pageTitle } from '@/lib/title';
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/blog'>): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: locale as Locale, namespace: 'common.nav' });
+  return { title: pageTitle(t('blog')) };
+}
 
 /**
  * Page Blog (Blog.dc.html). En production, seuls les articles publiés sont listés ; sans article,

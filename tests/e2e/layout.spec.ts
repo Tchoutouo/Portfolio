@@ -12,6 +12,13 @@ test.describe('en-tête et retour en haut (bureau)', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
+  test('sur une page anglaise à slug, chaque lien de langue mène directement à sa page', async ({ page }) => {
+    await page.goto('/en/projects/goo-ai');
+    const switcher = page.getByRole('group', { name: 'Site language' });
+    await expect(switcher.getByRole('link', { name: /English/ })).toHaveAttribute('href', '/en/projects/goo-ai');
+    await expect(switcher.getByRole('link', { name: /Français/ })).toHaveAttribute('href', '/fr/projets/goo-ai');
+  });
+
   test('l’entrée de la page courante porte aria-current="page"', async ({ page }) => {
     await page.goto('/fr/projets/kg-builder');
     const nav = page.getByRole('navigation', { name: 'Navigation principale' });
