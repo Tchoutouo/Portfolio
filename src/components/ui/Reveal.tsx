@@ -35,18 +35,21 @@ function getObserver(): IntersectionObserver {
  * Apparition au défilement : `yv-rv` ne masque le contenu que sous `[data-motion]`, posé par
  * le script de tête quand le JavaScript tourne sans préférence de mouvement réduit (base.css).
  * L'élément reçoit `data-in` à son entrée dans l'écran (`yv-in` sert déjà aux champs de formulaire).
+ * Au premier chargement, le script de tête s'en charge avant l'hydratation, grâce au marqueur
+ * `data-rv` (d'où suppressHydrationWarning) ; l'observateur d'ici prend le relais pour les
+ * éléments montés ensuite, lors d'une navigation dans le site.
  */
 export function Reveal({ as: Tag = 'div', className, fade = true, ...props }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element || !('IntersectionObserver' in window)) return;
+    if (!element || element.hasAttribute('data-in') || !('IntersectionObserver' in window)) return;
     const io = getObserver();
     io.observe(element);
     return () => io.unobserve(element);
   }, []);
 
   const classes = [fade ? 'yv-rv' : null, className].filter(Boolean).join(' ');
-  return <Tag ref={ref as never} className={classes || undefined} {...props} />;
+  return <Tag ref={ref as never} className={classes || undefined} data-rv="" suppressHydrationWarning {...props} />;
 }

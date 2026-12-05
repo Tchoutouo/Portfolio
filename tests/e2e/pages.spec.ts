@@ -167,3 +167,32 @@ test.describe('page 404 sur grand écran', () => {
     });
   }
 });
+
+test.describe('contenu visible quand l’application ne démarre pas', () => {
+  // Le script de tête tourne (il pose data-motion), mais les fichiers JavaScript de l'application
+  // n'arrivent pas : HTML resté en cache après un redéploiement, réseau coupé… Avant l'hydratation,
+  // la page est dans le même état.
+  test.beforeEach(async ({ page }) => {
+    await page.route(/\/_next\/static\/chunks\/.*\.js(\?.*)?$/, (route) => route.abort());
+  });
+
+  test('les premières cartes de /fr/projets apparaissent', async ({ page }) => {
+    await page.goto('/fr/projets');
+    await expect(page.locator('html')).toHaveAttribute('data-motion', '');
+    await expect(page.locator('#travaux article').first()).toHaveCSS('opacity', '1');
+  });
+
+  test('les entrées du parcours apparaissent au défilement', async ({ page }) => {
+    await page.goto('/fr/a-propos');
+    const last = page.locator('#parcours .yv-tlcard').last();
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toHaveCSS('opacity', '1');
+  });
+
+  test('les compétences de l’accueil apparaissent au défilement', async ({ page }) => {
+    await page.goto('/fr');
+    const skill = page.locator('#competences .yv-skill').first();
+    await skill.scrollIntoViewIfNeeded();
+    await expect(skill).toHaveCSS('opacity', '1');
+  });
+});
