@@ -39,7 +39,7 @@ jobs:
         run: npm test
 
       - name: Scripts de déploiement — lint
-        run: shellcheck -x deploy/vps/*.sh deploy/vps/tests/*.sh
+        run: shellcheck -x deploy/*.sh deploy/vps/*.sh deploy/vps/tests/*.sh
       - name: Scripts de déploiement — tests
         run: |
           bash deploy/vps/tests/test_lib.sh

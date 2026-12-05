@@ -60,7 +60,7 @@ au bout sur le VPS. Son journal complet est dans `/opt/portfolio/logs/`, conserv
 ```
 /opt/portfolio/
 ├── bin/deploy.sh, bin/lib.sh   # appelés par la clé GitHub (commande forcée)
-├── .ssh/github_deploy          # clé de déploiement GitHub, en lecture seule
+├── .ssh/github_deploy          # clé de déploiement GitHub, en lecture seule (+ known_hosts_github)
 ├── src.git/                    # clone nu du dépôt (récupéré avec cette clé)
 ├── releases/<tag>/             # code d'un contenu (tag = 12 caractères du tree hash)
 ├── logs/                       # journal de chaque déploiement (30 jours)
@@ -101,3 +101,21 @@ Codes de sortie de `deploy.sh` :
 | 4 | environnement incomplet ou build impossible (rien n'a changé) |
 | 5 | santé KO (retour arrière tenté) |
 | 6 | verrou non obtenu |
+
+## Installation initiale (faite le 5 décembre 2026)
+
+À refaire seulement sur un nouveau serveur :
+
+1. Créer l'arborescence `/opt/portfolio/{bin,logs,prod,releases}` et `.ssh` (droits 700), puis un
+   `prod/web.env` vide (root, droits 600).
+2. Donner au VPS l'accès en lecture au dépôt :
+   - la clé `/opt/portfolio/.ssh/github_deploy` est déclarée dans GitHub comme clé de
+     déploiement, en lecture seule ;
+   - les clés d'hôte de GitHub sont dans `.ssh/known_hosts_github`, tirées de
+     https://api.github.com/meta ;
+   - le clone nu est dans `src.git`, avec un `core.sshCommand` qui utilise ces deux fichiers.
+3. Installer les scripts :
+   `scp -p deploy/vps/lib.sh deploy/vps/deploy.sh root@77.216.174.139:/opt/portfolio/bin/`.
+4. Autoriser GitHub Actions à déployer : lancer `bash deploy/install-ci-key.sh` depuis ton PC,
+   avec ta clé SSH chargée et `gh` connecté. Le relancer remplace la clé.
+5. Ajouter le bloc Caddy décrit plus haut, puis recharger Caddy.
