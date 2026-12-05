@@ -1,0 +1,125 @@
+/*
+ * Page À propos (Contact.dc.html, <helmet><style>) : liens « Sur cette page », parcours en
+ * deux colonnes autour d'une ligne qui suit la lecture, formations. Même règle de cascade que base.css.
+ */
+@layer components {
+  /* « Sur cette page » */
+  .yv-jump { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s; }
+  .yv-jump:hover { transform: translateY(-3px); border-color: var(--line) !important; }
+
+  /* Parcours : recherche à gauche, expériences à droite, ligne au centre. */
+  .yv-tlgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+    grid-template-areas: 'l c r';
+    align-items: start;
+  }
+  .yv-tlL { grid-area: l; justify-self: end; width: 100%; max-width: 480px; }
+  .yv-tlC { grid-area: c; display: flex; justify-content: center; padding-top: 22px; }
+  .yv-tlR { grid-area: r; justify-self: start; width: 100%; max-width: 480px; }
+  .yv-tlcard {
+    position: relative;
+    box-sizing: border-box;
+    padding: 20px 22px;
+    border-radius: 16px;
+    border: 1px solid var(--hair);
+    background: var(--card);
+    box-shadow: var(--lift);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .yv-tick-l, .yv-tick-r { position: absolute; top: 30px; width: 36px; height: 1px; }
+  .yv-tick-l { right: -36px; background: var(--research); }
+  .yv-tick-r { left: -36px; background: #f47721; }
+  .yv-dot { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--hair); }
+  .yv-tlline {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: var(--hair);
+  }
+  /* Remplissage : plein sans JavaScript ou en mouvement réduit ; sinon la part lue (--p, TimelineProgress). */
+  .yv-tlfill { bottom: auto; height: 100%; background: linear-gradient(180deg, var(--researchLine), #f47721); }
+  [data-motion] .yv-tlfill { height: calc(var(--p, 0) * 100%); }
+  /* Catégorie de l'entrée : lue au lecteur d'écran, affichée quand les colonnes s'empilent. */
+  .yv-cat-sm {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* Sans date, la ligne ne contient que la catégorie masquée : elle ne doit pas prendre de place. */
+  .yv-tlmeta:not(:has(.yv-tldate)) { position: absolute; }
+
+  [data-motion] .yv-tlrow .yv-tlL {
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-motion] .yv-tlrow .yv-tlR {
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 0.5s ease 0.08s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s;
+  }
+  [data-motion] .yv-tlrow .yv-dot {
+    transform: scale(0.4);
+    opacity: 0.5;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
+  }
+  [data-motion] .yv-tlrow[data-in] .yv-tlL, [data-motion] .yv-tlrow[data-in] .yv-tlR { opacity: 1; transform: none; }
+  [data-motion] .yv-tlrow[data-in] .yv-dot { transform: none; opacity: 1; }
+
+  /*
+   * Formations : quatre colonnes reliées par un rail. Classes propres : la maquette réutilise
+   * yv-fgrid, la grille du pied de page, dont la règle à 899 px ajoute un padding-top de 44 px.
+   */
+  .yv-edrail { position: absolute; left: 12.5%; right: 12.5%; top: 32px; height: 1px; background: var(--line); }
+  .yv-edgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .yv-edcard {
+    width: 100%;
+    box-sizing: border-box;
+    flex: 1;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--hair);
+    background: var(--card);
+    box-shadow: var(--lift);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  @media (max-width: 1099px) {
+    .yv-edgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .yv-edrail { display: none; }
+  }
+  @media (max-width: 899px) {
+    .yv-edgrid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  @media (max-width: 759px) {
+    .yv-tlline { left: 15px; }
+    .yv-tlgrid { grid-template-columns: 30px minmax(0, 1fr); grid-template-areas: 'c l' 'c r'; row-gap: 14px; }
+    .yv-tlC { justify-content: flex-start; padding-left: 7px; }
+    .yv-tlL, .yv-tlR { max-width: none; justify-self: stretch; }
+    .yv-tick-l, .yv-tick-r { display: none; }
+    .yv-tlhead { display: none; }
+    .yv-cat-sm {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      display: inline-flex;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .yv-tlmeta:not(:has(.yv-tldate)) { position: static; }
+  }
+}

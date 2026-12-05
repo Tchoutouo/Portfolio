@@ -36,7 +36,8 @@
      Ici .yv-root est le <body>, dont l'overflow remonte à la fenêtre si <html> reste visible :
      ce clip sur <html> garde celui du <body> en place. clip ne crée pas de zone de défilement,
      l'en-tête reste donc collant. */
-  html { background: var(--bg); overflow-x: clip; }
+  /* Une ancre (#parcours, #contact…) arrive sous l'en-tête collant (71 px), pas dessous. */
+  html { background: var(--bg); overflow-x: clip; scroll-padding-top: 72px; }
   body { margin: 0; }
   a { color: inherit; }
   a:hover { color: inherit; }

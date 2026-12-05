@@ -9,6 +9,8 @@ type RevealProps = {
   id?: string;
   className?: string;
   style?: CSSProperties;
+  /** Fondu de l'élément lui-même (yv-rv). Sans : seuls ses enfants s'animent, d'après data-in. */
+  fade?: boolean;
   children?: ReactNode;
 } & Record<`data-${string}`, string | number | undefined>;
 
@@ -34,7 +36,7 @@ function getObserver(): IntersectionObserver {
  * le script de tête quand le JavaScript tourne sans préférence de mouvement réduit (base.css).
  * L'élément reçoit `data-in` à son entrée dans l'écran (`yv-in` sert déjà aux champs de formulaire).
  */
-export function Reveal({ as: Tag = 'div', className, ...props }: RevealProps) {
+export function Reveal({ as: Tag = 'div', className, fade = true, ...props }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -45,5 +47,6 @@ export function Reveal({ as: Tag = 'div', className, ...props }: RevealProps) {
     return () => io.unobserve(element);
   }, []);
 
-  return <Tag ref={ref as never} className={className ? `yv-rv ${className}` : 'yv-rv'} {...props} />;
+  const classes = [fade ? 'yv-rv' : null, className].filter(Boolean).join(' ');
+  return <Tag ref={ref as never} className={classes || undefined} {...props} />;
 }
