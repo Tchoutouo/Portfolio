@@ -36,7 +36,8 @@
     "rights": "Tous droits réservés."
   },
   "placeholders": {
-    "shot": "[Capture à venir]"
+    "shot": "[Capture à venir]",
+    "artFig": "[Illustration de l'article]"
   },
   "home": {
     "avail": "Disponible immédiatement",
@@ -209,7 +210,9 @@
       "dev": "Développement",
       "teaching": "Formation"
     },
-    "blogCount": "{count, plural, one {# article} other {# articles}}"
+    "blogCount": "{count, plural, one {# article} other {# articles}}",
+    "soon": "Premiers articles bientôt",
+    "readTime": "{count} min de lecture"
   },
   "article": {
     "artToc": "Sommaire",

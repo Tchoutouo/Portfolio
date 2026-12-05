@@ -1,0 +1,17 @@
+/*
+ * Portrait illustré (Article.dc.html, Assistant.dc.html) : état de repos. Les états de
+ * l'assistant (écoute, réflexion, parole) viendront avec lui. Le mouvement réduit coupe le
+ * clignement (règle globale de base.css).
+ */
+@layer components {
+  .yv-av { display: block; flex: 0 0 auto; overflow: visible; }
+  .yv-av-ring { stroke: #2a3a40; transition: stroke 0.3s; }
+  .yv-av-eye { transform-box: fill-box; transform-origin: center; animation: yv-blink 5.2s infinite; }
+  .yv-av-eye + .yv-av-eye { animation-delay: 0.04s; }
+  .yv-av-dots { opacity: 0; }
+}
+
+@keyframes yv-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  95.5% { transform: scaleY(0.12); }
+}

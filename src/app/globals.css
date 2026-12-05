@@ -16,6 +16,8 @@
 @import '../styles/case-study.css';
 @import '../styles/about.css';
 @import '../styles/research.css';
+@import '../styles/blog.css';
+@import '../styles/avatar.css';
 
 /* Couleurs du thème courant : résolues à l'usage, donc sensibles à data-theme. */
 @theme inline {

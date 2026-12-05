@@ -2,7 +2,7 @@ import 'server-only';
 import { content } from '@content/index';
 import type { Locale } from '@/i18n/routing';
 import { isMissing, show, SHOW_PLACEHOLDERS, type Missing } from './missing';
-import type { CaseStudy, Education, Profile, Project, Publication, TimelineEntry } from './schemas';
+import type { BlogPlaceholder, BlogTheme, CaseStudy, Education, Profile, Project, Publication, TimelineEntry } from './schemas';
 
 type Plain = string | number | boolean | null | undefined;
 
@@ -137,4 +137,22 @@ export function getHome(locale: Locale, placeholders: boolean = SHOW_PLACEHOLDER
 
 export function getProfile(locale: Locale, placeholders: boolean = SHOW_PLACEHOLDERS): ProfileView {
   return resolve(content.profile, locale, placeholders);
+}
+
+export type BlogPlaceholderView = { theme: BlogTheme; title: string; excerpt: string; meta: string };
+
+/**
+ * Blog : couleur de chaque thème, et cartes d'emplacement de la maquette (Blog.dc.html), qui
+ * n'apparaissent qu'avec les emplacements visibles (spec, contenus manquants).
+ */
+export function getBlog(locale: Locale, placeholders: boolean = SHOW_PLACEHOLDERS) {
+  const card = (placeholder: BlogPlaceholder): BlogPlaceholderView => {
+    const view = resolve(placeholder, locale, true);
+    return { theme: view.theme, title: view.title ?? '', excerpt: view.excerpt ?? '', meta: view.meta ?? '' };
+  };
+  return {
+    colors: content.blogThemeColors,
+    featured: placeholders ? card(content.blogFeatured) : null,
+    placeholders: placeholders ? content.blogPlaceholders.map(card) : [],
+  };
 }

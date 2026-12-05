@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  getCareer,
-  getCaseStudy,
-  getHome,
-  getProfile,
-  getProject,
-  getProjects,
-  getPublications,
-} from '@/lib/content/resolve';
+import { getBlog, getCareer, getCaseStudy, getHome, getProfile, getProject, getProjects, getPublications } from '@/lib/content/resolve';
 
 // Deuxième argument : afficher les emplacements (développement) ou non (production).
 const PROD = false;
@@ -111,5 +103,29 @@ describe('profil', () => {
     expect(profile.proEmail).toBeNull();
     expect(profile.cv).toBeNull();
     expect(profile.scholar).toBeNull();
+  });
+});
+
+describe('blog', () => {
+  it('en production, ni carte à la une ni carte d’emplacement', () => {
+    const blog = getBlog('fr', false);
+    expect(blog.featured).toBeNull();
+    expect(blog.placeholders).toEqual([]);
+  });
+
+  it('en développement, la carte à la une et les six cartes de la maquette', () => {
+    const blog = getBlog('fr', true);
+    expect(blog.featured).toEqual({
+      theme: 'agents',
+      title: "[Titre de l'article à rédiger]",
+      excerpt: '[Résumé en deux lignes : le problème traité et ce que le lecteur apprend.]',
+      meta: '[Date] · [x] min de lecture',
+    });
+    expect(blog.placeholders.map((card) => card.theme)).toEqual(['agents', 'genai', 'research', 'dev', 'teaching', 'agents']);
+    expect(getBlog('en', true).placeholders[0]?.meta).toBe('[Date] · [x] min read');
+  });
+
+  it('chaque thème a sa couleur', () => {
+    expect(getBlog('fr', false).colors).toEqual({ agents: '#F47721', genai: '#C6F15B', research: '#00C9D8', dev: '#835CFF', teaching: '#C6F15B' });
   });
 });

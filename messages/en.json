@@ -36,7 +36,8 @@
     "rights": "All rights reserved."
   },
   "placeholders": {
-    "shot": "[Screenshot coming]"
+    "shot": "[Screenshot coming]",
+    "artFig": "[Article illustration]"
   },
   "home": {
     "avail": "Available now",
@@ -209,7 +210,9 @@
       "dev": "Development",
       "teaching": "Training"
     },
-    "blogCount": "{count, plural, one {# article} other {# articles}}"
+    "blogCount": "{count, plural, one {# article} other {# articles}}",
+    "soon": "First articles coming soon",
+    "readTime": "{count} min read"
   },
   "article": {
     "artToc": "Contents",

@@ -19,6 +19,8 @@
   --tech: #00c9d8;
   --techFg: #101b20;
   --research: #00c9d8;
+  /* Violet en texte (blog, « Développement ») : #835cff n'atteint que 3,7:1 sur les cartes sombres. */
+  --violet: #a88dff;
   --researchFg: #101b20;
   --researchLine: #00c9d8;
   --hair: rgba(244, 119, 33, 0.28);
@@ -62,6 +64,7 @@
   --tech: #007a84;
   --techFg: #ffffff;
   --research: #007a84;
+  --violet: #5b3bd1;
   --researchFg: #ffffff;
   --researchLine: #007a84;
   --hair: rgba(166, 74, 12, 0.24);

@@ -1,0 +1,71 @@
+/*
+ * Blog et article (Blog.dc.html, Article.dc.html, <helmet><style>). Les cartes, filtres et
+ * étiquettes (pg-card, pg-chip, pg-status) viennent de research.css. Même règle de cascade
+ * que base.css.
+ */
+@layer components {
+  .blog-thumb { position: relative; display: block; background: #0c1519; }
+  .blog-feat { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); overflow: hidden; color: var(--fg); text-decoration: none; }
+  .blog-feat .blog-thumb { min-height: 300px; }
+  .blog-card { height: 100%; display: flex; flex-direction: column; overflow: hidden; color: var(--fg); text-decoration: none; }
+  .blog-card .blog-thumb { aspect-ratio: 16 / 9; }
+  /* Seule une carte qui mène à un article réagit au survol. */
+  a.blog-card, a.blog-feat { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.15s; }
+  a.blog-card:hover, a.blog-feat:hover { border-color: var(--line); transform: translateY(-3px); }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+  /* Article */
+  .art-cover { position: relative; aspect-ratio: 21 / 9; border-radius: 20px; overflow: hidden; background: #0c1519; border: 1px solid #2a3a40; }
+  .art-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 96px;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 680px);
+    gap: 56px;
+    justify-content: center;
+  }
+  /* Sans titre de niveau 2, pas de sommaire : le corps reste seul, centré. */
+  .art-wrap:not(:has(> .art-toc)) { grid-template-columns: minmax(0, 680px); }
+  .art-toc { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .art-body { min-width: 0; display: flex; flex-direction: column; gap: 22px; font-size: 18px; line-height: 1.75; }
+  /* Le paragraphe d'introduction est plein ; la suite du texte, atténuée (maquette). */
+  .art-body > :where(p, ul, ol, blockquote) { margin: 0; color: var(--muted); }
+  .art-body > p:first-child { color: var(--fg); }
+  .art-body > :where(ul, ol) { padding-left: 1.3em; }
+  .art-body > blockquote { padding-left: 18px; border-left: 3px solid var(--line); }
+  .art-body > h2 { margin: 18px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; }
+  .art-body > h3 { margin: 10px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.3; }
+  .art-body > pre {
+    margin: 0;
+    padding: 20px;
+    border-radius: 14px;
+    background: #0c1519;
+    border: 1px solid #2a3a40;
+    color: #dde3e0;
+    font: 14px/1.65 var(--font-mono);
+    overflow-x: auto;
+  }
+  .art-body :not(pre) > code { font-family: var(--font-mono); font-size: 0.88em; padding: 0.1em 0.35em; border-radius: 6px; background: var(--navHover); }
+  .art-body :where(p, li, blockquote) a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .art-note {
+    padding: 18px 20px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    border-left: 4px solid #c6f15b;
+    background: var(--card);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .art-note strong { display: block; margin-bottom: 4px; }
+  .art-note > p { margin: 0; }
+
+  @media (min-width: 900px) and (max-width: 1100px) {
+    .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 899px) {
+    .blog-grid, .blog-feat { grid-template-columns: minmax(0, 1fr); }
+    .art-wrap, .art-wrap:not(:has(> .art-toc)) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .art-toc { position: static; }
+  }
+}
