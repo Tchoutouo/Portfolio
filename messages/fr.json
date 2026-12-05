@@ -78,6 +78,7 @@
       "domain": "Domaine",
       "tech": "Technologie"
     },
+    "nodeLabel": "{type} : {label}",
     "linked": "Relié à {count, plural, one {# élément} other {# éléments}} :",
     "nLinks": "{count, plural, one {# élément} other {# éléments}}",
     "svcIntro": "Du logiciel sur mesure aux agents IA, avec la rigueur de la recherche, et des formations pour faire monter vos équipes en compétence.",

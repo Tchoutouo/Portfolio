@@ -1,0 +1,24 @@
+/*
+ * Graphe des relations (Home.dc.html, <helmet><style>). Même règle de cascade que base.css :
+ * !important l'emporte sur les utilitaires, le reste leur cède.
+ */
+@layer components {
+  /* Trame de points du cadre. */
+  .yv-gbox { background-image: radial-gradient(var(--dot) 1px, transparent 1.4px); background-size: 24px 24px; }
+  .yv-node {
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, opacity 0.25s, padding 0.3s;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .yv-node:active { cursor: grabbing; }
+  .yv-lbl {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: middle;
+    transition: max-width 0.3s ease, opacity 0.2s;
+  }
+  .yv-edge { transition: opacity 0.25s, stroke 0.25s; }
+  .yv-chip { transition: background-color 0.12s, border-color 0.12s; }
+  .yv-chip:hover { border-color: var(--fg) !important; }
+}

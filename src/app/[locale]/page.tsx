@@ -1,5 +1,6 @@
 import { setRequestLocale } from 'next-intl/server';
 import { ContactSection } from '@/components/contact/ContactSection';
+import { GraphStatic } from '@/components/graph/GraphStatic';
 import { Hero } from '@/components/home/Hero';
 import { Services } from '@/components/home/Services';
 import { SkillsTree } from '@/components/home/SkillsTree';
@@ -16,7 +17,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         <Hero />
         <FeaturedProjects />
         <SkillsTree />
-        {/* Tâche 9 : graphe des relations (#relations), entre les compétences et les services. */}
+        <GraphStatic />
         <Services />
         <ContactSection id="travailler" />
       </main>

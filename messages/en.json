@@ -78,6 +78,7 @@
       "domain": "Domain",
       "tech": "Technology"
     },
+    "nodeLabel": "{type}: {label}",
     "linked": "Linked to {count, plural, one {# item} other {# items}}:",
     "nLinks": "{count, plural, one {# item} other {# items}}",
     "svcIntro": "From custom software to AI agents, with the rigour of research, and training to upskill your teams.",
