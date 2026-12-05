@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
+import { useCopy } from '@/components/ui/useCopy';
 import type { IconName } from '@/lib/icons';
 import { CopyButton } from './CopyButton';
 
@@ -18,21 +18,7 @@ export type Channel = { label: string; icon: IconName; values: ChannelValue[] };
 /** Grille « Comment me contacter ? » ; une seule zone annonce la copie, pour tout le bloc. */
 export function ContactChannels({ channels }: { channels: Channel[] }) {
   const t = useTranslations('contact');
-  const [copied, setCopied] = useState<string | null>(null);
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const copy = (value: string) => {
-    // Pas de confirmation sans copie réelle (contexte non sécurisé, permission refusée).
-    navigator.clipboard?.writeText(value).then(
-      () => {
-        setCopied(value);
-        window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => setCopied(null), 2200);
-      },
-      () => undefined,
-    );
-  };
+  const { copied, copy } = useCopy();
 
   return (
     <>

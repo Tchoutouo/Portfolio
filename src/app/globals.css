@@ -15,6 +15,7 @@
 @import '../styles/contact.css';
 @import '../styles/case-study.css';
 @import '../styles/about.css';
+@import '../styles/research.css';
 
 /* Couleurs du thème courant : résolues à l'usage, donc sensibles à data-theme. */
 @theme inline {
