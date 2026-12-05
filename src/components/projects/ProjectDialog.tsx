@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import type { ProjectView } from '@/lib/content/resolve';
 import { ProjectCover } from './ProjectCover';
 import { ProjectLinkAnchor } from './ProjectLinkAnchor';
-import { StackCoin } from './StackLogo';
+import { StackPills } from './StackLogo';
 
 type Props = {
   project: ProjectView | null;
@@ -105,18 +105,7 @@ export function ProjectDialog({ project, open, onClose, placeholders }: Props) {
             ) : null}
             <div className="flex flex-col items-center gap-3.5">
               <span className="text-[15px] font-semibold">{t('skillsUsed')}</span>
-              <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0">
-                {project.stack.map((item) => (
-                  <li
-                    key={item.label}
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-hair bg-[var(--card)] text-[14px]"
-                    style={{ padding: `0 14px 0 ${item.pill ? 14 : 6}px` }}
-                  >
-                    {item.pill ? null : <StackCoin item={item} size={28} iconSize={15} monoSize={10} />}
-                    {item.label}
-                  </li>
-                ))}
-              </ul>
+              <StackPills stack={project.stack} className="justify-center" />
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3">
               {project.links.map((link, i) => (

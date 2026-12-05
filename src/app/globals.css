@@ -13,6 +13,7 @@
 @import '../styles/projects.css';
 @import '../styles/graph.css';
 @import '../styles/contact.css';
+@import '../styles/case-study.css';
 
 /* Couleurs du thème courant : résolues à l'usage, donc sensibles à data-theme. */
 @theme inline {

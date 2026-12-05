@@ -1,0 +1,65 @@
+/*
+ * Pages de projet (CaseStudy.dc.html, <helmet><style>) : couverture, étiquettes, schéma
+ * d'architecture et lien vers le projet suivant. Même règle de cascade que base.css.
+ */
+@layer components {
+  .cs-cover {
+    aspect-ratio: 21 / 9;
+    border-radius: 20px;
+    background: #0c1519;
+    border: 1px solid #2a3a40;
+    position: relative;
+    overflow: hidden;
+  }
+  .cs-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .cs-arch-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .cs-node {
+    flex: 1 1 150px;
+    max-width: 230px;
+    min-width: 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+  .cs-node[data-tone='ai'] { border-color: #c6f15b; }
+  .cs-node[data-tone='data'] { border-color: #00c9d8; }
+  .cs-node[data-tone='app'] { border-color: #f47721; }
+  .cs-down { display: flex; justify-content: center; color: var(--muted); }
+  /*
+   * La fiche accompagne la lecture quand elle est à côté du récit : 260 (fiche) + 72 (écart)
+   * + 560 (récit) + 2 × 24 (marges) = 940 px de page, plus la barre de défilement (jusqu'à
+   * 20 px) que la largeur des media queries inclut. Plus étroit, la fiche passe au-dessus du
+   * récit et, collante, le recouvrirait (la maquette la colle à toutes les largeurs).
+   */
+  @media (min-width: 960px) {
+    .cs-facts { position: sticky; top: 96px; }
+  }
+  .cs-next-t {
+    background-image: linear-gradient(#f47721, #f47721);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 3px;
+    transition: background-size 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .cs-next:hover .cs-next-t, .cs-next:focus-visible .cs-next-t { background-size: 100% 3px; }
+
+  @media (max-width: 759px) {
+    .cs-cover { aspect-ratio: 4 / 3; }
+    .cs-node { flex-basis: 100%; max-width: none; }
+  }
+}

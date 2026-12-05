@@ -79,6 +79,30 @@ export function getCaseStudy(locale: Locale, slug: string, placeholders: boolean
   return study ? resolve(study, locale, placeholders) : null;
 }
 
+/** Page d'un projet : étude de cas complète quand elle existe, sinon page légère. */
+export type ProjectPage = { kind: 'full'; project: ProjectView; study: CaseStudyView } | { kind: 'light'; project: ProjectView };
+
+export function getProjectPage(locale: Locale, slug: string, placeholders: boolean = SHOW_PLACEHOLDERS): ProjectPage | null {
+  const project = getProject(locale, slug, placeholders);
+  if (!project) return null;
+  const study = getCaseStudy(locale, slug, placeholders);
+  return study ? { kind: 'full', project, study } : { kind: 'light', project };
+}
+
+/**
+ * Lien « suivant » d'une page de projet : l'étude de cas suivante pour une étude (champ `next`),
+ * sinon le projet suivant dans l'ordre de la page Projets, en boucle.
+ */
+export function nextProject(locale: Locale, slug: string): { slug: string; title: string } | null {
+  const projects = content.projects;
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index < 0) return null;
+  const study = content.caseStudies.find((c) => c.slug === slug);
+  const target = study ? study.next : projects[(index + 1) % projects.length].slug;
+  const project = getProject(locale, target);
+  return project ? { slug: project.slug, title: project.title } : null;
+}
+
 export function getCareer(locale: Locale, placeholders: boolean = SHOW_PLACEHOLDERS) {
   return {
     research: resolve(content.research, locale, placeholders),

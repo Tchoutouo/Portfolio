@@ -12,13 +12,15 @@ type Props = {
   variant?: 'card' | 'dialog';
   /** Largeurs d'affichage, pour le choix de la source de l'image. */
   sizes?: string;
+  /** Image de la zone visible au chargement (LCP) : préchargée. */
+  preload?: boolean;
 };
 
 /**
  * Visuel d'un projet : la capture quand elle existe, sinon un motif (graphe, blocs, vision).
  * Décoratif : le titre du projet est donné à côté.
  */
-export function ProjectCover({ cover, accent, variant = 'card', sizes = '(max-width: 759px) 80vw, 600px' }: Props) {
+export function ProjectCover({ cover, accent, variant = 'card', sizes = '(max-width: 759px) 80vw, 600px', preload = false }: Props) {
   if (cover.type === 'image') {
     return (
       <Image
@@ -26,6 +28,7 @@ export function ProjectCover({ cover, accent, variant = 'card', sizes = '(max-wi
         alt=""
         fill
         sizes={sizes}
+        preload={preload}
         placeholder="blur"
         className="object-cover"
         style={{ objectPosition: variant === 'dialog' ? '50% 12%' : '50% 0%' }}
