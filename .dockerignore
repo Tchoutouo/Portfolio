@@ -1,0 +1,16 @@
+# Contexte de construction de l'image : le code, les contenus et public/, sans le reste.
+.git
+.github
+.next
+node_modules
+deploy
+docs
+tests
+test-results
+playwright-report
+blob-report
+coverage
+.superpowers
+*.log
+*.tsbuildinfo
+.env*

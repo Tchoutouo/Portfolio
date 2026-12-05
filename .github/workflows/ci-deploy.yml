@@ -1,0 +1,88 @@
+# CI / déploiement continu du portfolio
+#   - toutes les branches et pull requests : tests uniquement
+#   - push sur `main` : tests, puis déploiement en production (https://yvaltt.com)
+# Le VPS construit l'image et revient tout seul à la version précédente si la nouvelle
+# n'est pas en bonne santé (deploy/vps/deploy.sh). Voir deploy/README.md.
+name: CI / Déploiement
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Dépendances
+        run: npm ci --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Types
+        run: npm run typecheck
+      - name: Tests unitaires
+        run: npm test
+
+      - name: Scripts de déploiement — lint
+        run: shellcheck -x deploy/vps/*.sh deploy/vps/tests/*.sh
+      - name: Scripts de déploiement — tests
+        run: |
+          bash deploy/vps/tests/test_lib.sh
+          bash deploy/vps/tests/test_deploy.sh
+          bash deploy/vps/tests/test_deploy_flow.sh
+
+      - name: Chromium pour les tests de bout en bout
+        run: npx playwright install --with-deps chromium
+      - name: Tests de bout en bout
+        run: npm run test:e2e
+
+  deploy:
+    name: Déploiement
+    needs: tests
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    # Attente du verrou (20 min max) + construction + santé. Si le job est coupé, le
+    # déploiement continue quand même sur le VPS (détaché, journal dans /opt/portfolio/logs).
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://yvaltt.com
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Clé SSH de déploiement
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # La clé ne peut lancer que /opt/portfolio/bin/deploy.sh (commande forcée) : le VPS
+      # valide la requête et vérifie que le commit appartient à main.
+      - name: Déploiement sur le VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=30 \
+            "root@${VPS_HOST}" "deploy ${GITHUB_SHA}"

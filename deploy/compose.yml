@@ -1,0 +1,30 @@
+# Conteneur du portfolio sur le VPS, lancé par deploy/vps/deploy.sh (projet Compose « portfolio ») :
+#   IMAGE_TAG : 12 premiers caractères du tree hash du commit déployé ;
+#   ENV_DIR   : /opt/portfolio/prod, dont web.env (secrets lus à l'exécution, root, droits 600).
+# Aucun port publié : Caddy, sur le réseau « web », joint portfolio-web:3000.
+services:
+  web:
+    image: portfolio-web:${IMAGE_TAG:?}
+    build:
+      context: ..
+    container_name: portfolio-web
+    restart: unless-stopped
+    env_file:
+      - ${ENV_DIR:?}/web.env
+    environment:
+      # Sans cette valeur, Docker met l'identifiant du conteneur dans HOSTNAME (voir Dockerfile).
+      HOSTNAME: 0.0.0.0
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1000,gid=1000
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - web
+
+networks:
+  web:
+    external: true

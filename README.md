@@ -23,6 +23,10 @@ npm run test:e2e      # tests de bout en bout (Playwright, sur le build de produ
 
 Avant le premier `test:e2e` : `npx playwright install chromium`.
 
+## Mise en ligne
+
+Un push sur `main` lance les tests puis le déploiement sur le VPS (https://yvaltt.com) ; un push sur une autre branche lance seulement les tests. Voir `deploy/README.md`.
+
 ## Variables d'environnement
 
 Voir `.env.example`. Les secrets ne sont jamais versionnés : ils vivent dans `.env.local` en local et dans `/opt/portfolio/prod/web.env` sur le VPS.
