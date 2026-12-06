@@ -15,7 +15,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "content:todo": "tsx scripts/content-todo.ts"
+    "content:todo": "tsx scripts/content-todo.ts",
+    "icons": "tsx scripts/make-icons.mts"
   },
   "dependencies": {
     "@types/nodemailer": "~8.0.2",
@@ -40,6 +41,7 @@
     "@types/react-dom": "~19.3.0",
     "eslint": "~9.39.5",
     "eslint-config-next": "~16.5.0",
+    "sharp": "~0.35.6",
     "tailwindcss": "~4.3.5",
     "tsx": "~4.23.15",
     "typescript": "~6.0.3",

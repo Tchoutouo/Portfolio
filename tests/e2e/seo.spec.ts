@@ -149,3 +149,23 @@ test.describe('sitemap et robots', () => {
     expect(text).not.toContain('/og');
   });
 });
+
+test.describe('icônes', () => {
+  test('/favicon.ico : un fichier ICO de trois images', async ({ request }) => {
+    const response = await request.get('/favicon.ico', { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    const body = await response.body();
+    expect([...body.subarray(0, 4)]).toEqual([0, 0, 1, 0]);
+    expect(body.readUInt16LE(4)).toBe(3);
+  });
+
+  test('/fr déclare l’icône Apple : un PNG de 180 × 180', async ({ page, request }) => {
+    await page.goto('/fr');
+    const href = (await page.locator('head link[rel="apple-touch-icon"]').getAttribute('href')) ?? '';
+    expect(href).not.toBe('');
+    const response = await request.get(href);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('image/png');
+    expect(pngSize(await response.body())).toEqual({ width: 180, height: 180 });
+  });
+});
