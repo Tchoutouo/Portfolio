@@ -112,7 +112,11 @@ deploy() {   # deploy <sha> → sortie dans $OUT, code de sortie dans $RC
 current() { cat "$ROOT/prod/current" 2>/dev/null; }
 previous() { cat "$ROOT/prod/previous" 2>/dev/null; }
 running() { cat "$STATE/running" 2>/dev/null; }
-logfile_of() { find "$ROOT/logs" -name "deploy-*-${1:0:7}-*.log" 2>/dev/null | head -1; }
+# Journal le plus récent d'un commit : un même commit peut en avoir plusieurs (un refus, puis un
+# déploiement), et find les rend dans l'ordre du répertoire, qui est arbitraire.
+logfile_of() {
+  find "$ROOT/logs" -name "deploy-*-${1:0:7}-*.log" -printf '%T@ %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-
+}
 
 # 1. Premier déploiement : construction, mise en ligne, santé, nettoyage
 deploy "$C1"
