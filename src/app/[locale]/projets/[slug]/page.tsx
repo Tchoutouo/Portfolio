@@ -10,10 +10,12 @@ import { h2Class, TextSection } from '@/components/case-study/Section';
 import { StepsList } from '@/components/case-study/StepsList';
 import { Header } from '@/components/layout/Header';
 import { StackPills } from '@/components/projects/StackLogo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { content } from '@content/index';
 import { routing, type Locale } from '@/i18n/routing';
 import { SHOW_PLACEHOLDERS } from '@/lib/content/missing';
 import { getProjectPage, nextProject, type ProjectPage } from '@/lib/content/resolve';
+import { breadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { projectHref } from '@/lib/seo/urls';
 
@@ -50,6 +52,12 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
   return (
     <>
       <Header page="project" />
+      <JsonLd
+        data={breadcrumbJsonLd(locale as Locale, [
+          { name: t('common.nav.projects'), href: '/projets' },
+          { name: project.title, href: projectHref(slug) },
+        ])}
+      />
       <main>
         <CaseStudyHeader
           title={project.title}

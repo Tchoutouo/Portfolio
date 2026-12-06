@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArticleLayout } from '@/components/blog/ArticleLayout';
 import { Header } from '@/components/layout/Header';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { routing, type Locale } from '@/i18n/routing';
 import { formatArticleDate, getArticle, listArticles } from '@/lib/blog';
 import { SHOW_PLACEHOLDERS } from '@/lib/content/missing';
 import { getBlog, getProfile } from '@/lib/content/resolve';
+import { blogPostingJsonLd, breadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { articleHref } from '@/lib/seo/urls';
 
@@ -32,10 +34,18 @@ export default async function ArticlePage({ params }: PageProps<'/[locale]/blog/
   setRequestLocale(locale);
   const article = await getArticle(locale as Locale, slug);
   if (!article) notFound();
+  const t = await getTranslations();
 
   return (
     <>
       <Header page="article" />
+      <JsonLd
+        data={breadcrumbJsonLd(locale as Locale, [
+          { name: t('common.nav.blog'), href: '/blog' },
+          { name: article.meta.title, href: articleHref(slug) },
+        ])}
+      />
+      <JsonLd data={blogPostingJsonLd({ meta: article.meta, locale: locale as Locale, profile: getProfile(locale as Locale, false) })} />
       <main>
         <ArticleLayout
           article={article}

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 // Référencement et partage : images de partage, métadonnées, données structurées, sitemap,
 // robots.txt et icônes. Les requêtes ne dépendent pas de l'écran : une seule fois, sur grand écran.
@@ -70,4 +70,59 @@ test.describe('métadonnées', () => {
     expect(response.status()).toBe(200);
     expect(response.headers()['link'] ?? '').not.toContain('hreflang');
   });
+});
+
+/** Les blocs de données structurées d'une page, relus. */
+async function jsonLd(page: Page) {
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  return blocks.map((block) => JSON.parse(block) as Record<string, unknown>);
+}
+
+const ofType = (blocks: Record<string, unknown>[], type: string) => blocks.filter((block) => block['@type'] === type);
+
+test.describe('données structurées', () => {
+  test('/fr : une Person, avec LinkedIn, GitHub et une photo qui répond', async ({ page, request }) => {
+    await page.goto('/fr');
+    const people = ofType(await jsonLd(page), 'Person');
+    expect(people).toHaveLength(1);
+    expect(people[0]?.sameAs).toEqual(
+      expect.arrayContaining(['https://www.linkedin.com/in/valdes-tchoutouo-337b861b0/', 'https://github.com/Tchoutouo']),
+    );
+    const image = new URL(String(people[0]?.image));
+    expect(image.origin).toBe(SITE);
+    expect((await request.get(image.pathname)).status()).toBe(200);
+  });
+
+  test('/en/projects/goo-ai : fil d’Ariane YVALTT › Projects › GOO AI', async ({ page }) => {
+    await page.goto('/en/projects/goo-ai');
+    const [crumbs] = ofType(await jsonLd(page), 'BreadcrumbList');
+    const items = crumbs?.itemListElement as { name: string; item: string }[];
+    expect(items.map((item) => item.name)).toEqual(['YVALTT', 'Projects', 'GOO AI']);
+    expect(items.at(-1)?.item).toBe(`${SITE}/en/projects/goo-ai`);
+  });
+
+  test('/fr/recherche : les deux publications titrées', async ({ page }) => {
+    await page.goto('/fr/recherche');
+    expect(ofType(await jsonLd(page), 'ScholarlyArticle')).toHaveLength(2);
+  });
+
+  test('/en/about : une Person et un fil d’Ariane', async ({ page }) => {
+    await page.goto('/en/about');
+    const blocks = await jsonLd(page);
+    expect(ofType(blocks, 'Person')).toHaveLength(1);
+    expect(ofType(blocks, 'BreadcrumbList')).toHaveLength(1);
+  });
+
+  for (const meta of META_PAGES) {
+    test(`${meta.path} : des blocs lisibles, sans emplacement de contenu manquant`, async ({ page }) => {
+      await page.goto(meta.path);
+      const raw = await page.locator('script[type="application/ld+json"]').allTextContents();
+      expect(raw.length).toBeGreaterThan(0);
+      for (const block of raw) {
+        const texts: string[] = [];
+        JSON.parse(block, (_key, value: unknown) => (typeof value === 'string' && texts.push(value), value));
+        expect(texts.filter((text) => PLACEHOLDER.test(text))).toEqual([]);
+      }
+    });
+  }
 });

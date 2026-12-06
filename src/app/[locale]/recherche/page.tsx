@@ -3,8 +3,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Header } from '@/components/layout/Header';
 import { PublicationsList } from '@/components/research/PublicationsList';
 import { Themes } from '@/components/research/Themes';
+import { JsonLd } from '@/components/seo/JsonLd';
 import type { Locale } from '@/i18n/routing';
-import { getPublications } from '@/lib/content/resolve';
+import { getProfile, getPublications } from '@/lib/content/resolve';
+import { breadcrumbJsonLd, scholarlyArticlesJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/recherche'>): Promise<Metadata> {
@@ -22,10 +24,20 @@ export default async function ResearchPage({ params }: PageProps<'/[locale]/rech
   setRequestLocale(locale);
   const t = await getTranslations();
   const { themes, publications } = getPublications(locale as Locale);
+  // Données structurées : vues de production, sans emplacement de contenu manquant.
+  const papers = scholarlyArticlesJsonLd(getPublications(locale as Locale, false).publications, getProfile(locale as Locale, false));
 
   return (
     <>
       <Header page="research" />
+      <JsonLd
+        data={breadcrumbJsonLd(locale as Locale, [
+          { name: t('research.pubTitle'), href: '/recherche' },
+        ])}
+      />
+      {papers.map((paper) => (
+        <JsonLd key={String(paper.headline)} data={paper} />
+      ))}
       <main>
         <section className="mx-auto flex max-w-300 flex-col gap-5.5 px-6 pt-14 pb-10">
           <span className="text-[13px] font-semibold tracking-[0.1em] text-accent uppercase">{t('common.nav.research')}</span>

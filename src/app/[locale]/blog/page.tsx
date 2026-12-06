@@ -3,9 +3,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { BlogCard } from '@/components/blog/ArticleCard';
 import { BlogIndex } from '@/components/blog/BlogIndex';
 import { Header } from '@/components/layout/Header';
+import { JsonLd } from '@/components/seo/JsonLd';
 import type { Locale } from '@/i18n/routing';
 import { formatArticleDate, listArticles } from '@/lib/blog';
 import { getBlog, type BlogPlaceholderView } from '@/lib/content/resolve';
+import { breadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/blog'>): Promise<Metadata> {
@@ -42,6 +44,11 @@ export default async function BlogPage({ params }: PageProps<'/[locale]/blog'>) 
   return (
     <>
       <Header page="blog" />
+      <JsonLd
+        data={breadcrumbJsonLd(locale as Locale, [
+          { name: t('common.nav.blog'), href: '/blog' },
+        ])}
+      />
       <main>
         <BlogIndex
           cards={cards}
