@@ -273,7 +273,10 @@
       "ok": "consent"
     },
     "errSum": "Please check {count, plural, one {1 field} other {# fields}}: {list}.",
-    "sent": "Thank you {name}. Your message ({subject}) has been sent; the reply will go to {email}."
+    "sent": "Thank you {name}. Your message ({subject}) has been sent; the reply will go to {email}.",
+    "noJsSent": "Message sent, thank you! The reply will go to the email address you gave.",
+    "noJsInvalid": "Your message was not sent: a name, a full email address, a message of at least 10 characters and your consent are required. Please fill in the form below again.",
+    "trapLabel": "Leave this field empty"
   },
   "assistant": {
     "aiOpen": "Ask my assistant",

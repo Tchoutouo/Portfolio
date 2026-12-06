@@ -134,6 +134,78 @@ test.describe('formulaire de contact', () => {
   });
 });
 
+test.describe('formulaire branché sur la vraie API (serveur de test sans SMTP)', () => {
+  test('avec JavaScript : la réponse 503 invite à écrire directement', async ({ page }) => {
+    await page.goto('/fr');
+    await fillValid(page);
+    await send(page);
+    await expect(form(page).getByRole('alert')).toContainText('Le formulaire est indisponible pour le moment.');
+    await expect(form(page).getByRole('link', { name: MAIL })).toHaveAttribute('href', `mailto:${MAIL}`);
+  });
+
+  test('le champ piège : hors de l’écran, caché aux lecteurs d’écran, hors du parcours au clavier', async ({ page }) => {
+    await page.goto('/fr');
+    const trap = form(page).locator('input[name="website"]');
+    await expect(trap).toHaveAttribute('tabindex', '-1');
+    await expect(trap).toHaveAttribute('autocomplete', 'off');
+    // Le locator de `has` se cherche à l'intérieur du conteneur : il ne repart pas de #message.
+    await expect(form(page).locator('[aria-hidden="true"]').filter({ has: page.locator('input[name="website"]') })).toHaveCount(1);
+    await expect(trap).not.toBeInViewport();
+  });
+
+  test('avec JavaScript : la valeur du champ piège part avec le message', async ({ page }) => {
+    const bodies = await answer(page, (route) => route.fulfill({ status: 200, json: { ok: true } }));
+    await page.goto('/fr');
+    await fillValid(page);
+    await form(page)
+      .locator('input[name="website"]')
+      .evaluate((input: HTMLInputElement) => {
+        input.value = 'https://spam.example';
+      });
+    await send(page);
+    await expect(form(page).getByRole('heading', { name: 'Message envoyé' })).toBeVisible();
+    expect(bodies).toEqual([
+      { name: 'Ada Lovelace', mail: 'ada@example.com', subj: 'dev', msg: message, ok: true, locale: 'fr', website: 'https://spam.example' },
+    ]);
+  });
+});
+
+test.describe('sans JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('un envoi valide revient sur la page, à la note « indisponible » avec l’adresse', async ({ page }) => {
+    await page.goto('/fr');
+    await expect(page.locator('#envoi-indisponible')).toBeHidden();
+    await fillValid(page);
+    await send(page);
+    await expect(page).toHaveURL(/\/fr#envoi-indisponible$/);
+    const note = page.locator('#envoi-indisponible');
+    await expect(note).toBeVisible();
+    await expect(note.getByRole('link', { name: MAIL })).toHaveAttribute('href', `mailto:${MAIL}`);
+    await expect(page.locator('#envoi-ok')).toBeHidden();
+  });
+
+  test('un envoi vide mène à la note « invalide »', async ({ page }) => {
+    await page.goto('/fr');
+    await send(page);
+    await expect(page).toHaveURL(/\/fr#envoi-invalide$/);
+    await expect(page.locator('#envoi-invalide')).toBeVisible();
+    await expect(page.locator('#envoi-indisponible')).toBeHidden();
+  });
+
+  test('depuis À propos en anglais, le retour se fait sur la même page', async ({ page }) => {
+    await page.goto('/en/about');
+    const en = form(page);
+    await en.getByRole('textbox', { name: /^Name/ }).fill('Ada');
+    await en.getByRole('textbox', { name: /^Email/ }).fill('ada@example.com');
+    await en.getByRole('textbox', { name: /^Message/ }).fill(message);
+    await en.getByRole('checkbox', { name: /^I agree/ }).check();
+    await en.getByRole('button', { name: 'Send message' }).click();
+    await expect(page).toHaveURL(/\/en\/about#envoi-indisponible$/);
+    await expect(page.locator('#envoi-indisponible')).toContainText('The form is unavailable right now.');
+  });
+});
+
 test.describe('coordonnées', () => {
   test('« Copier » copie l’adresse et l’annonce', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);

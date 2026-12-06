@@ -11,6 +11,8 @@ next-env.d.ts
 # environnement : aucun secret dans le dépôt
 .env*
 !.env.example
+# valeurs publiques du build de production (clés de site, identifiants de statistiques)
+!.env.production
 
 # tests
 test-results/

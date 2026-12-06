@@ -30,6 +30,15 @@ export default defineConfig({
   webServer: {
     // Les tests tournent sur le build de production, où les emplacements sont masqués.
     command: `npm run build && npm run start -- ${PORT}`,
+    // Tests hermétiques : ni widget Turnstile (clé publique de .env.production) ni e-mail réel
+    // (.env.local). Une variable définie, même vide, n'est pas remplacée par les fichiers .env.
+    env: {
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: '',
+      TURNSTILE_SECRET_KEY: '',
+      SMTP_HOST: '',
+      SMTP_USER: '',
+      SMTP_PASS: '',
+    },
     url: `http://localhost:${PORT}/api/health`,
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,

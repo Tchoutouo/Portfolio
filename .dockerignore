@@ -14,3 +14,5 @@ coverage
 *.log
 *.tsbuildinfo
 .env*
+# sauf les valeurs publiques du build (NEXT_PUBLIC_…), versionnées
+!.env.production

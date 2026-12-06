@@ -4,6 +4,7 @@ import photo from '@/assets/yvan-photo.jpg';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import type { Locale } from '@/i18n/routing';
+import { TURNSTILE_SITE_KEY } from '@/lib/contact/config';
 import { known } from '@/lib/content/missing';
 import { getProfile, type ProfileView } from '@/lib/content/resolve';
 import { ContactChannels, type Channel, type ChannelValue } from './ContactChannels';
@@ -100,7 +101,13 @@ export async function ContactSection({ id }: ContactSectionProps) {
         id="message"
         className="yv-form mx-auto box-border w-full max-w-205 rounded-[20px] border border-hair bg-[var(--card)] p-8.5 shadow-[var(--lift)]"
       >
-        <ContactForm email={profile.contactEmail} legalEmail={known(profile.proEmail) ?? profile.contactEmail} locale={locale} />
+        <ContactForm
+          email={profile.contactEmail}
+          legalEmail={known(profile.proEmail) ?? profile.contactEmail}
+          locale={locale}
+          page={id === 'contact' ? 'about' : 'home'}
+          turnstileSiteKey={TURNSTILE_SITE_KEY}
+        />
       </Reveal>
     </>
   );

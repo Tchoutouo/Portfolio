@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import type { Locale } from '@/i18n/routing';
 import {
@@ -15,6 +15,7 @@ import {
   type ContactField,
   type ContactSubject,
 } from '@/lib/contact/validate';
+import { Turnstile, type TurnstileHandle } from './Turnstile';
 
 type Values = { name: string; mail: string; subj: ContactSubject | ''; msg: string; ok: boolean };
 const EMPTY: Values = { name: '', mail: '', subj: '', msg: '', ok: false };
@@ -23,12 +24,15 @@ type Status = 'idle' | 'loading' | 'sent' | 'unavailable' | 'rate';
 type FocusTarget = 'summary' | 'notice' | 'sent' | 'name';
 type Outcome = { status: 'sent' | 'unavailable' | 'rate' } | { status: 'invalid'; errors: ContactErrors };
 
+/** Ce qui accompagne les champs : le champ piège s'il est rempli, le jeton Turnstile s'il existe. */
+type Extras = { website?: string; turnstile?: string };
+
 /**
  * Envoi à POST /api/contact. 200 : envoyé ; 400 : erreurs par champ ; 429 : trop d'envois.
- * Tout le reste (503 sans SMTP, réponse qui n'est pas du JSON, réseau coupé) : on propose
- * d'écrire directement.
+ * Tout le reste (503 sans SMTP, 403 Turnstile refusé, réponse qui n'est pas du JSON, réseau
+ * coupé) : on propose d'écrire directement.
  */
-async function post(data: ContactData): Promise<Outcome> {
+async function post(data: ContactData & Extras): Promise<Outcome> {
   try {
     const response = await fetch('/api/contact', {
       method: 'POST',
@@ -52,6 +56,8 @@ async function post(data: ContactData): Promise<Outcome> {
 const inputClass =
   'yv-in box-border w-full rounded-[10px] border bg-surface2 font-sans text-[16px] text-fg';
 const labelClass = 'text-[13px] font-semibold tracking-[0.06em] uppercase';
+/** Notes de l'envoi sans JavaScript : yv-note les cache, sauf la cible de l'adresse (contact.css). */
+const noteClass = 'yv-note m-0 rounded-[12px] border px-4 py-3 text-[14px] leading-[1.5]';
 
 function Required() {
   return (
@@ -67,10 +73,14 @@ type ContactFormProps = {
   /** Adresse de la mention RGPD : la professionnelle quand elle existe, comme dans le pied de page. */
   legalEmail: string;
   locale: Locale;
+  /** Page d'origine, où revient un envoi sans JavaScript. */
+  page: 'home' | 'about';
+  /** Clé de site Turnstile ; vide : pas de widget. */
+  turnstileSiteKey: string;
 };
 
 /** Formulaire « Envoyez-moi un message » (Home.dc.html #message), partagé avec À propos. */
-export function ContactForm({ email, legalEmail, locale }: ContactFormProps) {
+export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey }: ContactFormProps) {
   const t = useTranslations('contact');
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -78,16 +88,23 @@ export function ContactForm({ email, legalEmail, locale }: ContactFormProps) {
   const [sent, setSent] = useState<ContactData | null>(null);
 
   // Focus après le rendu qui fait apparaître sa cible (résumé, avis, confirmation, premier champ).
+  // La cible est notée AVANT les changements d'état : un envoi rejoué par React après
+  // l'hydratation peut afficher le résumé dès le premier setState.
   const focusNext = useRef<FocusTarget | null>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const noticeRef = useRef<HTMLDivElement>(null);
   const sentRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+  // Champ piège, non contrôlé : sa valeur n'est lue qu'au moment de l'envoi.
+  const trapRef = useRef<HTMLInputElement>(null);
+  const captcha = useRef<TurnstileHandle>(null);
   useEffect(() => {
     const target = focusNext.current;
     if (!target) return;
+    const element = { summary: summaryRef, notice: noticeRef, sent: sentRef, name: nameRef }[target].current;
+    if (!element) return; // rendu intermédiaire : la cible n'est pas encore là
     focusNext.current = null;
-    ({ summary: summaryRef, notice: noticeRef, sent: sentRef, name: nameRef })[target].current?.focus();
+    element.focus();
   });
 
   const update = (key: keyof Values) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -107,36 +124,46 @@ export function ContactForm({ email, legalEmail, locale }: ContactFormProps) {
     if (status === 'loading') return;
     const result = validateContact({ ...values, locale });
     if (!result.ok) {
+      focusNext.current = 'summary';
       setErrors(result.errors);
       setStatus('idle');
-      focusNext.current = 'summary';
       return;
     }
     setErrors({});
     setStatus('loading');
-    const outcome = await post(result.data);
+    const extras: Extras = {};
+    const trap = trapRef.current?.value ?? '';
+    if (trap) extras.website = trap;
+    if (turnstileSiteKey) extras.turnstile = (await captcha.current?.token()) ?? '';
+    const outcome = await post({ ...result.data, ...extras });
+    captcha.current?.reset();
     if (outcome.status === 'invalid') {
+      focusNext.current = 'summary';
       setErrors(outcome.errors);
       setStatus('idle');
-      focusNext.current = 'summary';
     } else if (outcome.status === 'sent') {
+      focusNext.current = 'sent';
       setSent(result.data);
       setStatus('sent');
-      focusNext.current = 'sent';
     } else {
-      setStatus(outcome.status);
       focusNext.current = 'notice';
+      setStatus(outcome.status);
     }
   };
 
   const reset = () => {
+    focusNext.current = 'name';
     setValues(EMPTY);
     setErrors({});
     setSent(null);
     setStatus('idle');
-    focusNext.current = 'name';
   };
 
+  const mailLink = (chunks: ReactNode) => (
+    <a className="yv-ul font-medium wrap-anywhere" href={`mailto:${email}`}>
+      {chunks}
+    </a>
+  );
   const lowerFirst = (text: string) => text.charAt(0).toLocaleLowerCase(locale) + text.slice(1);
 
   if (status === 'sent' && sent) {
@@ -178,7 +205,25 @@ export function ContactForm({ email, legalEmail, locale }: ContactFormProps) {
   return (
     // Sans JavaScript, l'envoi part en POST vers l'API (jamais en GET : le message finirait dans l'adresse).
     <form method="post" action="/api/contact" noValidate onSubmit={submit} aria-labelledby="f-title" className="flex flex-col gap-5.5">
+      {/* Retour d'un envoi sans JavaScript : seule la note que vise l'adresse s'affiche (:target). */}
+      <p id="envoi-ok" className={`${noteClass} border-lime`}>
+        {t('noJsSent')}
+      </p>
+      <p id="envoi-invalide" className={`${noteClass} border-err`}>
+        {t('noJsInvalid')}
+      </p>
+      <p id="envoi-limite" className={`${noteClass} border-err`}>
+        {t.rich('errRate', { email, mail: mailLink })}
+      </p>
+      <p id="envoi-indisponible" className={`${noteClass} border-err`}>
+        {t.rich('errUnavailable', { email, mail: mailLink })}
+      </p>
       <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="page" value={page} />
+      <div className="yv-trap" aria-hidden="true">
+        <label htmlFor="f-website">{t('trapLabel')}</label>
+        <input ref={trapRef} id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
       <div className="flex flex-col gap-1.5">
         <h3 id="f-title" className="m-0 font-display text-[26px] font-semibold tracking-[-0.01em]">
           {t('fTitle')}
@@ -194,14 +239,7 @@ export function ContactForm({ email, legalEmail, locale }: ContactFormProps) {
       ) : null}
       {notice ? (
         <div ref={noticeRef} tabIndex={-1} role="alert" className="rounded-[12px] border border-err px-4 py-3 text-[14px] leading-[1.5]">
-          {t.rich(notice === 'rate' ? 'errRate' : 'errUnavailable', {
-            email,
-            mail: (chunks) => (
-              <a className="yv-ul font-medium wrap-anywhere" href={`mailto:${email}`}>
-                {chunks}
-              </a>
-            ),
-          })}
+          {t.rich(notice === 'rate' ? 'errRate' : 'errUnavailable', { email, mail: mailLink })}
         </div>
       ) : null}
       <div className="yv-stack grid grid-cols-[repeat(2,minmax(0,1fr))] gap-4">
@@ -341,6 +379,7 @@ export function ContactForm({ email, legalEmail, locale }: ContactFormProps) {
           {t('fLegal', { email: legalEmail })}
         </p>
       </div>
+      {turnstileSiteKey ? <Turnstile ref={captcha} siteKey={turnstileSiteKey} locale={locale} /> : null}
       <button
         type="submit"
         aria-busy={loading}

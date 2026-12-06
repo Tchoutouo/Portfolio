@@ -55,6 +55,53 @@ au bout sur le VPS. Son journal complet est dans `/opt/portfolio/logs/`, conserv
   `bash deploy/vps/tests/test_lib.sh`, `test_deploy.sh` (refus) et `test_deploy_flow.sh`
   (bout en bout : retour arrière, nettoyage, verrou, coupure de connexion…).
 
+## Activer le formulaire
+
+Sans SMTP, le formulaire répond « indisponible » et propose d'écrire directement à l'adresse du
+profil. Pour qu'il envoie les messages :
+
+1. **Mot de passe d'application Gmail**, sur le compte qui envoie : activer la validation en deux
+   étapes, puis Compte Google → Sécurité → Mots de passe des applications. Garder les
+   16 caractères, sans espaces. Jamais le mot de passe du compte.
+2. **Secrets, sur le VPS** : ajouter ces lignes à `/opt/portfolio/prod/web.env` (root, droits 600),
+   avec un éditeur, jamais par une commande qui afficherait les valeurs :
+   ```
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=465
+   SMTP_USER=<adresse Gmail qui envoie>
+   SMTP_PASS=<mot de passe d'application>
+   # Facultatifs :
+   # SMTP_FROM=<expéditeur, si différent de SMTP_USER : un alias vérifié dans Gmail>
+   # CONTACT_TO=<destinataire des messages ; par défaut, l'adresse de contact du profil>
+   ```
+3. **Redéployer** le commit en ligne : même image, mais le conteneur est recréé avec la nouvelle
+   configuration.
+   ```bash
+   ssh root@77.216.174.139 '/opt/portfolio/bin/deploy.sh <sha complet du commit en ligne>'
+   ```
+4. **Vérifier** : envoyer un message depuis https://yvaltt.com/fr#message. La notification arrive
+   au destinataire, l'accusé de réception à l'adresse saisie. Le journal ne garde qu'une ligne
+   `contact: <événement>` par envoi, sans donnée du visiteur :
+   ```bash
+   ssh root@77.216.174.139 'docker logs --since 1h portfolio-web 2>&1 | grep "contact:"'
+   ```
+   `contact: smtp_error EAUTH` : identifiants refusés (mot de passe d'application ?) ;
+   `contact: sent_without_ack` : la notification est partie, pas l'accusé de réception.
+
+### Turnstile (anti-robots, facultatif)
+
+Le champ piège et la limite de 5 envois par heure et par IP restent toujours actifs. Pour ajouter
+le widget Cloudflare Turnstile :
+
+1. Cloudflare → Turnstile → *Add widget* : domaine `yvaltt.com`, mode *Managed*.
+2. **Clé de site** (publique, lue au build) : dans `.env.production`, à la racine du dépôt
+   (`NEXT_PUBLIC_TURNSTILE_SITE_KEY=…`), puis commit sur `dev` et avance de `main`.
+3. **Clé secrète** : dans `web.env` (`TURNSTILE_SECRET_KEY=…`), sur le VPS.
+4. Redéployer le nouveau commit de `main`.
+
+Il faut les deux clés : avec une seule, il n'y a ni widget ni vérification. Sans JavaScript, le
+widget ne peut pas tourner : un envoi est alors refusé et la page propose d'écrire directement.
+
 ## Sur le VPS
 
 ```

@@ -273,7 +273,10 @@
       "ok": "le consentement"
     },
     "errSum": "Vérifiez {count, plural, one {1 champ} other {# champs}} : {list}.",
-    "sent": "Merci {name}. Votre message ({subject}) est bien parti ; la réponse arrivera à {email}."
+    "sent": "Merci {name}. Votre message ({subject}) est bien parti ; la réponse arrivera à {email}.",
+    "noJsSent": "Message envoyé, merci ! La réponse arrivera à l'adresse e-mail que vous avez indiquée.",
+    "noJsInvalid": "Le message n'est pas parti : il faut un nom, une adresse e-mail complète, un message d'au moins 10 caractères et votre consentement. Remplissez à nouveau le formulaire ci-dessous.",
+    "trapLabel": "Laissez ce champ vide"
   },
   "assistant": {
     "aiOpen": "Demandez à mon assistant",

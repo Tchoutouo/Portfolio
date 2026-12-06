@@ -31,6 +31,16 @@
   .yv-copy { transition: background-color 0.12s, border-color 0.12s; }
   .yv-copy:hover { border-color: var(--fg) !important; }
 
+  /* Champ piège : hors de l'écran plutôt qu'en display:none, que certains robots savent repérer. */
+  .yv-trap { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+  /*
+   * Notes de l'envoi sans JavaScript : l'API renvoie vers la page avec une ancre #envoi-…, et
+   * seule la note visée s'affiche. Pas d'utilitaire display sur ces éléments : il l'emporterait.
+   */
+  .yv-note { display: none; }
+  .yv-note:target { display: block; }
+
   .yv-in { transition: border-color 0.15s, box-shadow 0.15s; }
   .yv-in:focus { outline: none; border-color: var(--focus) !important; box-shadow: 0 0 0 3px var(--ring); }
   .yv-in::placeholder { color: var(--muted); opacity: 0.75; }
