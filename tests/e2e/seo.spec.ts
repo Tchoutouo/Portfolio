@@ -126,3 +126,26 @@ test.describe('données structurées', () => {
     });
   }
 });
+
+test.describe('sitemap et robots', () => {
+  test('/sitemap.xml : les 21 pages dans les deux langues, avec leurs équivalents', async ({ request }) => {
+    const response = await request.get('/sitemap.xml', { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    const xml = await response.text();
+    // 5 rubriques et 16 projets, × 2 langues ; aucun article publié pour l'instant.
+    expect(xml.match(/<url>/g)).toHaveLength(42);
+    expect(xml).toContain('<loc>https://yvaltt.com/en/projects/solvilo</loc>');
+    expect(xml).toContain('hreflang="x-default"');
+  });
+
+  test('/robots.txt : tout est permis sauf /api/, avec l’adresse du sitemap', async ({ request }) => {
+    const response = await request.get('/robots.txt', { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    const text = await response.text();
+    expect(text).toContain('Allow: /');
+    expect(text).toContain('Disallow: /api/');
+    expect(text).toContain('Sitemap: https://yvaltt.com/sitemap.xml');
+    // Les images de partage doivent rester lisibles par LinkedIn, WhatsApp et X.
+    expect(text).not.toContain('/og');
+  });
+});

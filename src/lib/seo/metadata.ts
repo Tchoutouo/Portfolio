@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import { routing, type Locale } from '@/i18n/routing';
 import { pageTitle } from '@/lib/title';
 import { OG_SIZE } from './og';
-import { absoluteUrl, localePath, neutralPath, ogImagePath, type SeoHref } from './urls';
+import { absoluteUrl, languageAlternates, localePath, ogImagePath, type SeoHref } from './urls';
 
 const SITE_NAME = 'YVALTT';
 const OG_LOCALE: Record<Locale, string> = { fr: 'fr_FR', en: 'en_US' };
@@ -27,10 +27,7 @@ export function pageMetadata({ locale, href, name, description, locales = routin
   const title = pageTitle(name);
   const url = absoluteUrl(localePath(locale, href));
   const image = absoluteUrl(ogImagePath(locale, href));
-  const languages: Record<string, string> = Object.fromEntries(locales.map((code) => [code, absoluteUrl(localePath(code, href))]));
-  // x-default (l'adresse sans langue, redirigée selon le navigateur) n'a de sens que si la page
-  // existe dans toutes les langues.
-  if (routing.locales.every((code) => locales.includes(code))) languages['x-default'] = absoluteUrl(neutralPath(href));
+  const languages = languageAlternates(href, locales);
   const text = description ? { description } : {};
   const openGraph = {
     siteName: SITE_NAME,

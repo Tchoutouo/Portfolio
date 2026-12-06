@@ -36,6 +36,16 @@ export function absoluteUrl(path: string): string {
 }
 
 /**
+ * Adresses d'une page dans les langues où elle existe, pour les hreflang. x-default (l'adresse
+ * sans langue, redirigée selon le navigateur) n'a de sens que si la page existe dans toutes.
+ */
+export function languageAlternates(href: SeoHref, locales: readonly Locale[] = routing.locales): Record<string, string> {
+  const languages: Record<string, string> = Object.fromEntries(locales.map((code) => [code, absoluteUrl(localePath(code, href))]));
+  if (routing.locales.every((code) => locales.includes(code))) languages['x-default'] = absoluteUrl(neutralPath(href));
+  return languages;
+}
+
+/**
  * Image de partage d'une page (routes de src/app/og/) : un projet ou un article a la sienne, les
  * autres pages reprennent celle de l'accueil.
  */
