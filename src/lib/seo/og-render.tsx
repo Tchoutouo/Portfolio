@@ -3,9 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ImageResponse } from 'next/og';
 import type { ReactElement } from 'react';
-
-/** Format Open Graph : 1200 × 630, le rapport attendu par LinkedIn, WhatsApp et X. */
-export const OG_SIZE = { width: 1200, height: 630 } as const;
+import { OG_SIZE } from './og';
 
 /**
  * Polices des images, en WOFF latin (ImageResponse ne lit ni le WOFF2 ni les polices variables

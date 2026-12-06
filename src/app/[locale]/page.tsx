@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ContactSection } from '@/components/contact/ContactSection';
 import { GraphStatic } from '@/components/graph/GraphStatic';
 import { Hero } from '@/components/home/Hero';
@@ -9,11 +9,12 @@ import { Header } from '@/components/layout/Header';
 import { FeaturedProjects } from '@/components/projects/FeaturedProjects';
 import type { Locale } from '@/i18n/routing';
 import { getProfile } from '@/lib/content/resolve';
-import { pageTitle } from '@/lib/title';
+import { pageMetadata } from '@/lib/seo/metadata';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
-  return { title: pageTitle(getProfile(locale as Locale).shortName) };
+  const t = await getTranslations({ locale: locale as Locale, namespace: 'home' });
+  return pageMetadata({ locale: locale as Locale, href: '/', name: getProfile(locale as Locale, false).shortName, description: t('heroP') });
 }
 
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {

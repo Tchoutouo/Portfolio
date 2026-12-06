@@ -11,6 +11,9 @@ import { displayUrl, localePath, projectHref } from './urls';
 
 const MESSAGES = { fr, en } as const;
 
+/** Format Open Graph : 1200 × 630, le rapport attendu par LinkedIn, WhatsApp et X. */
+export const OG_SIZE = { width: 1200, height: 630 } as const;
+
 /** Nombre maximal de technologies affichées sur la carte d'un projet, comme sur la maquette. */
 const MAX_TAGS = 4;
 

@@ -6,12 +6,12 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import type { Locale } from '@/i18n/routing';
 import { SHOW_PLACEHOLDERS } from '@/lib/content/missing';
 import { getProjects } from '@/lib/content/resolve';
-import { pageTitle } from '@/lib/title';
+import { pageMetadata } from '@/lib/seo/metadata';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/projets'>): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale: locale as Locale, namespace: 'common.nav' });
-  return { title: pageTitle(t('projects')) };
+  const t = await getTranslations({ locale: locale as Locale });
+  return pageMetadata({ locale: locale as Locale, href: '/projets', name: t('common.nav.projects'), description: t('projects.pIntro') });
 }
 
 /** Page Projets (Projects.dc.html) : tous les projets, filtrables par catégorie. */

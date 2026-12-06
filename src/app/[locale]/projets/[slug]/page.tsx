@@ -14,7 +14,8 @@ import { content } from '@content/index';
 import { routing, type Locale } from '@/i18n/routing';
 import { SHOW_PLACEHOLDERS } from '@/lib/content/missing';
 import { getProjectPage, nextProject, type ProjectPage } from '@/lib/content/resolve';
-import { pageTitle } from '@/lib/title';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { projectHref } from '@/lib/seo/urls';
 
 // Les 16 projets, dans les deux langues ; tout autre slug répond 404.
 export const dynamicParams = false;
@@ -25,8 +26,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/projets/[slug]'>): Promise<Metadata> {
   const { locale, slug } = await params;
-  const page = getProjectPage(locale as Locale, slug);
-  return page ? { title: pageTitle(page.project.title) } : {};
+  const page = getProjectPage(locale as Locale, slug, false);
+  if (!page) return {};
+  const description = page.kind === 'full' ? page.study.lede : page.project.summary;
+  return pageMetadata({ locale: locale as Locale, href: projectHref(slug), name: page.project.title, description });
 }
 
 /**

@@ -5,12 +5,12 @@ import { PublicationsList } from '@/components/research/PublicationsList';
 import { Themes } from '@/components/research/Themes';
 import type { Locale } from '@/i18n/routing';
 import { getPublications } from '@/lib/content/resolve';
-import { pageTitle } from '@/lib/title';
+import { pageMetadata } from '@/lib/seo/metadata';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/recherche'>): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: 'research' });
-  return { title: pageTitle(t('pubTitle')) };
+  return pageMetadata({ locale: locale as Locale, href: '/recherche', name: t('pubTitle'), description: t('pubIntro') });
 }
 
 /**

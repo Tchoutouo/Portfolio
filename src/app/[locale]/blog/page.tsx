@@ -6,12 +6,12 @@ import { Header } from '@/components/layout/Header';
 import type { Locale } from '@/i18n/routing';
 import { formatArticleDate, listArticles } from '@/lib/blog';
 import { getBlog, type BlogPlaceholderView } from '@/lib/content/resolve';
-import { pageTitle } from '@/lib/title';
+import { pageMetadata } from '@/lib/seo/metadata';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/blog'>): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale: locale as Locale, namespace: 'common.nav' });
-  return { title: pageTitle(t('blog')) };
+  const t = await getTranslations({ locale: locale as Locale });
+  return pageMetadata({ locale: locale as Locale, href: '/blog', name: t('common.nav.blog'), description: t('blog.blogIntro') });
 }
 
 /**

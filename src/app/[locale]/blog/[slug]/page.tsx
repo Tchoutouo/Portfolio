@@ -7,7 +7,8 @@ import { routing, type Locale } from '@/i18n/routing';
 import { formatArticleDate, getArticle, listArticles } from '@/lib/blog';
 import { SHOW_PLACEHOLDERS } from '@/lib/content/missing';
 import { getBlog, getProfile } from '@/lib/content/resolve';
-import { pageTitle } from '@/lib/title';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { articleHref } from '@/lib/seo/urls';
 
 // Seuls les articles listés sont construits : en production, ni brouillon ni article inconnu.
 export const dynamicParams = false;
@@ -19,7 +20,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/[locale]/blog/[slug]'>): Promise<Metadata> {
   const { locale, slug } = await params;
   const meta = listArticles(locale as Locale).find((article) => article.slug === slug);
-  return meta ? { title: pageTitle(meta.title) } : {};
+  if (!meta) return {};
+  // Un article peut n'exister que dans une langue : seules les langues présentes sont déclarées.
+  const locales = routing.locales.filter((code) => listArticles(code).some((article) => article.slug === slug));
+  return pageMetadata({ locale: locale as Locale, href: articleHref(slug), name: meta.title, description: meta.excerpt, locales, published: meta.date });
 }
 
 /** Un article du blog (Article.dc.html), écrit en MDX dans content/blog/{fr,en}/<slug>.mdx. */

@@ -6,6 +6,9 @@ export const routing = defineRouting({
   defaultLocale: 'fr',
   localePrefix: 'always',
   localeCookie: { name: 'NEXT_LOCALE', maxAge: 60 * 60 * 24 * 365 },
+  // Les hreflang sont déclarés dans le HTML de chaque page (src/lib/seo/metadata.ts), qui sait
+  // qu'un article peut n'exister que dans une langue ; pas d'en-tête Link en double.
+  alternateLinks: false,
   pathnames: {
     '/': '/',
     '/projets': { fr: '/projets', en: '/projects' },
