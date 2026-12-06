@@ -38,6 +38,11 @@ export default defineConfig({
       SMTP_HOST: '',
       SMTP_USER: '',
       SMTP_PASS: '',
+      // Assistant en mode démonstration, sans limite gênante pour la suite.
+      OPENAI_API_KEY: '',
+      OPENAI_MODEL: '',
+      OPENAI_EMBEDDING_MODEL: '',
+      ASSISTANT_DAILY_LIMIT: '1000',
     },
     url: `http://localhost:${PORT}/api/health`,
     reuseExistingServer: !process.env.CI,
