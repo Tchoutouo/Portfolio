@@ -293,6 +293,9 @@
     "aiSpeak": "Answering…",
     "aiMe": "You:",
     "aiBot": "Assistant:",
+    "aiBadge": "AI",
+    "aiErrLimit": "You have reached today's question limit. To go further, write to Yvan directly with the contact form.",
+    "aiErrDown": "The assistant cannot answer right now. Try again in a moment, or write to Yvan with the contact form.",
     "greeting": "Hello! I am Yvan's AI assistant. I answer from his background, projects and publications. What would you like to know?",
     "suggestions": {
       "skills": "What are his AI skills?",

@@ -1,9 +1,13 @@
 import { useId } from 'react';
 
+/** États de l'assistant (Assistant.dc.html) : repos, écoute, réflexion, parole. */
+export type AvatarState = 'idle' | 'listening' | 'thinking' | 'speaking';
+
 type AvatarArtProps = {
   size: number;
   /** Identifiant du masque circulaire, unique dans la page. */
   clipId: string;
+  state?: AvatarState;
 };
 
 /**
@@ -11,9 +15,9 @@ type AvatarArtProps = {
  * D'où la couleur de l'anneau et les points masqués en attributs ; avatar.css garde la main sur
  * le site, une règle CSS l'emportant sur un attribut de présentation.
  */
-export function AvatarArt({ size, clipId: clip }: AvatarArtProps) {
+export function AvatarArt({ size, clipId: clip, state = 'idle' }: AvatarArtProps) {
   return (
-    <svg className="yv-av" data-state="idle" width={size} height={size} viewBox="0 0 200 200" aria-hidden="true">
+    <svg className="yv-av" data-state={state} width={size} height={size} viewBox="0 0 200 200" aria-hidden="true">
       <defs>
         <clipPath id={clip}>
           <circle cx="100" cy="100" r="92" />
@@ -67,9 +71,9 @@ export function AvatarArt({ size, clipId: clip }: AvatarArtProps) {
 }
 
 /**
- * Portrait illustré d'Yvan (Article.dc.html, Assistant.dc.html), décoratif. À l'état de repos,
- * les yeux clignent (avatar.css) ; les autres états (data-state) viendront avec l'assistant.
+ * Portrait illustré d'Yvan (Article.dc.html, Assistant.dc.html), décoratif. Au repos, les yeux
+ * clignent ; l'assistant l'anime selon son état (avatar.css).
  */
-export function Avatar({ size = 48 }: { size?: number }) {
-  return <AvatarArt size={size} clipId={useId()} />;
+export function Avatar({ size = 48, state = 'idle' }: { size?: number; state?: AvatarState }) {
+  return <AvatarArt size={size} clipId={useId()} state={state} />;
 }

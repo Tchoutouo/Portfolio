@@ -59,7 +59,8 @@
   .yv-top {
     position: fixed;
     right: 24px;
-    bottom: 24px;
+    /* Au-dessus du lanceur de l'assistant (24 + 56 px), avec 16 px d'écart. */
+    bottom: 96px;
     z-index: 30;
     width: 52px;
     height: 52px;
@@ -118,6 +119,7 @@
     .yv-hdr { padding: 12px 16px !important; }
     .yv-lang { min-width: 34px !important; padding: 0 8px !important; }
     .yv-navgap { gap: 8px !important; }
-    .yv-top { right: 16px; bottom: 16px; width: 48px; height: 48px; }
+    /* Centré au-dessus du lanceur rond de 56 px (16 px du bord). */
+    .yv-top { right: 20px; bottom: 84px; width: 48px; height: 48px; }
   }
 }

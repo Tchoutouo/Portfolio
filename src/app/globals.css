@@ -18,6 +18,7 @@
 @import '../styles/research.css';
 @import '../styles/blog.css';
 @import '../styles/avatar.css';
+@import '../styles/assistant.css';
 
 /* Couleurs du thème courant : résolues à l'usage, donc sensibles à data-theme. */
 @theme inline {

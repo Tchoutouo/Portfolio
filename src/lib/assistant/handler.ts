@@ -29,13 +29,20 @@ import { answerFromKb } from './kb';
 import { createDailyLimiter } from './limits';
 import { createOpenAiEngine } from './openai';
 import { buildMessages, instructions } from './prompt';
-import { encodeEvent, HISTORY_MAX, QUESTION_MAX, type AssistantErrorCode, type AssistantEvent, type AssistantSource, type AssistantTurn } from './protocol';
+import {
+  encodeEvent,
+  HISTORY_MAX,
+  QUESTION_MAX,
+  TURN_MAX,
+  type AssistantErrorCode,
+  type AssistantEvent,
+  type AssistantSource,
+  type AssistantTurn,
+} from './protocol';
 import { topK } from './search';
 
 export const ASSISTANT_TIMEOUT_MS = 20_000;
 export const MAX_BODY_BYTES = 16 * 1024;
-/** Longueur d'un tour d'historique : une réponse de l'assistant dépasse la limite d'une question. */
-const TURN_MAX = 2000;
 const EXCERPTS = 5;
 const SOURCES_MAX = 3;
 const COOKIE = 'yv_ai';

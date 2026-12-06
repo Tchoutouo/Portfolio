@@ -12,6 +12,8 @@
 
 export const QUESTION_MAX = 300;
 export const HISTORY_MAX = 6;
+/** Longueur d'un tour d'historique : une réponse de l'assistant dépasse la limite d'une question. */
+export const TURN_MAX = 2000;
 
 /** Lien vers la page du site d'où vient la réponse ; l'adresse est un chemin du site (« /fr#contact »). */
 export type AssistantSource = { label: string; href: string };

@@ -1,17 +1,59 @@
 /*
- * Portrait illustré (Article.dc.html, Assistant.dc.html) : état de repos. Les états de
- * l'assistant (écoute, réflexion, parole) viendront avec lui. Le mouvement réduit coupe le
- * clignement (règle globale de base.css).
+ * Portrait illustré (Article.dc.html, Assistant.dc.html) et les quatre états de l'assistant
+ * (data-state) :
+ * - idle : anneau neutre, les yeux clignent ;
+ * - listening : l'anneau cyan pulse, les sourcils se lèvent, la tête se penche ;
+ * - thinking : anneau orange en pointillés qui tourne, regard vers le haut, bulles de pensée ;
+ * - speaking : anneau citron, la bouche bouge.
+ * Le mouvement réduit coupe toutes ces animations (règle globale de base.css).
  */
 @layer components {
   .yv-av { display: block; flex: 0 0 auto; overflow: visible; }
   .yv-av-ring { stroke: #2a3a40; transition: stroke 0.3s; }
   .yv-av-eye { transform-box: fill-box; transform-origin: center; animation: yv-blink 5.2s infinite; }
   .yv-av-eye + .yv-av-eye { animation-delay: 0.04s; }
-  .yv-av-dots { opacity: 0; }
+  .yv-av-pupil, .yv-av-brows, .yv-av-head { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .yv-av-head { transform-box: view-box; transform-origin: 100px 150px; }
+  .yv-av-dots { opacity: 0; transition: opacity 0.2s; }
+  .yv-av-mouth { transform-box: fill-box; transform-origin: center; opacity: 0.9; }
+
+  .yv-av[data-state='listening'] .yv-av-ring { stroke: #00c9d8; animation: yv-avpulse 1.6s ease-in-out infinite; }
+  .yv-av[data-state='listening'] .yv-av-brows { transform: translateY(-2.5px); }
+  .yv-av[data-state='listening'] .yv-av-head { transform: rotate(-4deg); }
+
+  .yv-av[data-state='thinking'] .yv-av-ring {
+    stroke: #f47721;
+    stroke-dasharray: 28 14;
+    transform-origin: 100px 100px;
+    animation: yv-avspin 2.4s linear infinite;
+  }
+  .yv-av[data-state='thinking'] .yv-av-pupil { transform: translate(2.6px, -1.8px); }
+  .yv-av[data-state='thinking'] .yv-av-dots { opacity: 1; }
+  .yv-av[data-state='thinking'] .yv-av-dots circle { animation: yv-avdot 1.2s ease-in-out infinite; }
+  .yv-av[data-state='thinking'] .yv-av-dots circle:nth-child(2) { animation-delay: 0.15s; }
+  .yv-av[data-state='thinking'] .yv-av-dots circle:nth-child(3) { animation-delay: 0.3s; }
+
+  .yv-av[data-state='speaking'] .yv-av-ring { stroke: #c6f15b; }
+  .yv-av[data-state='speaking'] .yv-av-mouth { fill: #2a120c; animation: yv-talk 0.32s ease-in-out infinite alternate; }
+  .yv-av[data-state='speaking'] .yv-av-lip { opacity: 0; }
 }
 
 @keyframes yv-blink {
   0%, 93%, 100% { transform: scaleY(1); }
   95.5% { transform: scaleY(0.12); }
+}
+@keyframes yv-avpulse {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.35; }
+}
+@keyframes yv-avspin {
+  to { transform: rotate(360deg); }
+}
+@keyframes yv-avdot {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes yv-talk {
+  from { transform: scaleY(1.2); }
+  to { transform: scaleY(3.4); }
 }

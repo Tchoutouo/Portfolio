@@ -293,6 +293,9 @@
     "aiSpeak": "Répond…",
     "aiMe": "Vous :",
     "aiBot": "Assistant :",
+    "aiBadge": "IA",
+    "aiErrLimit": "Vous avez atteint la limite de questions pour aujourd'hui. Pour aller plus loin, écrivez directement à Yvan avec le formulaire de contact.",
+    "aiErrDown": "L'assistant ne peut pas répondre pour le moment. Réessayez dans un instant, ou écrivez à Yvan avec le formulaire de contact.",
     "greeting": "Bonjour ! Je suis l'assistant IA d'Yvan. Je réponds à partir de son parcours, de ses projets et de ses publications. Que voulez-vous savoir ?",
     "suggestions": {
       "skills": "Quelles sont ses compétences en IA ?",

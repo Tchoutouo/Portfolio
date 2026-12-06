@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import { AssistantWidget } from '@/components/assistant/AssistantWidget';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { Footer } from '@/components/layout/Footer';
 import { ThemeScript } from '@/components/layout/ThemeScript';
@@ -37,6 +38,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           {children}
           <Footer />
           <BackToTop />
+          <AssistantWidget />
         </NextIntlClientProvider>
       </body>
     </html>
