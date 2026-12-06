@@ -1,11 +1,17 @@
 import { useId } from 'react';
 
+type AvatarArtProps = {
+  size: number;
+  /** Identifiant du masque circulaire, unique dans la page. */
+  clipId: string;
+};
+
 /**
- * Portrait illustré d'Yvan (Article.dc.html, Assistant.dc.html), décoratif. À l'état de repos,
- * les yeux clignent (avatar.css) ; les autres états (data-state) viendront avec l'assistant.
+ * Le dessin du portrait, sans hook : les images de partage (next/og) le rendent aussi, sans CSS.
+ * D'où la couleur de l'anneau et les points masqués en attributs ; avatar.css garde la main sur
+ * le site, une règle CSS l'emportant sur un attribut de présentation.
  */
-export function Avatar({ size = 48 }: { size?: number }) {
-  const clip = useId();
+export function AvatarArt({ size, clipId: clip }: AvatarArtProps) {
   return (
     <svg className="yv-av" data-state="idle" width={size} height={size} viewBox="0 0 200 200" aria-hidden="true">
       <defs>
@@ -50,12 +56,20 @@ export function Avatar({ size = 48 }: { size?: number }) {
           <path className="yv-av-lip" d="M91 118.5 Q100 121.5 109 118.5" stroke="#2E1812" strokeWidth="2" fill="none" strokeLinecap="round" />
         </g>
       </g>
-      <circle className="yv-av-ring" cx="100" cy="100" r="96" fill="none" strokeWidth="6" />
-      <g className="yv-av-dots">
+      <circle className="yv-av-ring" cx="100" cy="100" r="96" fill="none" stroke="#2A3A40" strokeWidth="6" />
+      <g className="yv-av-dots" opacity="0">
         <circle cx="152" cy="36" r="7" fill="#F47721" />
         <circle cx="170" cy="22" r="5" fill="#F47721" />
         <circle cx="183" cy="11" r="3.5" fill="#F47721" />
       </g>
     </svg>
   );
+}
+
+/**
+ * Portrait illustré d'Yvan (Article.dc.html, Assistant.dc.html), décoratif. À l'état de repos,
+ * les yeux clignent (avatar.css) ; les autres états (data-state) viendront avec l'assistant.
+ */
+export function Avatar({ size = 48 }: { size?: number }) {
+  return <AvatarArt size={size} clipId={useId()} />;
 }

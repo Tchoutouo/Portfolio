@@ -5,6 +5,8 @@ import { routing } from './i18n/routing';
 // navigateur et traduit les adresses localisées vers les routes internes.
 export default createMiddleware(routing);
 
+// Hors du proxy : les API, les images de partage (/og/…), les fichiers de Next et tout chemin
+// avec une extension (favicon.ico, sitemap.xml, robots.txt…).
 export const config = {
-  matcher: '/((?!api|_next|.*\\..*).*)',
+  matcher: '/((?!api|og/|_next|.*\\..*).*)',
 };

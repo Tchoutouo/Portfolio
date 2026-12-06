@@ -36,8 +36,12 @@ it('un emplacement « [..] » ne vit que sous placeholders (affiché seulement e
   expect(leaks).toEqual([]);
 });
 
-/** Noms des arguments ICU d'un message : {name}, {count, plural, …}. */
-const argsOf = (message: string) => [...message.matchAll(/\{\s*(\w+)\s*[,}]/g)].map((m) => m[1]).sort();
+/**
+ * Noms des arguments ICU d'un message : {name}, {count, plural, …}. Le corps d'une branche du
+ * pluriel ({count, plural, one {an} other {ans}}) n'est pas un argument, même réduit à un mot.
+ */
+const argsOf = (message: string) =>
+  [...message.matchAll(/(?<!(?:\b(?:zero|one|two|few|many|other)|=\d+)\s*)\{\s*(\w+)\s*[,}]/g)].map((m) => m[1]).sort();
 
 it('les messages ICU ont les mêmes arguments en français et en anglais', () => {
   const diff = [...frKeys].filter(([key, value]) => argsOf(value).join() !== argsOf(enKeys.get(key) ?? '').join());

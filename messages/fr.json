@@ -327,5 +327,11 @@
     "ackBrowse": "En attendant, vous pouvez parcourir <projects>mes projets</projects> ou <research>mes publications</research>.",
     "ackRole": "Ingénieur logiciel et IA · yvaltt.com",
     "ackFooter": "Vous recevez cet e-mail parce que vous avez écrit via le formulaire de yvaltt.com. Vos données servent uniquement à vous répondre ; droits RGPD : {email}."
+  },
+  "seo": {
+    "role": "Ingénieur logiciel et IA",
+    "years": "{count, plural, one {an} other {ans}}",
+    "projects": "{count, plural, one {projet} other {projets}}",
+    "papers": "{count, plural, one {article} other {articles}}"
   }
 }
