@@ -40,6 +40,15 @@ export class ContactSendError extends Error {
 
 const defaultTransport = (options: TransportOptions): MailTransport => nodemailer.createTransport(options);
 
+export type SendOptions = {
+  smtp: SmtpConfig;
+  to: string;
+  legalEmail: string;
+  siteUrl: string;
+  /** false : notification seule (plafond quotidien des accusés de réception atteint). */
+  acknowledge?: boolean;
+};
+
 /**
  * Envoie la notification à `to` (Reply-To = le visiteur), puis l'accusé de réception au visiteur.
  * Seule la notification compte : son échec lève une ContactSendError ; celui de l'accusé est
@@ -47,7 +56,7 @@ const defaultTransport = (options: TransportOptions): MailTransport => nodemaile
  */
 export async function sendContactEmails(
   data: ContactData,
-  { smtp, to, legalEmail, siteUrl }: { smtp: SmtpConfig; to: string; legalEmail: string; siteUrl: string },
+  { smtp, to, legalEmail, siteUrl, acknowledge = true }: SendOptions,
   {
     createTransport = defaultTransport,
     now = () => new Date(),
@@ -70,6 +79,7 @@ export async function sendContactEmails(
     } catch (error) {
       throw new ContactSendError(error);
     }
+    if (!acknowledge) return { acknowledged: false };
     try {
       await transport.sendMail({ from, to: visitor, ...renderAcknowledgment(data, { legalEmail, siteUrl }) });
       return { acknowledged: true };

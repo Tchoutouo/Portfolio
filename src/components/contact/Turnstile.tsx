@@ -5,7 +5,8 @@ import type { Locale } from '@/i18n/routing';
 
 /**
  * Widget Cloudflare Turnstile, rendu seulement quand une clé de site existe (le formulaire ne
- * l'affiche pas sinon). Le script est chargé une fois, au premier affichage du formulaire.
+ * l'affiche pas sinon). Le script n'est chargé qu'une fois le formulaire utilisé (`active`) :
+ * un visiteur qui n'écrit pas ne contacte jamais Cloudflare. Sa place est réservée d'avance.
  * Le jeton n'est valable qu'une fois : le formulaire réinitialise le widget après chaque envoi.
  */
 const SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -63,13 +64,20 @@ export type TurnstileHandle = {
   reset(): void;
 };
 
-type TurnstileProps = { siteKey: string; locale: Locale; ref?: Ref<TurnstileHandle> };
+type TurnstileProps = {
+  siteKey: string;
+  locale: Locale;
+  /** false tant que le visiteur n'a pas touché au formulaire : ni script ni widget. */
+  active: boolean;
+  ref?: Ref<TurnstileHandle>;
+};
 
-export function Turnstile({ siteKey, locale, ref }: TurnstileProps) {
+export function Turnstile({ siteKey, locale, active, ref }: TurnstileProps) {
   const container = useRef<HTMLDivElement>(null);
   const state = useRef<WidgetState>({ widget: null, token: '', failed: false, waiting: [] });
 
   useEffect(() => {
+    if (!active) return;
     const current = state.current;
     let cancelled = false;
     current.failed = false;
@@ -103,7 +111,7 @@ export function Turnstile({ siteKey, locale, ref }: TurnstileProps) {
       current.widget = null;
       current.token = '';
     };
-  }, [siteKey, locale]);
+  }, [siteKey, locale, active]);
 
   useImperativeHandle(
     ref,

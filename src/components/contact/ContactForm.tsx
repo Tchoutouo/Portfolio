@@ -86,6 +86,8 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>('idle');
   const [sent, setSent] = useState<ContactData | null>(null);
+  // Premier focus dans le formulaire : c'est seulement alors que Turnstile se charge.
+  const [engaged, setEngaged] = useState(false);
 
   // Focus après le rendu qui fait apparaître sa cible (résumé, avis, confirmation, premier champ).
   // La cible est notée AVANT les changements d'état : un envoi rejoué par React après
@@ -204,7 +206,15 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
 
   return (
     // Sans JavaScript, l'envoi part en POST vers l'API (jamais en GET : le message finirait dans l'adresse).
-    <form method="post" action="/api/contact" noValidate onSubmit={submit} aria-labelledby="f-title" className="flex flex-col gap-5.5">
+    <form
+      method="post"
+      action="/api/contact"
+      noValidate
+      onSubmit={submit}
+      onFocus={() => setEngaged(true)}
+      aria-labelledby="f-title"
+      className="flex flex-col gap-5.5"
+    >
       {/* Retour d'un envoi sans JavaScript : seule la note que vise l'adresse s'affiche (:target). */}
       <p id="envoi-ok" className={`${noteClass} border-lime`}>
         {t('noJsSent')}
@@ -379,7 +389,7 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
           {t('fLegal', { email: legalEmail })}
         </p>
       </div>
-      {turnstileSiteKey ? <Turnstile ref={captcha} siteKey={turnstileSiteKey} locale={locale} /> : null}
+      {turnstileSiteKey ? <Turnstile ref={captcha} siteKey={turnstileSiteKey} locale={locale} active={engaged} /> : null}
       <button
         type="submit"
         aria-busy={loading}

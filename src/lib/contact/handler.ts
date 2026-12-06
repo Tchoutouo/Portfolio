@@ -12,8 +12,8 @@ import { known } from '@/lib/content/missing';
 import { getProfile } from '@/lib/content/resolve';
 import { SITE_URL } from '@/lib/site';
 import { clientIp } from './client-ip';
-import { readContactConfig, type ContactConfig, type SmtpConfig } from './config';
-import { ContactSendError, sendContactEmails } from './mailer';
+import { readContactConfig, type ContactConfig } from './config';
+import { ContactSendError, sendContactEmails, type SendOptions } from './mailer';
 import { createRateLimiter } from './rate-limit';
 import { verifyTurnstile } from './turnstile';
 import { validateContact, type ContactData } from './validate';
@@ -21,9 +21,17 @@ import { validateContact, type ContactData } from './validate';
 /** Taille maximale du corps : un message fait au plus 500 caractères. */
 export const MAX_BODY_BYTES = 16 * 1024;
 
+/**
+ * Accusés de réception par jour, tous visiteurs confondus. L'accusé part vers l'adresse saisie et
+ * reprend un extrait du message : sans plafond, des robots aux adresses IP nombreuses pourraient
+ * s'en servir pour écrire à des tiers depuis le compte Gmail. Au-delà, la notification part seule.
+ */
+export const ACK_DAILY_LIMIT = 50;
+
 export type ContactEvent =
   | 'sent'
   | 'sent_without_ack'
+  | 'sent_ack_limited'
   | 'honeypot'
   | 'invalid'
   | 'smtp_missing'
@@ -37,11 +45,10 @@ export type ContactEvent =
 export type ContactDeps = {
   readConfig: () => ContactConfig;
   limiter: { hit(key: string): boolean };
+  /** Plafond global des accusés de réception (une seule clé). */
+  ackLimiter: { hit(key: string): boolean };
   verify: (input: { token: string; ip: string; secret: string }) => Promise<boolean>;
-  send: (
-    data: ContactData,
-    options: { smtp: SmtpConfig; to: string; legalEmail: string; siteUrl: string },
-  ) => Promise<{ acknowledged: boolean }>;
+  send: (data: ContactData, options: SendOptions) => Promise<{ acknowledged: boolean }>;
   /** `detail` ne porte qu'un code d'erreur SMTP (EAUTH, ETIMEDOUT…). */
   log: (event: ContactEvent, detail?: string) => void;
 };
@@ -139,6 +146,7 @@ export function createContactHandler(overrides: Partial<ContactDeps> = {}): (req
     readConfig: () => readContactConfig(),
     // Une seule instance par processus : la limite vaut pour tous les envois.
     limiter: createRateLimiter({ limit: 5, windowMs: 60 * 60 * 1000 }),
+    ackLimiter: createRateLimiter({ limit: ACK_DAILY_LIMIT, windowMs: 24 * 60 * 60 * 1000, maxKeys: 1 }),
     verify: (input) => verifyTurnstile(input),
     send: (data, options) => sendContactEmails(data, options),
     log: defaultLog,
@@ -211,13 +219,15 @@ export function createContactHandler(overrides: Partial<ContactDeps> = {}): (req
       }
 
       const profile = getProfile(result.data.locale, false);
+      const acknowledge = deps.ackLimiter.hit('all');
       const { acknowledged } = await deps.send(result.data, {
         smtp: config.smtp,
         to: config.to,
         legalEmail: known(profile.proEmail) ?? profile.contactEmail,
         siteUrl: SITE_URL,
+        acknowledge,
       });
-      deps.log(acknowledged ? 'sent' : 'sent_without_ack');
+      deps.log(!acknowledge ? 'sent_ack_limited' : acknowledged ? 'sent' : 'sent_without_ack');
       return reply('ok', 200, { ok: true });
     } catch (error) {
       if (error instanceof ContactSendError) {

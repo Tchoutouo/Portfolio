@@ -154,6 +154,15 @@ describe('sendContactEmails', () => {
     expect(fake.transport.close).toHaveBeenCalled();
   });
 
+  it('acknowledge: false (plafond atteint) : seule la notification part', async () => {
+    const fake = fakeTransport();
+    const result = await sendContactEmails(base, { ...config, acknowledge: false }, { createTransport: fake.createTransport });
+    expect(result).toEqual({ acknowledged: false });
+    expect(fake.sent).toHaveLength(1);
+    expect(fake.sent[0]).toMatchObject({ to: 'yvan@example.com' });
+    expect(fake.transport.close).toHaveBeenCalled();
+  });
+
   it('accusé en échec : la notification est partie, acknowledged vaut false', async () => {
     const fake = fakeTransport('acknowledgment');
     expect(await sendContactEmails(base, config, { createTransport: fake.createTransport })).toEqual({ acknowledged: false });

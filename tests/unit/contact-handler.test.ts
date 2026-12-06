@@ -24,6 +24,7 @@ const VALID_FORM = {
 function setup(config: ContactConfig = CONFIGURED, overrides: Partial<ContactDeps> = {}) {
   const deps = {
     limiter: { hit: vi.fn<(key: string) => boolean>(() => true) },
+    ackLimiter: { hit: vi.fn<(key: string) => boolean>(() => true) },
     verify: vi.fn<ContactDeps['verify']>(async () => true),
     send: vi.fn<ContactDeps['send']>(async () => ({ acknowledged: true })),
     log: vi.fn<ContactDeps['log']>(),
@@ -54,9 +55,26 @@ describe('POST /api/contact — envoi', () => {
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(deps.send).toHaveBeenCalledWith(
       { name: 'Ada Lovelace', mail: 'ada@example.com', subj: 'dev', msg: 'Bonjour, un projet à discuter.', ok: true, locale: 'fr' },
-      { smtp: SMTP, to: 'yvan@example.com', legalEmail: 'yvantchoutouo13@gmail.com', siteUrl: 'https://yvaltt.com' },
+      { smtp: SMTP, to: 'yvan@example.com', legalEmail: 'yvantchoutouo13@gmail.com', siteUrl: 'https://yvaltt.com', acknowledge: true },
     );
     expect(deps.log).toHaveBeenCalledWith('sent');
+  });
+
+  it('plafond quotidien des accusés de réception atteint : la notification part seule, toujours 200', async () => {
+    const { deps, handler } = setup(CONFIGURED, { ackLimiter: { hit: () => false } });
+    const response = await handler(json(VALID));
+    expect(response.status).toBe(200);
+    expect(deps.send).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ acknowledge: false }));
+    expect(deps.log).toHaveBeenCalledWith('sent_ack_limited');
+  });
+
+  it('le plafond des accusés n’est entamé que par un envoi qui part', async () => {
+    const { deps, handler } = setup();
+    await handler(json({ ...VALID, mail: 'x' }));
+    await handler(json({ ...VALID, website: 'x' }));
+    expect(deps.ackLimiter.hit).not.toHaveBeenCalled();
+    await handler(json(VALID));
+    expect(deps.ackLimiter.hit).toHaveBeenCalledTimes(1);
   });
 
   it('sans JavaScript : 303 vers la page d’origine, ancre #envoi-ok', async () => {
@@ -185,7 +203,7 @@ describe('POST /api/contact — refus', () => {
   });
 
   it('le journal ne reçoit que des événements connus, sans donnée du visiteur', async () => {
-    const events = new Set(['sent', 'sent_without_ack', 'honeypot', 'invalid', 'smtp_missing', 'rate_limited', 'turnstile_refused', 'cross_origin', 'too_large', 'smtp_error', 'error']);
+    const events = new Set(['sent', 'sent_without_ack', 'sent_ack_limited', 'honeypot', 'invalid', 'smtp_missing', 'rate_limited', 'turnstile_refused', 'cross_origin', 'too_large', 'smtp_error', 'error']);
     const runs: [ContactConfig, Partial<ContactDeps>, Request][] = [
       [CONFIGURED, {}, json(VALID)],
       [CONFIGURED, {}, json({ ...VALID, website: 'x' })],

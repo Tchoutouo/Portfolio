@@ -88,6 +88,11 @@ profil. Pour qu'il envoie les messages :
    `contact: smtp_error EAUTH` : identifiants refusés (mot de passe d'application ?) ;
    `contact: sent_without_ack` : la notification est partie, pas l'accusé de réception.
 
+**Limites, toujours actives** : 5 envois par heure et par IP, et 50 accusés de réception par jour
+au total. Au-delà de ce plafond, la notification part seule (`contact: sent_ack_limited`). L'accusé
+part vers l'adresse saisie et reprend un extrait du message : activer Turnstile en même temps que
+le SMTP évite que des robots s'en servent pour écrire à des tiers depuis le compte Gmail.
+
 ### Turnstile (anti-robots, facultatif)
 
 Le champ piège et la limite de 5 envois par heure et par IP restent toujours actifs. Pour ajouter
@@ -99,8 +104,11 @@ le widget Cloudflare Turnstile :
 3. **Clé secrète** : dans `web.env` (`TURNSTILE_SECRET_KEY=…`), sur le VPS.
 4. Redéployer le nouveau commit de `main`.
 
-Il faut les deux clés : avec une seule, il n'y a ni widget ni vérification. Sans JavaScript, le
-widget ne peut pas tourner : un envoi est alors refusé et la page propose d'écrire directement.
+Il faut les deux clés : avec une seule, il n'y a ni widget ni vérification. Le script de
+Cloudflare ne se charge qu'au premier focus dans le formulaire. Sans JavaScript, le widget ne peut
+pas tourner : un envoi est alors refusé et la page propose d'écrire directement. Turnstile envoie
+des données du visiteur à Cloudflare : la mention sous le formulaire (`contact.fLegal`, dans
+`messages/*.json`) devrait alors le dire.
 
 ## Sur le VPS
 
