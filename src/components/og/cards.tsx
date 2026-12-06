@@ -1,8 +1,8 @@
 // Gabarits des images de partage, d'après ShareImages.dc.html, pour ImageResponse (next/og).
 // Le moteur de rendu ne lit que les styles en ligne : couleurs et tailles sont celles de la
 // maquette. Les colonnes de texte ont une largeur fixe : sans elle, une ligne renvoyée à la
-// suivante n'agrandit pas son bloc et chevauche le texte du dessous. Le coin arrondi et la bordure de la maquette appartiennent au cadre du canevas :
-// l'image est un rectangle plein.
+// suivante n'agrandit pas son bloc et chevauche le texte du dessous. Le coin arrondi et la
+// bordure de la maquette appartiennent au cadre du canevas : l'image est un rectangle plein.
 import type { ReactNode } from 'react';
 import { AvatarArt } from '@/components/ui/Avatar';
 import type { ArticleCardData, HomeCardData, ProjectCardData } from '@/lib/seo/og';
