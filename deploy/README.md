@@ -110,6 +110,56 @@ pas tourner : un envoi est alors refusé et la page propose d'écrire directemen
 des données du visiteur à Cloudflare : la mention sous le formulaire (`contact.fLegal`, dans
 `messages/*.json`) devrait alors le dire.
 
+## Activer l'assistant
+
+Sans clé OpenAI, l'assistant répond en mode démonstration : des réponses préparées, tirées du
+portfolio, avec leurs liens. Pour qu'il réponde à partir de tout le contenu du site :
+
+1. **Projet OpenAI dédié** : sur platform.openai.com, créer un projet réservé au portfolio, lui
+   fixer un plafond de dépense mensuel (*Limits*), puis créer une clé d'API dans ce projet. En cas
+   de fuite, on révoque cette clé sans toucher au reste.
+2. **Deux modèles**, à choisir dans la liste du projet :
+   - `OPENAI_MODEL`, pour les réponses : un modèle rapide, sans raisonnement. La route coupe la
+     réponse au bout de 20 s, et le visiteur attend devant le panneau ;
+   - `OPENAI_EMBEDDING_MODEL`, pour la recherche : il transforme les extraits du site et la
+     question en vecteurs.
+3. **Secrets, sur le VPS** : ajouter ces lignes à `/opt/portfolio/prod/web.env` (root, droits 600),
+   avec un éditeur, jamais par une commande qui afficherait les valeurs :
+   ```
+   OPENAI_API_KEY=<clé du projet OpenAI dédié>
+   OPENAI_MODEL=<modèle des réponses>
+   OPENAI_EMBEDDING_MODEL=<modèle d'embeddings>
+   # Facultatif : questions par visiteur et par jour (par défaut : 20).
+   # ASSISTANT_DAILY_LIMIT=20
+   ```
+   Il faut les trois premières : s'il en manque une, l'assistant reste en démonstration.
+4. **Redéployer** le commit en ligne : même image, mais le conteneur est recréé avec la nouvelle
+   configuration.
+   ```bash
+   ssh root@77.216.174.139 '/opt/portfolio/bin/deploy.sh <sha complet du commit en ligne>'
+   ```
+5. **Vérifier** : poser une question dans le panneau, sur https://yvaltt.com/fr. La première
+   question après un redémarrage calcule l'index (environ 150 extraits du site, gardés en
+   mémoire) : elle prend quelques secondes de plus. Le journal ne garde que des compteurs, sans
+   question ni réponse :
+   ```bash
+   ssh root@77.216.174.139 'docker logs --since 1h portfolio-web 2>&1 | grep "assistant:"'
+   ```
+   `assistant: answered_openai` : réponse du modèle ; `answered_kb` : mode démonstration ;
+   `error` ou `timeout` : appel refusé ou trop lent (clé, nom de modèle, plafond atteint ?).
+
+**Inspecter l'index, en local** : `npm run assistant:index` liste les extraits que l'assistant
+peut citer (identifiant, page source, début du texte). Avec une question,
+`npm run assistant:index -- "Parle-moi de Solvilo"` montre les 5 extraits retenus et leur score
+si la clé et les deux modèles sont dans `.env.local`, sinon la réponse de démonstration. Ajouter
+`--locale en` pour l'anglais. La clé n'est jamais affichée.
+
+**Limites, toujours actives** : 20 questions par visiteur et par jour (adresse IP hachée et
+cookie), 300 caractères par question, 6 échanges d'historique. Le plafond de dépense du projet
+OpenAI reste la garde ultime du coût. Les questions partent chez OpenAI (appel avec
+`store: false`) : la mention sous le panneau (`assistant.aiNote`, dans `messages/*.json`) invite à
+n'y mettre aucune information sensible.
+
 ## Sur le VPS
 
 ```

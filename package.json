@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "content:todo": "tsx scripts/content-todo.ts",
+    "assistant:index": "tsx --tsconfig tsconfig.scripts.json scripts/assistant-index.ts",
     "icons": "tsx scripts/make-icons.mts"
   },
   "dependencies": {
