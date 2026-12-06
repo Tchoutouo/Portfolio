@@ -21,7 +21,10 @@ export const CONTACT_ERROR_KEYS: Record<ContactField, ContactErrorKey> = {
   ok: 'errOk',
 };
 
-const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+// Ni espace ni @, ni caractère qui a un sens dans un en-tête d'e-mail (liste d'adresses,
+// nom affiché, commentaire) : l'adresse sert telle quelle de destinataire et de Reply-To.
+const ADDRESS_CHAR = String.raw`[^\s@<>()[\]\\,;:"]`;
+const EMAIL = new RegExp(`^${ADDRESS_CHAR}+@${ADDRESS_CHAR}+\\.${ADDRESS_CHAR}+$`);
 
 export const contactSchema = z.object({
   name: z.string().trim().min(1).max(CONTACT_LIMITS.name),

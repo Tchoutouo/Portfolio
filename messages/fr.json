@@ -314,5 +314,15 @@
     "text": "Cette page n'a pas pu s'afficher. Réessayez ; si le problème persiste, revenez à l'accueil.",
     "retry": "Réessayer",
     "home": "Retour à l'accueil"
+  },
+  "emails": {
+    "ackSubject": "Votre message à Yvan Tchoutouo est bien arrivé",
+    "ackTitle": "Merci {firstName}, votre message est bien arrivé.",
+    "ackIntro": "Je l'ai bien reçu et je vous réponds par e-mail depuis Hanoï (UTC+7).",
+    "ackYourMessage": "Votre message",
+    "ackSubjectLine": "Sujet : {subject}",
+    "ackBrowse": "En attendant, vous pouvez parcourir <projects>mes projets</projects> ou <research>mes publications</research>.",
+    "ackRole": "Ingénieur logiciel et IA · yvaltt.com",
+    "ackFooter": "Vous recevez cet e-mail parce que vous avez écrit via le formulaire de yvaltt.com. Vos données servent uniquement à vous répondre ; droits RGPD : {email}."
   }
 }

@@ -46,6 +46,13 @@ describe('validateContact', () => {
     expect(validateContact({ ...valid, mail: 'a@b' })).toEqual({ ok: false, errors: { mail: 'errMail' } });
     expect(validateContact({ ...valid, mail: 'a b@c.co' })).toEqual({ ok: false, errors: { mail: 'errMail' } });
     expect(validateContact({ ...valid, mail: 'a@b.co' }).ok).toBe(true);
+    expect(validateContact({ ...valid, mail: 'ada.lovelace+tag@example.co.uk' }).ok).toBe(true);
+  });
+
+  it('refuse les caractères qui changeraient le sens d’un en-tête d’e-mail', () => {
+    for (const mail of ['a,b@c.co', 'x<y@z.co', 'a"b@c.co', 'a;b@c.co', 'a@b.co>', 'a(b)@c.co', 'a\\b@c.co']) {
+      expect(validateContact({ ...valid, mail })).toEqual({ ok: false, errors: { mail: 'errMail' } });
+    }
   });
 
   it('borne le nom et l’e-mail, champs que le navigateur limite déjà', () => {

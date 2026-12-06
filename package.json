@@ -18,10 +18,12 @@
     "content:todo": "tsx scripts/content-todo.ts"
   },
   "dependencies": {
+    "@types/nodemailer": "~8.0.2",
     "gray-matter": "~4.0.3",
     "next": "~16.5.0",
     "next-intl": "~4.16.3",
     "next-mdx-remote": "~6.0.0",
+    "nodemailer": "~10.6.3",
     "react": "~19.3.1",
     "react-dom": "~19.3.1",
     "server-only": "~0.0.1",
