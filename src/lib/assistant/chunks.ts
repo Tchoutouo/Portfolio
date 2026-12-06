@@ -24,7 +24,7 @@ const MESSAGES = { fr, en } as const;
 /** Libellés de liaison qui n'existent pas dans les messages du site. */
 const GLUE = {
   fr: {
-    intro: "Présentation d'Yvan, écrite par lui à la première personne :",
+    intro: 'Présentation écrite par Yvan, à la première personne :',
     figures: 'En chiffres',
     email: 'E-mail',
     timeZone: 'Fuseau horaire',
