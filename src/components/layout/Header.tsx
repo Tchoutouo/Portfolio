@@ -22,7 +22,7 @@ export function Header({ page }: { page: PageId }) {
       <header className="yv-hdr mx-auto flex max-w-300 items-center gap-4 px-6 py-3">
         <Link href="/" aria-label={`YVALTT, ${t('home')}`} className="flex flex-none items-center gap-2.5 no-underline">
           <LogoY size={32} />
-          <span className="font-display text-[20px] font-bold tracking-[0.01em]">YVALTT</span>
+          <span className="yv-brand-word font-display text-[20px] font-bold tracking-[0.01em]">YVALTT</span>
         </Link>
         <NavLinks items={items} />
         <div className="yv-navgap ml-auto flex flex-none items-center gap-2">

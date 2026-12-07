@@ -146,4 +146,9 @@
     /* Centré au-dessus du lanceur rond de 56 px (16 px du bord). */
     .yv-top { right: 20px; bottom: 84px; width: 48px; height: 48px; }
   }
+  /* Sous 360 px (zoom à 400 %, petits téléphones) : le logo sans le mot YVALTT, sinon le bouton
+     Menu sort de l'écran. Le lien garde son nom (aria-label « YVALTT, accueil »). */
+  @media (max-width: 359px) {
+    .yv-brand-word { display: none !important; }
+  }
 }

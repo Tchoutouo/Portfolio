@@ -43,7 +43,7 @@ export function LanguageSwitch() {
             onPointerEnter={refresh}
             onPointerDown={refresh}
             onFocus={refresh}
-            className={`yv-lang inline-flex h-8.5 min-w-10.5 items-center justify-center rounded-full px-2.5 font-sans text-[12px] font-bold tracking-[0.08em] no-underline ${
+            className={`yv-lang box-border inline-flex h-8.5 min-w-10.5 items-center justify-center rounded-full px-2.5 font-sans text-[12px] font-bold tracking-[0.08em] no-underline ${
               on ? 'bg-lime text-ink' : 'bg-transparent text-muted'
             }`}
           >

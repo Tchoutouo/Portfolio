@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { PAGES } from './support/site';
+import { overflowing, PAGES } from './support/site';
 
 /** Titre de chaque page (format des maquettes : « YVALTT — … »). */
 const TITLES: Record<string, string> = {
@@ -63,22 +63,7 @@ test.describe('contrôles transverses sur téléphone', () => {
     test(`${path} : rien ne dépasse les 390 px de l'écran`, async ({ page }) => {
       await open(page, path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-      // La racine coupe tout débordement (overflow-x: clip) : on cherche aussi les éléments qui
-      // dépassent l'écran hors d'un conteneur qui les fait défiler ou les rogne lui-même.
-      const cut = await page.evaluate(() => {
-        const width = document.documentElement.clientWidth;
-        const contained = (el: Element) => {
-          for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
-            if (getComputedStyle(p).overflowX !== 'visible') return true;
-          }
-          return false;
-        };
-        return [...document.querySelectorAll('body *')]
-          .filter((el) => el.getBoundingClientRect().right > width + 1 && !contained(el))
-          .map((el) => `${el.tagName.toLowerCase()}.${el.getAttribute('class') ?? ''}`)
-          .slice(0, 5);
-      });
-      expect(cut).toEqual([]);
+      expect(await overflowing(page, 390)).toEqual([]);
     });
   }
 });

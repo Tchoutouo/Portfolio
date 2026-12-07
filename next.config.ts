@@ -7,6 +7,9 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 const nextConfig: NextConfig = {
   // Image autonome pour le conteneur Docker du VPS.
   output: 'standalone',
+  // 404 des adresses sans route, rendue au serveur dans la langue de l'adresse
+  // (app/global-not-found.tsx) : la mise en page racine est sous [locale].
+  experimental: { globalNotFound: true },
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],

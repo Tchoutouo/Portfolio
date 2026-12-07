@@ -30,13 +30,17 @@ export function GraphActivator({ header, mobile, children, data }: GraphActivato
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         observer.disconnect();
-        void import('./GraphInteractive').then((module) => {
-          if (cancelled) return;
-          const active = document.activeElement;
-          focusKey.current =
-            active instanceof HTMLElement && element.contains(active) ? (active.dataset.focusKey ?? null) : null;
-          setInteractive(() => module.GraphInteractive);
-        });
+        void import('./GraphInteractive')
+          .then((module) => {
+            if (cancelled) return;
+            const active = document.activeElement;
+            focusKey.current =
+              active instanceof HTMLElement && element.contains(active) ? (active.dataset.focusKey ?? null) : null;
+            setInteractive(() => module.GraphInteractive);
+          })
+          // Module injoignable (réseau coupé, nouvelle version en ligne) : le graphe statique reste,
+          // sans erreur.
+          .catch(() => undefined);
       },
       { rootMargin: '600px' },
     );
