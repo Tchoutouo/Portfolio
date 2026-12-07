@@ -43,6 +43,9 @@ export default defineConfig({
       OPENAI_MODEL: '',
       OPENAI_EMBEDDING_MODEL: '',
       ASSISTANT_DAILY_LIMIT: '1000',
+      // Pas de script de mesure d'audience (identifiant de .env.production) : rien ne part vers Umami.
+      NEXT_PUBLIC_UMAMI_WEBSITE_ID: '',
+      NEXT_PUBLIC_UMAMI_SRC: '',
     },
     url: `http://localhost:${PORT}/api/health`,
     reuseExistingServer: !process.env.CI,
