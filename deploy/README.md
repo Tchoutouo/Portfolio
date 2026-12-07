@@ -160,6 +160,108 @@ OpenAI reste la garde ultime du coût. Les questions partent chez OpenAI (appel 
 `store: false`) : la mention sous le panneau (`assistant.aiNote`, dans `messages/*.json`) invite à
 n'y mettre aucune information sensible.
 
+## Mesure d'audience (Umami)
+
+Les statistiques sont sur https://stats.yvaltt.com : un Umami auto-hébergé, sans cookies, donc sans
+bandeau de consentement. Le site ne charge le script de mesure que si `.env.production` contient
+l'identifiant du site (`NEXT_PUBLIC_UMAMI_WEBSITE_ID`), et ne mesure que le domaine yvaltt.com.
+
+**Se connecter.** Le compte est `admin`. Son mot de passe a été tiré au hasard à l'installation ;
+il est dans `/opt/umami/admin-password` (root, droits 600). Pour le lire, depuis ton PC :
+
+```bash
+ssh root@77.216.174.139 cat /opt/umami/admin-password
+```
+
+Conseil : active la double authentification dans ton profil Umami. Si tu changes le mot de passe
+dans l'interface, mets aussi ce fichier à jour (`first-run.sh` s'en sert).
+
+**Ne pas compter tes propres visites.** Sur yvaltt.com, dans la console du navigateur (F12) :
+`localStorage.setItem('umami.disabled', '1')`, une fois par navigateur.
+
+**Ce qui est mesuré.** Les pages vues, et ces événements, qui ne contiennent jamais un texte
+saisi par le visiteur :
+
+| Événement | Quand | Données |
+|---|---|---|
+| `contact_cta_click` | clic sur « Me contacter » | `location` : `header`, `menu` ou `article` |
+| `contact_form_submit` | envoi du formulaire | `result` : `sent`, `invalid`, `rate` (trop d'envois) ou `unavailable` |
+| `assistant_open` | ouverture de l'assistant | — |
+| `assistant_question` | question posée | `via` : `suggestion` (avec `topic`, la suggestion choisie) ou `typed` |
+| `cv_download` | clic sur le CV (dès qu'il est fourni) | `location` : `hero`, `about` ou `footer` |
+| `lang_switch` | changement de langue | `from`, `to` |
+| `case_study_open` | clic vers une étude de cas | `slug`, et `location` : `card`, `dialog`, `graph` ou `next` |
+
+### Umami sur le VPS
+
+```
+/opt/umami/
+├── compose.yml          # Umami 3.5.1 et Postgres 16 (copie de deploy/umami/compose.yml)
+├── .env                 # POSTGRES_PASSWORD, APP_SECRET, TWO_FACTOR_ENCRYPTION_KEY (root, 600)
+├── admin-password       # mot de passe du compte admin (root, 600)
+├── bin/                 # backup.sh, first-run.sh, first-run.mjs
+└── backups/             # umami-<date UTC>.sql.gz : les 14 derniers dumps (root, 600)
+```
+
+Le conteneur `umami` est sur les réseaux `umami_internal` et `web` ; `umami-db` est seulement sur
+`umami_internal`, sans accès à Internet. Aucun port n'est publié. Dans le Caddyfile :
+
+```
+stats.yvaltt.com {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy umami:3000
+}
+```
+
+Commandes courantes, depuis `/opt/umami` :
+
+```bash
+docker compose ps                          # état des deux conteneurs
+docker compose logs --since 1h umami       # journal d'Umami
+systemctl list-timers umami-backup.timer   # prochaine sauvegarde (chaque nuit vers 3 h 30)
+systemctl start umami-backup.service       # sauvegarde immédiate
+journalctl -u umami-backup.service -n 20   # résultat des dernières sauvegardes
+```
+
+**Mettre Umami à jour.** Lire les notes de version
+(https://github.com/umami-software/umami/releases) et lancer une sauvegarde. Changer ensuite la
+version de l'image dans `deploy/umami/compose.yml` et dans `/opt/umami/compose.yml`, puis lancer
+`docker compose pull umami && docker compose up -d`. Umami migre sa base au démarrage.
+
+**Restaurer une sauvegarde.** Cela remplace toutes les statistiques :
+
+```bash
+cd /opt/umami
+docker compose stop umami
+docker exec umami-db dropdb -U umami umami
+docker exec umami-db createdb -U umami umami
+gunzip -c backups/umami-<date>.sql.gz | docker exec -i umami-db psql -U umami -d umami -v ON_ERROR_STOP=1 -q
+docker compose start umami
+```
+
+### Installation d'Umami
+
+À refaire seulement sur un nouveau serveur :
+
+1. Copier les fichiers :
+   ```bash
+   ssh root@77.216.174.139 'install -d -m 700 /opt/umami /opt/umami/bin'
+   scp -p deploy/umami/compose.yml root@77.216.174.139:/opt/umami/
+   scp -p deploy/umami/backup.sh deploy/umami/first-run.sh deploy/umami/first-run.mjs root@77.216.174.139:/opt/umami/bin/
+   scp -p deploy/umami/umami-backup.service deploy/umami/umami-backup.timer root@77.216.174.139:/etc/systemd/system/
+   ```
+2. Créer `/opt/umami/.env` (root, droits 600), sans afficher les valeurs : `POSTGRES_PASSWORD` tiré
+   par `openssl rand -hex 24`, `APP_SECRET` et `TWO_FACTOR_ENCRYPTION_KEY` par `openssl rand -hex 32`.
+3. `cd /opt/umami && docker compose up -d`, puis attendre que les deux conteneurs soient `healthy`.
+4. `bash /opt/umami/bin/first-run.sh` : remplace le mot de passe d'origine (`umami`), crée le site
+   yvaltt.com et affiche son identifiant.
+5. `systemctl daemon-reload && systemctl enable --now umami-backup.timer`.
+6. Copier le Caddyfile, ajouter le bloc `stats.yvaltt.com`, lancer `caddy validate`, puis recharger
+   Caddy (voir « Sur le VPS ») et vérifier n8n et dlmm. On n'ajoute ce bloc qu'après l'étape 4 :
+   avant, le mot de passe d'origine serait exposé sur Internet.
+7. Mettre l'identifiant du site dans `.env.production`, puis déployer le site.
+
 ## Sur le VPS
 
 ```

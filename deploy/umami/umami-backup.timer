@@ -1,0 +1,12 @@
+# Chaque nuit vers 3 h 30 (heure du serveur) ; une sauvegarde manquée (serveur éteint) est
+# rattrapée au démarrage. Installé dans /etc/systemd/system/ : systemctl enable --now umami-backup.timer
+[Unit]
+Description=Sauvegarde quotidienne de la base d'Umami
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

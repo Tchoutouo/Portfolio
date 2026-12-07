@@ -39,12 +39,13 @@ jobs:
         run: npm test
 
       - name: Scripts de déploiement — lint
-        run: shellcheck -x deploy/*.sh deploy/vps/*.sh deploy/vps/tests/*.sh
+        run: shellcheck -x deploy/*.sh deploy/vps/*.sh deploy/vps/tests/*.sh deploy/umami/*.sh deploy/umami/tests/*.sh
       - name: Scripts de déploiement — tests
         run: |
           bash deploy/vps/tests/test_lib.sh
           bash deploy/vps/tests/test_deploy.sh
           bash deploy/vps/tests/test_deploy_flow.sh
+          bash deploy/umami/tests/test_backup.sh
 
       - name: Chromium pour les tests de bout en bout
         run: npx playwright install --with-deps chromium

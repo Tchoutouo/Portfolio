@@ -1,0 +1,61 @@
+# Mesure d'audience du portfolio : Umami (https://stats.yvaltt.com) et sa base Postgres.
+#
+# Sur le VPS : /opt/umami/compose.yml ; les secrets sont dans /opt/umami/.env (root, droits 600) :
+#   POSTGRES_PASSWORD, APP_SECRET, TWO_FACTOR_ENCRYPTION_KEY.
+# Aucun port publié : Caddy joint Umami par le réseau « web ». Postgres reste sur « internal »,
+# sans accès à Internet (spec § 5.11). Mise à jour d'Umami : voir deploy/README.md.
+name: umami
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: umami-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à définir dans /opt/umami/.env}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    container_name: umami
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://umami:${POSTGRES_PASSWORD:?à définir dans /opt/umami/.env}@db:5432/umami
+      APP_SECRET: ${APP_SECRET:?à définir dans /opt/umami/.env}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:?à définir dans /opt/umami/.env}
+      # Adresse du visiteur : celle que Caddy écrit dans X-Forwarded-For (il ignore la valeur
+      # envoyée par le client), jamais un en-tête que le visiteur pourrait forger (True-Client-IP…).
+      CLIENT_IP_HEADER: x-forwarded-for
+      DISABLE_TELEMETRY: "1"
+    networks:
+      - internal
+      - web
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/api/heartbeat > /dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+volumes:
+  db_data:
+
+networks:
+  internal:
+    internal: true   # réseau privé sans accès Internet : seule Umami parle à Postgres
+  web:
+    external: true   # réseau partagé avec Caddy

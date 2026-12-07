@@ -1,0 +1,10 @@
+# Sauvegarde de la base d'Umami (dump quotidien, 14 gardés), lancée par umami-backup.timer.
+# Installée dans /etc/systemd/system/ ; journal : journalctl -u umami-backup.service
+[Unit]
+Description=Sauvegarde de la base d'Umami
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/umami/bin/backup.sh
