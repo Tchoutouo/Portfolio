@@ -8,9 +8,13 @@ import type { Href, NavItem } from '@/lib/nav';
 
 const ARROW = 'M5 12h14M13 6l6 6-6 6';
 
+/** Largeur à partir de laquelle le menu principal s'affiche en entier (layout.css). */
+const WIDE = '(min-width: 1024px)';
+
 /**
  * Menu replié sous 1024 px : le bouton reste dans l'en-tête, le panneau s'ouvre sous la barre
- * (positionné par rapport à .yv-navwrap). Échap le ferme et rend le focus au bouton.
+ * (positionné par rapport à .yv-navwrap). Échap le ferme et rend le focus au bouton. Une fenêtre
+ * qui dépasse 1024 px (tablette tournée, fenêtre agrandie) le ferme aussi : le bouton disparaît.
  */
 export function MobileMenu({ items, contactHref }: { items: NavItem[]; contactHref: Href }) {
   const t = useTranslations('common');
@@ -28,6 +32,16 @@ export function MobileMenu({ items, contactHref }: { items: NavItem[]; contactHr
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const wide = window.matchMedia(WIDE);
+    const onChange = () => {
+      if (wide.matches) setOpen(false);
+    };
+    wide.addEventListener('change', onChange);
+    return () => wide.removeEventListener('change', onChange);
+  }, [open]);
+
   const close = () => setOpen(false);
 
   return (
@@ -36,9 +50,10 @@ export function MobileMenu({ items, contactHref }: { items: NavItem[]; contactHr
         ref={button}
         type="button"
         aria-expanded={open}
-        aria-controls="yv-menu"
+        // Seulement menu ouvert : fermé, le panneau n'existe pas dans la page.
+        aria-controls={open ? 'yv-menu' : undefined}
         onClick={() => setOpen((value) => !value)}
-        className="yv-show-sm yv-btn h-10.5 cursor-pointer items-center rounded-full border border-fg bg-transparent px-4 font-sans text-[15px] font-medium text-fg"
+        className="yv-menu-btn yv-show-sm yv-btn h-10.5 cursor-pointer items-center rounded-full border border-fg bg-transparent px-4 font-sans text-[15px] font-medium text-fg"
       >
         {open ? t('close') : t('menu')}
       </button>

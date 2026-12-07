@@ -130,7 +130,7 @@
   }
   @media (max-width: 1023px) {
     .yv-nav-links { display: none !important; }
-    button[aria-controls='yv-menu'] { display: flex !important; }
+    .yv-menu-btn { display: flex !important; }
   }
   @media (max-width: 899px) {
     .yv-fgrid { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; padding-top: 44px !important; }

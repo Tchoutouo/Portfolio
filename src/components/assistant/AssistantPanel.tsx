@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useEffectEvent, useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { Avatar, type AvatarState } from '@/components/ui/Avatar';
 import { getPathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -13,8 +13,15 @@ import { QUESTION_MAX, type AssistantErrorCode, type AssistantSource } from '@/l
 /** Rythme de la maquette : réflexion d'au moins 1,1 s, puis parole selon la longueur de la réponse. */
 const THINKING_MIN_MS = 1100;
 const speakingMs = (length: number) => Math.min(4200, 900 + 18 * length);
-/** Sous 760 px, le panneau couvre la fenêtre : suivre une source le ferme. */
+/** Sous 760 px, le panneau couvre la fenêtre : il devient modal, et suivre une source le ferme. */
 const SMALL_SCREEN = '(max-width: 759px)';
+
+const subscribeSmallScreen = (onChange: () => void) => {
+  const query = window.matchMedia(SMALL_SCREEN);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+};
+const isSmallScreen = () => window.matchMedia(SMALL_SCREEN).matches;
 const SUGGESTIONS = ['skills', 'solvilo', 'publications', 'available', 'contact'] as const;
 
 type Message = PanelMessage & { id: number; sources: AssistantSource[] };
@@ -207,6 +214,23 @@ export function AssistantPanel({ id, open, onClose }: AssistantPanelProps) {
     };
   }, [open]);
 
+  // Sous 760 px, le panneau couvre la page : c'est une fenêtre modale. Le reste de la page devient
+  // inerte (ni la touche Tab ni un lecteur d'écran n'y vont) tant qu'il est ouvert ; au-delà, le
+  // panneau reste un compagnon non modal, comme dans la maquette.
+  const small = useSyncExternalStore(subscribeSmallScreen, isSmallScreen, () => false);
+  const modal = open && small;
+  useEffect(() => {
+    const node = panel.current;
+    if (!modal || !node) return;
+    const others = [...document.body.children].filter(
+      (element) => element !== node && !element.contains(node) && element.tagName !== 'SCRIPT' && !element.hasAttribute('inert'),
+    );
+    for (const element of others) element.setAttribute('inert', '');
+    return () => {
+      for (const element of others) element.removeAttribute('inert');
+    };
+  }, [modal]);
+
   // Démontage (changement de langue) : rien ne doit survivre.
   useEffect(() => {
     const current = live.current;
@@ -217,7 +241,7 @@ export function AssistantPanel({ id, open, onClose }: AssistantPanelProps) {
   }, []);
 
   return (
-    <div ref={panel} id={id} className="yv-ai-panel" role="dialog" aria-modal="false" aria-label={t('aiTitle')} hidden={!open}>
+    <div ref={panel} id={id} className="yv-ai-panel" role="dialog" aria-modal={modal} aria-label={t('aiTitle')} hidden={!open}>
       <div className="yv-ai-head">
         <Avatar size={46} state={state} />
         <div className="yv-ai-id">

@@ -37,7 +37,10 @@
      ce clip sur <html> garde celui du <body> en place. clip ne crée pas de zone de défilement,
      l'en-tête reste donc collant. */
   /* Une ancre (#parcours, #contact…) arrive sous l'en-tête collant (71 px), pas dessous. */
-  html { background: var(--bg); overflow-x: clip; scroll-padding-top: 72px; }
+  /* Marges de défilement : un élément qui reçoit le focus (ou visé par une ancre) ne finit ni sous
+     l'en-tête collant (72 px), ni sous le lanceur de l'assistant, fixé à 24 px du bas et haut de
+     56 px (88 px) : WCAG 2.4.11, focus non masqué. */
+  html { background: var(--bg); overflow-x: clip; scroll-padding-top: 72px; scroll-padding-bottom: 88px; }
   body { margin: 0; }
   a { color: inherit; }
   a:hover { color: inherit; }
