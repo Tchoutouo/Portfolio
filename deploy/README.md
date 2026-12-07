@@ -174,7 +174,13 @@ ssh root@77.216.174.139 cat /opt/umami/admin-password
 ```
 
 Conseil : active la double authentification dans ton profil Umami. Si tu changes le mot de passe
-dans l'interface, mets aussi ce fichier à jour (`first-run.sh` s'en sert).
+dans l'interface, mets aussi ce fichier à jour. `first-run.sh` ne sert qu'à l'installation : une
+fois la double authentification active, il s'arrête sur une erreur 401 sans rien changer.
+
+Ne change pas les valeurs de `/opt/umami/.env` : un nouvel `APP_SECRET` déconnecte tout le monde,
+et une nouvelle `TWO_FACTOR_ENCRYPTION_KEY` rend inutilisable la double authentification déjà
+configurée. Pour tout remettre sur un autre serveur, il faut une sauvegarde de la base *et* ce
+fichier.
 
 **Ne pas compter tes propres visites.** Sur yvaltt.com, dans la console du navigateur (F12) :
 `localStorage.setItem('umami.disabled', '1')`, une fois par navigateur.
@@ -192,6 +198,18 @@ saisi par le visiteur :
 | `lang_switch` | changement de langue | `from`, `to` |
 | `case_study_open` | clic vers une étude de cas | `slug`, et `location` : `card`, `dialog`, `graph` ou `next` |
 
+Le script n'active ni la capture des erreurs JavaScript ni les mesures de performance (options
+`data-errors` et `data-performance`, laissées éteintes).
+
+**Limite connue : les visiteurs en IPv6.** Le réseau Docker `web` n'a pas d'IPv6 : Docker relaie
+les connexions IPv6 par son proxy (`docker-proxy`), et Caddy, donc Umami et le site, ne voient
+pour ces visiteurs que l'adresse interne `172.18.0.1`. Résultat : pas de pays pour eux, et ceux
+qui ont le même navigateur comptent pour un seul visiteur. Les limites par adresse du formulaire
+et de l'assistant sont aussi partagées entre tous les visiteurs en IPv6. Deux corrections
+possibles, à décider : activer l'IPv6 sur le réseau `web` (il faut le recréer, ce qui coupe un
+instant tous les services, n8n et dlmm compris), ou retirer les enregistrements AAAA chez
+Cloudflare (le site ne répond alors plus qu'en IPv4).
+
 ### Umami sur le VPS
 
 ```
@@ -204,7 +222,10 @@ saisi par le visiteur :
 ```
 
 Le conteneur `umami` est sur les réseaux `umami_internal` et `web` ; `umami-db` est seulement sur
-`umami_internal`, sans accès à Internet. Aucun port n'est publié. Dans le Caddyfile :
+`umami_internal`, sans accès à Internet. Aucun port n'est publié. Le pays vient de l'adresse du
+visiteur (base GeoLite incluse dans l'image) : Umami ignore les en-têtes qu'un visiteur pourrait
+écrire lui-même, pour l'adresse (`CLIENT_IP_HEADER`) comme pour le pays (`SKIP_LOCATION_HEADERS`).
+Dans le Caddyfile :
 
 ```
 stats.yvaltt.com {
