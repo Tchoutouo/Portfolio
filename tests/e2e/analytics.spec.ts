@@ -33,10 +33,25 @@ const expectEvent = async (link: ReturnType<Page['locator']>, name: string, data
 };
 
 test.describe('mesure d’audience', () => {
-  test('sans identifiant, aucun script Umami', async ({ page }) => {
+  test('sans identifiant, aucun script Umami', async ({ page, request }) => {
+    // Le HTML du serveur porte déjà les propriétés du script (préchargement, données du rendu
+    // serveur) : ce contrôle ne dépend pas du moment où le navigateur insère la balise.
+    const html = await (await request.get('/fr')).text();
+    expect(html).not.toContain('data-website-id');
+    expect(html).not.toContain('stats.yvaltt.com');
+
+    // La balise n'est insérée qu'après l'hydratation : on attend que le réseau se calme. Une
+    // requête vers Umami est bloquée et comptée, pour qu'aucun test n'envoie de visite réelle.
+    const attempts: string[] = [];
+    await page.route('https://stats.yvaltt.com/**', (route) => {
+      attempts.push(route.request().url());
+      return route.abort();
+    });
     await page.goto('/fr');
     await expect(page.locator('main')).toBeVisible();
+    await page.waitForLoadState('networkidle');
     await expect(page.locator('script[data-website-id]')).toHaveCount(0);
+    expect(attempts).toEqual([]);
   });
 
   test('en-tête : bouton de contact et changement de langue', async ({ page, isMobile }) => {
