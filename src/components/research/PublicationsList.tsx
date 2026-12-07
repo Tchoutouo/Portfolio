@@ -44,7 +44,7 @@ export function PublicationsList({ publications }: { publications: PublicationVi
       <p role="status" className="yv-sr m-0">
         {t('pubCount', { count: shown.length })}
       </p>
-      <ol className="m-0 flex list-none flex-col gap-4 p-0">
+      <ol role="list" className="m-0 flex list-none flex-col gap-4 p-0">
         {shown.map((publication) => (
           <PublicationItem key={publication.id} publication={publication} />
         ))}
@@ -55,6 +55,7 @@ export function PublicationsList({ publications }: { publications: PublicationVi
 
 function PublicationItem({ publication }: { publication: PublicationView }) {
   const t = useTranslations('research');
+  const tc = useTranslations('common');
   const [citeOpen, setCiteOpen] = useState(false);
   const citeId = useId();
   const href = readHref(publication);
@@ -79,7 +80,7 @@ function PublicationItem({ publication }: { publication: PublicationView }) {
         {publication.authors ? <p className="m-0 text-[14.5px] text-muted">{publication.authors}</p> : null}
         {publication.abstract ? <p className="m-0 text-[15.5px] leading-[1.6]">{publication.abstract}</p> : null}
         {publication.tags.length > 0 ? (
-          <ul aria-label={t('pubKw')} className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+          <ul role="list" aria-label={t('pubKw')} className="m-0 flex list-none flex-wrap gap-1.5 p-0">
             {publication.tags.map((tag) => (
               <li key={tag} className="pg-tag">
                 {tag}
@@ -91,6 +92,7 @@ function PublicationItem({ publication }: { publication: PublicationView }) {
           {href ? (
             <a href={href} target="_blank" rel="noopener" className="pg-btn">
               {t('read')}
+              <span className="yv-sr"> {tc('newTab')}</span>
               <Arrow />
             </a>
           ) : (

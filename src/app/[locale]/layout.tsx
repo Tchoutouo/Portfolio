@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { AssistantWidget } from '@/components/assistant/AssistantWidget';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { Footer } from '@/components/layout/Footer';
+import { SkipLink } from '@/components/layout/SkipLink';
 import { ThemeScript } from '@/components/layout/ThemeScript';
 import { IconColorStyles } from '@/components/ui/IconColors';
 import { umamiScript } from '@/lib/analytics';
@@ -44,6 +45,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
         <IconColorStyles colors={content.iconColors} />
       </head>
       <body className="yv-root">
+        <SkipLink />
         <NextIntlClientProvider>
           {children}
           <Footer />

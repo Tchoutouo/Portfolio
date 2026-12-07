@@ -6,7 +6,7 @@ type Theme = ReturnType<typeof getPublications>['themes'][number];
 export function Themes({ themes }: { themes: Theme[] }) {
   return (
     <section className="mx-auto max-w-300 px-6 pb-12">
-      <ul className="pub-themes m-0 list-none p-0">
+      <ul role="list" className="pub-themes m-0 list-none p-0">
         {themes.map((theme) => (
           <li key={theme.title} className="pg-card flex flex-col gap-2.5 p-5.5">
             <span aria-hidden="true" className="h-1 w-8.5 rounded-[4px]" style={{ background: theme.color }} />

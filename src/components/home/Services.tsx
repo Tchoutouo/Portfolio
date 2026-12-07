@@ -31,7 +31,7 @@ export async function Services() {
               </div>
               <h3 className="m-0 font-display text-[22px] font-semibold tracking-[-0.01em]">{service.title}</h3>
               <p className="m-0 text-[15px] leading-[1.6] text-muted">{service.text}</p>
-              <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
                 {service.items.map((item) => (
                   <li key={item} className="grid grid-cols-[18px_minmax(0,1fr)] gap-2 text-[15px] leading-[1.45]">
                     <Icon name="chk" size={16} className="mt-0.5 text-link" />
@@ -45,7 +45,7 @@ export async function Services() {
                 </span>
               ) : null}
               {service.logos.length > 0 ? (
-                <ul className="mx-0 mt-auto mb-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Technologies">
+                <ul role="list" className="mx-0 mt-auto mb-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Technologies">
                   {service.logos.map((logo) => (
                     <li key={logo.label} className="flex" title={logo.label}>
                       <StackCoin item={logo} size={30} iconSize={15} monoSize={10} />

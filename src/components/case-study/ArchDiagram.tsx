@@ -14,7 +14,7 @@ export function ArchDiagram({ title, rows, note }: Props) {
     <div className="flex flex-col gap-4.5">
       <h2 className={h2Class}>{title}</h2>
       <figure className="m-0 flex flex-col gap-2.5 rounded-[20px] border border-hair bg-[var(--card)] p-6">
-        <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
+        <ol role="list" className="m-0 flex list-none flex-col gap-2.5 p-0">
           {rows.map((row, i) => (
             <li key={row.map((node) => node.label).join('|')} className="flex flex-col gap-2.5">
               {i > 0 ? (
@@ -24,7 +24,7 @@ export function ArchDiagram({ title, rows, note }: Props) {
                   </svg>
                 </div>
               ) : null}
-              <ul className="cs-arch-row m-0 list-none p-0">
+              <ul role="list" className="cs-arch-row m-0 list-none p-0">
                 {row.map((node) => (
                   <li key={node.label} className="cs-node" data-tone={node.tone}>
                     <span className="text-[15px] font-semibold">{node.label}</span>

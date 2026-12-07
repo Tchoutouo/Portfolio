@@ -30,7 +30,7 @@ export function StackCoin({ item, size = 32, iconSize = 16, monoSize = 11 }: { i
 /** Pile technique en pastilles : logo et nom (fenêtre « Détails », page légère d'un projet). */
 export function StackPills({ stack, className = '' }: { stack: readonly StackLogoItem[]; className?: string }) {
   return (
-    <ul className={`m-0 flex list-none flex-wrap gap-2 p-0 ${className}`}>
+    <ul role="list" className={`m-0 flex list-none flex-wrap gap-2 p-0 ${className}`}>
       {stack.map((item) => (
         <li
           key={item.label}

@@ -11,7 +11,7 @@ export function StepsList({ title, steps }: { title: string; steps: Step[] }) {
   return (
     <div className="flex flex-col gap-4.5">
       <h2 className={h2Class}>{title}</h2>
-      <ol className="m-0 flex list-none flex-col p-0">
+      <ol role="list" className="m-0 flex list-none flex-col p-0">
         {steps.map((step, i) => {
           const color = step.tone === 'plain' ? null : TONE_COLOR[step.tone];
           return (

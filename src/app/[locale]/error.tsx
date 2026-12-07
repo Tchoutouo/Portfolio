@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/Header';
 import { primaryAction, secondaryAction, StatusPanel } from '@/components/layout/StatusPanel';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/title';
+import { Main } from '@/components/layout/Main';
 
 /** Erreur imprévue dans une page : message dans le cadre du site ; « Réessayer » relance son rendu. */
 export default function ErrorPage({ retry }: { error: Error & { digest?: string }; retry: () => void }) {
@@ -13,7 +14,7 @@ export default function ErrorPage({ retry }: { error: Error & { digest?: string 
     <>
       <title>{pageTitle(t('title'))}</title>
       <Header page="other" />
-      <main>
+      <Main>
         <StatusPanel
           eyebrow={t('eyebrow')}
           title={t('title')}
@@ -29,7 +30,7 @@ export default function ErrorPage({ retry }: { error: Error & { digest?: string 
             </>
           }
         />
-      </main>
+      </Main>
     </>
   );
 }

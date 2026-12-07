@@ -22,6 +22,7 @@ type Props = {
  */
 export function ProjectLinkAnchor({ link, slug, location, className, style, children }: Props) {
   const t = useTranslations('projects.links');
+  const tc = useTranslations('common');
   const label = children ?? t(link.kind);
   if (link.kind === 'caseStudy') {
     return (
@@ -38,6 +39,7 @@ export function ProjectLinkAnchor({ link, slug, location, className, style, chil
   return (
     <a href={link.href} target="_blank" rel="noopener" className={className} style={style}>
       {label}
+      <span className="yv-sr"> {tc('newTab')}</span>
     </a>
   );
 }

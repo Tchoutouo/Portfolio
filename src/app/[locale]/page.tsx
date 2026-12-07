@@ -14,6 +14,7 @@ import { getProfile } from '@/lib/content/resolve';
 import { personJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { absoluteUrl } from '@/lib/seo/urls';
+import { Main } from '@/components/layout/Main';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
@@ -30,14 +31,14 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
     <>
       <Header page="home" />
       <JsonLd data={person} />
-      <main>
+      <Main>
         <Hero />
         <FeaturedProjects />
         <SkillsTree />
         <GraphStatic />
         <Services />
         <ContactSection id="travailler" />
-      </main>
+      </Main>
     </>
   );
 }

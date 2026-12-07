@@ -22,7 +22,9 @@
     "menu": "Menu",
     "close": "Close",
     "toTop": "Back to top",
-    "crumb": "Breadcrumb"
+    "crumb": "Breadcrumb",
+    "skipToContent": "Skip to content",
+    "newTab": "(opens in a new tab)"
   },
   "footer": {
     "tag": "Software and AI engineer based in Hanoi. I build applications, AI agents and training programmes.",

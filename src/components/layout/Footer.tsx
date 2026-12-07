@@ -49,7 +49,7 @@ export function Footer() {
         <div className="yv-fcol yv-fmid flex flex-col items-center gap-3 text-center">
           <span className="text-[12px] font-semibold tracking-[0.12em] text-orange uppercase">{t('kicker')}</span>
           <p className="m-0 font-display text-[18px] font-medium text-paper">{t('built')}</p>
-          <ul aria-label={t('stack')} className="m-0 flex max-w-110 list-none flex-wrap justify-center gap-2 p-0">
+          <ul role="list" aria-label={t('stack')} className="m-0 flex max-w-110 list-none flex-wrap justify-center gap-2 p-0">
             {STACK.map((item) => (
               <li key={item.label} className="yv-fchip">
                 {item.icon ? (
@@ -68,10 +68,10 @@ export function Footer() {
         <div className="yv-fcol yv-fright flex flex-col items-end gap-3.5">
           <span className="text-[13px] text-[#8A999D]">{t('follow')}</span>
           <div className="flex gap-2">
-            <a href={profile.linkedin.href} target="_blank" rel="noopener" className="yv-fsoc" aria-label="LinkedIn" title="LinkedIn">
+            <a href={profile.linkedin.href} target="_blank" rel="noopener" className="yv-fsoc" aria-label={`LinkedIn ${tc('newTab')}`} title="LinkedIn">
               <Icon name="in" size={17} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinejoin="round" />
             </a>
-            <a href={profile.github.href} target="_blank" rel="noopener" className="yv-fsoc" aria-label="GitHub" title="GitHub">
+            <a href={profile.github.href} target="_blank" rel="noopener" className="yv-fsoc" aria-label={`GitHub ${tc('newTab')}`} title="GitHub">
               <Icon name="github" size={17} fill="currentColor" />
             </a>
             {profile.scholar !== null ? (
@@ -80,7 +80,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener"
                 className="yv-fsoc"
-                aria-label="Google Scholar"
+                aria-label={`Google Scholar ${tc('newTab')}`}
                 title={known(profile.scholar) ? 'Google Scholar' : profile.scholar}
               >
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

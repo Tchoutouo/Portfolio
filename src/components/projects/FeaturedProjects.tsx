@@ -35,7 +35,7 @@ export async function FeaturedProjects() {
                   </span>
                 ) : null}
                 <span className="text-[15px] leading-[1.55] text-muted">{t('allText')}</span>
-                <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label={t('allOthers')}>
+                <ul role="list" className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label={t('allOthers')}>
                   {otherProjects.map((project) => (
                     <li key={project.slug} className="inline-flex h-6.5 items-center rounded-full border border-border px-2.5 text-[12px] text-muted">
                       {project.title}

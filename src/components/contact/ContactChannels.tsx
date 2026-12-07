@@ -18,11 +18,12 @@ export type Channel = { label: string; icon: IconName; values: ChannelValue[] };
 /** Grille « Comment me contacter ? » ; une seule zone annonce la copie, pour tout le bloc. */
 export function ContactChannels({ channels }: { channels: Channel[] }) {
   const t = useTranslations('contact');
+  const tc = useTranslations('common');
   const { copied, copy } = useCopy();
 
   return (
     <>
-      <ul className="yv-cgrid m-0 grid list-none grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5 p-0">
+      <ul role="list" className="yv-cgrid m-0 grid list-none grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5 p-0">
         {channels.map((channel) => (
           <li key={channel.label} className="box-border flex min-w-0 flex-col gap-1 rounded-[14px] border border-hair bg-surface2 px-3 py-2.5">
             <span className="flex items-center gap-2 text-[12px] text-muted">
@@ -41,6 +42,7 @@ export function ContactChannels({ channels }: { channels: Channel[] }) {
                       {...(/^https?:/.test(value.href) ? { target: '_blank', rel: 'noopener' } : {})}
                     >
                       {value.text}
+                      {/^https?:/.test(value.href) ? <span className="yv-sr"> {tc('newTab')}</span> : null}
                     </a>
                   ) : (
                     <span className="text-[14px] font-medium wrap-anywhere text-muted">{value.text}</span>

@@ -3,6 +3,30 @@
  * Même règle de cascade que base.css : !important l'emporte sur les utilitaires, le reste leur cède.
  */
 @layer components {
+  /* Lien d'évitement (« Aller au contenu ») : hors de la vue tant qu'il n'a pas le focus, puis
+     une pastille vert citron en haut à gauche, au-dessus de l'en-tête collant. */
+  .yv-skip { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .yv-skip:focus {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 60;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 12px 20px;
+    overflow: visible;
+    clip-path: none;
+    border-radius: 999px;
+    background: var(--color-lime);
+    color: var(--color-ink);
+    font: 600 15px/1.2 var(--font-sans);
+    text-decoration: none;
+    --focus: #c6f15b;
+  }
+  /* Le contenu principal reçoit le focus du lien d'évitement : pas d'anneau autour de la page. */
+  #main-content:focus { outline: none; }
+
   /* En-tête */
   .yv-navlink { transition: background-color 0.15s, color 0.15s; }
   .yv-navlink:hover { color: var(--fg) !important; background: var(--navHover) !important; }

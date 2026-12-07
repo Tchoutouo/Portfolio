@@ -87,7 +87,7 @@ function TimelineCard({ entry, side, category }: { entry: TimelineEntryView; sid
       <span className="text-[14px] text-muted">{entry.org}</span>
       {entry.text ? <p className="m-0 text-[15px] leading-[1.6]">{entry.text}</p> : null}
       {entry.tags.length > 0 ? (
-        <ul className="m-0 mt-0.5 flex list-none flex-wrap gap-1.5 p-0">
+        <ul role="list" className="m-0 mt-0.5 flex list-none flex-wrap gap-1.5 p-0">
           {entry.tags.map((tag) => (
             <li key={tag} className="inline-flex h-6.5 items-center rounded-full border border-border px-2.5 text-[12px] text-muted">
               {tag}

@@ -18,6 +18,7 @@ import { getProjectPage, nextProject, type ProjectPage } from '@/lib/content/res
 import { breadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { projectHref } from '@/lib/seo/urls';
+import { Main } from '@/components/layout/Main';
 
 // Les 16 projets, dans les deux langues ; tout autre slug répond 404.
 export const dynamicParams = false;
@@ -58,7 +59,7 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
           { name: project.title, href: projectHref(slug) },
         ])}
       />
-      <main>
+      <Main>
         <CaseStudyHeader
           title={project.title}
           kind={full ? page.study.kind : project.kind}
@@ -69,7 +70,7 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
         <CaseStudyCover cover={project.cover} accent={project.accent} placeholders={SHOW_PLACEHOLDERS} />
         {full ? <CaseStudyBody page={page} /> : <LightBody page={page} />}
         {next ? <NextProject label={t(full ? 'caseStudy.nextCase' : 'caseStudy.nextProject')} slug={next.slug} title={next.title} /> : null}
-      </main>
+      </Main>
     </>
   );
 }

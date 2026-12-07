@@ -9,6 +9,7 @@ import { SHOW_PLACEHOLDERS } from '@/lib/content/missing';
 import { getProjects } from '@/lib/content/resolve';
 import { breadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
+import { Main } from '@/components/layout/Main';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/projets'>): Promise<Metadata> {
   const { locale } = await params;
@@ -30,7 +31,7 @@ export default async function ProjectsPage({ params }: PageProps<'/[locale]/proj
           { name: t('common.nav.projects'), href: '/projets' },
         ])}
       />
-      <main>
+      <Main>
         <section id="travaux" className="relative" aria-labelledby="projets-titre">
           <div className="yv-sec mx-auto flex max-w-300 flex-col gap-9 px-6 pt-18 pb-26">
             <ProjectsGrid
@@ -40,7 +41,7 @@ export default async function ProjectsPage({ params }: PageProps<'/[locale]/proj
             />
           </div>
         </section>
-      </main>
+      </Main>
     </>
   );
 }

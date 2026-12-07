@@ -9,6 +9,7 @@ import { formatArticleDate, listArticles } from '@/lib/blog';
 import { getBlog, type BlogPlaceholderView } from '@/lib/content/resolve';
 import { breadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
+import { Main } from '@/components/layout/Main';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/blog'>): Promise<Metadata> {
   const { locale } = await params;
@@ -49,7 +50,7 @@ export default async function BlogPage({ params }: PageProps<'/[locale]/blog'>) 
           { name: t('common.nav.blog'), href: '/blog' },
         ])}
       />
-      <main>
+      <Main>
         <BlogIndex
           cards={cards}
           colors={blog.colors}
@@ -60,7 +61,7 @@ export default async function BlogPage({ params }: PageProps<'/[locale]/blog'>) 
             </>
           }
         />
-      </main>
+      </Main>
     </>
   );
 }

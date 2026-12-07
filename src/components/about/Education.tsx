@@ -25,7 +25,7 @@ export async function Education() {
       </div>
       <div className="relative">
         <span className="yv-edrail" aria-hidden="true" />
-        <ol className="yv-edgrid relative m-0 list-none p-0">
+        <ol role="list" className="yv-edgrid relative m-0 list-none p-0">
           {education.map((item, i) => {
             const status = STATUS[item.status];
             return (

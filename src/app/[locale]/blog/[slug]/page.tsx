@@ -11,6 +11,7 @@ import { getBlog, getProfile } from '@/lib/content/resolve';
 import { blogPostingJsonLd, breadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { articleHref } from '@/lib/seo/urls';
+import { Main } from '@/components/layout/Main';
 
 // Seuls les articles listés sont construits : en production, ni brouillon ni article inconnu.
 export const dynamicParams = false;
@@ -46,7 +47,7 @@ export default async function ArticlePage({ params }: PageProps<'/[locale]/blog/
         ])}
       />
       <JsonLd data={blogPostingJsonLd({ meta: article.meta, locale: locale as Locale, profile: getProfile(locale as Locale, false) })} />
-      <main>
+      <Main>
         <ArticleLayout
           article={article}
           author={getProfile(locale as Locale).shortName}
@@ -54,7 +55,7 @@ export default async function ArticlePage({ params }: PageProps<'/[locale]/blog/
           color={getBlog(locale as Locale).colors[article.meta.theme]}
           placeholders={SHOW_PLACEHOLDERS}
         />
-      </main>
+      </Main>
     </>
   );
 }

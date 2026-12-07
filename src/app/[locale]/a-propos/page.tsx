@@ -12,6 +12,7 @@ import { getProfile } from '@/lib/content/resolve';
 import { breadcrumbJsonLd, personJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { absoluteUrl } from '@/lib/seo/urls';
+import { Main } from '@/components/layout/Main';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/a-propos'>): Promise<Metadata> {
   const { locale } = await params;
@@ -35,12 +36,12 @@ export default async function AboutPage({ params }: PageProps<'/[locale]/a-propo
           { name: t('common.nav.about'), href: '/a-propos' },
         ])}
       />
-      <main>
+      <Main>
         <AboutHero />
         <Timeline />
         <Education />
         <ContactSection id="contact" />
-      </main>
+      </Main>
     </>
   );
 }

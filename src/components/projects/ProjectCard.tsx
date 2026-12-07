@@ -19,10 +19,12 @@ type Props = {
   /** Décalage de l'apparition, en millisecondes. */
   delay?: number;
   onDetails?: (project: ProjectView, trigger: HTMLElement) => void;
+  /** Niveau du titre : h2 sous le h1 de la page Projets, h3 sous un titre de section. */
+  headingLevel?: 'h2' | 'h3';
 };
 
 /** Carte de projet (Home.dc.html, #travaux) : visuel, actions au survol, titre, type et logos. */
-export function ProjectCard({ project, placeholders, span = 1, delay = 0, onDetails }: Props) {
+export function ProjectCard({ project, placeholders, span = 1, delay = 0, onDetails, headingLevel: Heading = 'h3' }: Props) {
   const t = useTranslations('projects');
   const tp = useTranslations('placeholders');
   const first = project.links[0];
@@ -96,9 +98,9 @@ export function ProjectCard({ project, placeholders, span = 1, delay = 0, onDeta
           </div>
         </div>
         <div className="flex flex-1 flex-col items-center gap-2 px-3.5 pt-4.5 pb-5 text-center">
-          <h3 className="m-0 font-display text-[20px] font-semibold tracking-[-0.01em]">{project.title}</h3>
+          <Heading className="m-0 font-display text-[20px] font-semibold tracking-[-0.01em]">{project.title}</Heading>
           <span className="text-[13px] text-muted">{project.kind}</span>
-          <ul className="mx-0 mt-1.5 mb-0 flex list-none flex-wrap items-center justify-center gap-1.5 p-0" aria-label="Technologies">
+          <ul role="list" className="mx-0 mt-1.5 mb-0 flex list-none flex-wrap items-center justify-center gap-1.5 p-0" aria-label="Technologies">
             {project.stack.slice(0, 6).map((item) => (
               <li key={item.label} className="flex" title={item.label}>
                 {item.pill ? (

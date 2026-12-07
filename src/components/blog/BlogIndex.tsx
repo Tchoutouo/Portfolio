@@ -54,7 +54,7 @@ export function BlogIndex({ cards, colors, header }: Props) {
               {t('blogCount', { count: rest.length + (featured ? 1 : 0) })}
             </p>
             {rest.length > 0 ? (
-              <ul className="blog-grid m-0 list-none p-0">
+              <ul role="list" className="blog-grid m-0 list-none p-0">
                 {rest.map((card) => (
                   <li key={card.key}>
                     <ArticleCard card={card} color={colors[card.theme]} />

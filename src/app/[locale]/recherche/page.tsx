@@ -8,6 +8,7 @@ import type { Locale } from '@/i18n/routing';
 import { getProfile, getPublications } from '@/lib/content/resolve';
 import { breadcrumbJsonLd, scholarlyArticlesJsonLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
+import { Main } from '@/components/layout/Main';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/recherche'>): Promise<Metadata> {
   const { locale } = await params;
@@ -38,7 +39,7 @@ export default async function ResearchPage({ params }: PageProps<'/[locale]/rech
       {papers.map((paper) => (
         <JsonLd key={String(paper.headline)} data={paper} />
       ))}
-      <main>
+      <Main>
         <section className="mx-auto flex max-w-300 flex-col gap-5.5 px-6 pt-14 pb-10">
           <span className="text-[13px] font-semibold tracking-[0.1em] text-accent uppercase">{t('common.nav.research')}</span>
           <h1 className="m-0 font-display text-[clamp(44px,6vw,80px)] leading-none font-semibold tracking-[-0.035em]">{t('research.pubTitle')}</h1>
@@ -46,7 +47,7 @@ export default async function ResearchPage({ params }: PageProps<'/[locale]/rech
         </section>
         <Themes themes={themes} />
         <PublicationsList publications={publications} />
-      </main>
+      </Main>
     </>
   );
 }

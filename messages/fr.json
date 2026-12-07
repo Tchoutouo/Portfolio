@@ -22,7 +22,9 @@
     "menu": "Menu",
     "close": "Fermer",
     "toTop": "Revenir en haut de la page",
-    "crumb": "Fil d'Ariane"
+    "crumb": "Fil d'Ariane",
+    "skipToContent": "Aller au contenu",
+    "newTab": "(nouvel onglet)"
   },
   "footer": {
     "tag": "Ingénieur logiciel et IA, basé à Hanoï. Je conçois des applications, des agents IA et des formations.",

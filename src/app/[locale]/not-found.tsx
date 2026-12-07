@@ -3,6 +3,7 @@ import { Header } from '@/components/layout/Header';
 import { primaryAction, secondaryAction, StatusPanel } from '@/components/layout/StatusPanel';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/title';
+import { Main } from '@/components/layout/Main';
 
 /** Page 404 d'une langue : adresse inconnue, projet ou article introuvable. */
 export default async function NotFound() {
@@ -12,7 +13,7 @@ export default async function NotFound() {
       {/* Un not-found imbriqué n'exporte pas de métadonnées : React place ce titre dans <head>. */}
       <title>{pageTitle(t('notFound.title'))}</title>
       <Header page="other" />
-      <main>
+      <Main>
         <StatusPanel
           eyebrow={t('notFound.eyebrow')}
           title={t('notFound.title')}
@@ -42,7 +43,7 @@ export default async function NotFound() {
             </p>
           }
         />
-      </main>
+      </Main>
     </>
   );
 }

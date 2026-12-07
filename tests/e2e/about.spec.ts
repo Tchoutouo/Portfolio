@@ -40,7 +40,7 @@ test.describe('page À propos', () => {
     await page.goto('/fr/a-propos');
     await expect(page.locator('main').getByRole('link', { name: /CV/ })).toHaveCount(0);
     await expect(page.locator('main').getByRole('link', { name: /Scholar/ })).toHaveCount(0);
-    await expect(page.locator('main').getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/Tchoutouo');
+    await expect(page.locator('main').getByRole('link', { name: 'GitHub (nouvel onglet)', exact: true })).toHaveAttribute('href', 'https://github.com/Tchoutouo');
     await expect(page.locator('main')).not.toContainText('[');
     // Le lieu d'IAI-Cameroun garde sa partie connue, sans l'année manquante.
     await expect(page.locator('#formations ol > li').first()).toContainText('Cameroun');

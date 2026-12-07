@@ -9,7 +9,7 @@ export async function Toc({ entries }: { entries: TocEntry[] }) {
       <span id="sommaire-titre" className="text-[12px] font-semibold tracking-[0.1em] text-muted uppercase">
         {t('artToc')}
       </span>
-      <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
+      <ol role="list" className="m-0 flex list-none flex-col gap-2.5 p-0">
         {entries.map(({ id, label }) => (
           // En flex, le lien compte ses 2 px de soulignement dans la hauteur de l'entrée (maquette).
           <li key={id} className="flex">
