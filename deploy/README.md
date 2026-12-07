@@ -201,6 +201,11 @@ saisi par le visiteur :
 Le script n'active ni la capture des erreurs JavaScript ni les mesures de performance (options
 `data-errors` et `data-performance`, laissées éteintes).
 
+Umami ne compte pas les robots : les navigateurs sans interface et Lighthouse (audits) sont
+ignorés. Un clic vers une ancre de la même page (« Me contacter » mène à `#travailler`) compte
+comme une page vue de plus, ancre comprise : c'est le réglage par défaut d'Umami (l'option
+`data-exclude-hash` du script le changerait).
+
 **Limite connue : les visiteurs en IPv6.** Le réseau Docker `web` n'a pas d'IPv6 : Docker relaie
 les connexions IPv6 par son proxy (`docker-proxy`), et Caddy, donc Umami et le site, ne voient
 pour ces visiteurs que l'adresse interne `172.18.0.1`. Résultat : pas de pays pour eux, et ceux
