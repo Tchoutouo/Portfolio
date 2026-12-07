@@ -23,8 +23,15 @@ export function AssistantWidget() {
   const launcher = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
 
+  // À la fermeture, le focus revient au lanceur s'il était dans le panneau, désormais masqué. Ailleurs
+  // (Échap pressé depuis la page, le formulaire…), il reste en place.
   useEffect(() => {
-    if (wasOpen.current && !open) launcher.current?.focus();
+    if (wasOpen.current && !open) {
+      const active = document.activeElement;
+      if (!active || active === document.body || document.getElementById(PANEL_ID)?.contains(active)) {
+        launcher.current?.focus();
+      }
+    }
     wasOpen.current = open;
   }, [open]);
 

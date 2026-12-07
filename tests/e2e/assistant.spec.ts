@@ -78,6 +78,17 @@ test.describe('widget de l’assistant', () => {
     await expect(dialog.getByRole('log')).toContainText('Solvilo est une plateforme');
   });
 
+  test('Échap avec le focus hors du panneau : le panneau se ferme, le focus reste en place', async ({ page }) => {
+    const { launcher, dialog } = await openPage(page, '/fr');
+    await launcher.click();
+    await expect(dialog).toBeVisible();
+    const logo = page.locator('.yv-navwrap a').first();
+    await logo.focus();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(logo).toBeFocused();
+  });
+
   test('/en : réponse en anglais, source en anglais', async ({ page }) => {
     const { launcher, dialog } = await openPage(page, '/en');
     await launcher.click();
