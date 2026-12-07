@@ -78,7 +78,10 @@ test.describe('widget de l’assistant', () => {
     await expect(dialog.getByRole('log')).toContainText('Solvilo est une plateforme');
   });
 
-  test('Échap avec le focus hors du panneau : le panneau se ferme, le focus reste en place', async ({ page }) => {
+  test('Échap avec le focus hors du panneau : le panneau se ferme, le focus reste en place', async ({ page, isMobile }) => {
+    // Sous 760 px, le panneau est modal : la page est inerte et le focus ne peut pas en sortir
+    // (keyboard.spec.ts, « assistant sur petit écran »).
+    test.skip(isMobile, 'grands écrans : panneau non modal');
     const { launcher, dialog } = await openPage(page, '/fr');
     await launcher.click();
     await expect(dialog).toBeVisible();
