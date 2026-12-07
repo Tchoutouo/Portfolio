@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui/Icon';
 import { LogoY } from '@/components/ui/LogoY';
 import { Link } from '@/i18n/navigation';
+import { eventAttributes } from '@/lib/analytics';
 import { known } from '@/lib/content/missing';
 import { getProfile } from '@/lib/content/resolve';
 import type { IconName } from '@/lib/icons';
@@ -92,7 +93,7 @@ export function Footer() {
             </a>
           </div>
           {profile.cv !== null ? (
-            <a href={known(profile.cv) ?? '#'} className="text-[14px] font-medium text-lime">
+            <a href={known(profile.cv) ?? '#'} {...eventAttributes('cv_download', { location: 'footer' })} className="text-[14px] font-medium text-lime">
               {known(profile.cv) ? t('cv') : profile.cv}
             </a>
           ) : null}

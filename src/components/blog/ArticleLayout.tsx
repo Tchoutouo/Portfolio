@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Avatar } from '@/components/ui/Avatar';
 import { Link } from '@/i18n/navigation';
+import { eventAttributes } from '@/lib/analytics';
 import type { Article } from '@/lib/blog';
 import { Toc } from './Toc';
 import { GraphMotif } from '@/components/ui/GraphMotif';
@@ -60,6 +61,7 @@ export async function ArticleLayout({ article, author, date, color, placeholders
             </span>
             <Link
               href={{ pathname: '/', hash: 'travailler' }}
+              {...eventAttributes('contact_cta_click', { location: 'article' })}
               className="yv-btn yv-primary inline-flex h-12 items-center rounded-full bg-lime px-5.5 text-[15px] leading-none font-semibold text-ink no-underline [--focus:#C6F15B]"
             >
               {t('common.ctaNav')}

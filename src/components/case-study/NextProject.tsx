@@ -1,4 +1,5 @@
 import { Link } from '@/i18n/navigation';
+import { eventAttributes } from '@/lib/analytics';
 
 type Props = {
   /** « Étude de cas suivante » ou, pour une page légère, « Projet suivant ». */
@@ -13,6 +14,7 @@ export function NextProject({ label, slug, title }: Props) {
     <section className="border-t border-hair">
       <Link
         href={{ pathname: '/projets/[slug]', params: { slug } }}
+        {...eventAttributes('case_study_open', { slug, location: 'next' })}
         className="cs-next mx-auto flex max-w-300 flex-wrap items-center justify-between gap-6 px-6 py-12 text-fg no-underline"
       >
         <span className="flex flex-col gap-1.5">

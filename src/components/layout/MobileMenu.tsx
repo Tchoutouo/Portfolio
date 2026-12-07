@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import { eventAttributes } from '@/lib/analytics';
 import type { Href, NavItem } from '@/lib/nav';
 
 const ARROW = 'M5 12h14M13 6l6 6-6 6';
@@ -63,6 +64,7 @@ export function MobileMenu({ items, contactHref }: { items: NavItem[]; contactHr
           ))}
           <Link
             href={contactHref}
+            {...eventAttributes('contact_cta_click', { location: 'menu' })}
             onClick={close}
             className="yv-btn yv-primary mt-4.5 flex h-13 items-center justify-center rounded-full bg-lime text-[16px] font-semibold text-ink no-underline [--focus:#C6F15B]"
           >

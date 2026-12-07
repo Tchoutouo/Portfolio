@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import type { Locale } from '@/i18n/routing';
+import { track } from '@/lib/analytics';
 import {
   CONTACT_FIELDS,
   CONTACT_LIMITS,
@@ -126,6 +127,7 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
     if (status === 'loading') return;
     const result = validateContact({ ...values, locale });
     if (!result.ok) {
+      track('contact_form_submit', { result: 'invalid' });
       focusNext.current = 'summary';
       setErrors(result.errors);
       setStatus('idle');
@@ -138,6 +140,7 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
     if (trap) extras.website = trap;
     if (turnstileSiteKey) extras.turnstile = (await captcha.current?.token()) ?? '';
     const outcome = await post({ ...result.data, ...extras });
+    track('contact_form_submit', { result: outcome.status });
     captcha.current?.reset();
     if (outcome.status === 'invalid') {
       focusNext.current = 'summary';

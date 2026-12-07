@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { startTransition, useEffect, useRef, useState } from 'react';
 import { Avatar } from '@/components/ui/Avatar';
+import { track } from '@/lib/analytics';
 
 /** Un seul chargeur, partagé par next/dynamic et le préchargement (survol, focus du lanceur). */
 const loadPanel = () => import('./AssistantPanel').then((module) => module.AssistantPanel);
@@ -14,7 +15,7 @@ const PANEL_ID = 'yv-ai-panel';
 /**
  * Lanceur de l'assistant, en bas à droite de chaque page. Le code du panneau n'est chargé qu'à la
  * première intention (survol, focus), puis le panneau reste monté : fermé, il est seulement masqué.
- * À la fermeture, le focus revient au lanceur.
+ * À la fermeture, le focus revient au lanceur s'il était dans le panneau.
  */
 export function AssistantWidget() {
   const t = useTranslations('assistant');
@@ -52,12 +53,13 @@ export function AssistantWidget() {
         aria-label={t('aiOpen')}
         onPointerEnter={preload}
         onFocus={preload}
-        onClick={() =>
+        onClick={() => {
+          track('assistant_open');
           startTransition(() => {
             setMounted(true);
             setOpen(true);
-          })
-        }
+          });
+        }}
       >
         <Avatar size={44} />
         <span className="yv-ai-lbl">{t('aiOpen')}</span>

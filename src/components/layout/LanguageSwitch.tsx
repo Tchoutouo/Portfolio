@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
+import { eventAttributes } from '@/lib/analytics';
 import { languageHref, type Href } from '@/lib/nav';
 
 /**
@@ -15,6 +16,7 @@ import { languageHref, type Href } from '@/lib/nav';
 export function LanguageSwitch() {
   const t = useTranslations('common');
   const active = useLocale();
+  const from = routing.locales.find((code) => code === active) ?? routing.defaultLocale;
   const pathname = usePathname();
   const target = languageHref(pathname, useParams());
   const [hash, setHash] = useState('');
@@ -36,6 +38,8 @@ export function LanguageSwitch() {
             aria-label={`${locale.toUpperCase()}, ${t(`langName.${locale}`)}`}
             title={t(`langName.${locale}`)}
             aria-current={on ? 'true' : undefined}
+            // Cliquer la langue active n'en change pas : pas d'événement.
+            {...(on ? {} : eventAttributes('lang_switch', { from, to: locale }))}
             onPointerEnter={refresh}
             onPointerDown={refresh}
             onFocus={refresh}

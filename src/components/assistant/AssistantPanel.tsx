@@ -6,6 +6,7 @@ import { useEffect, useEffectEvent, useId, useRef, useState, type FormEvent } fr
 import { Avatar, type AvatarState } from '@/components/ui/Avatar';
 import { getPathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
+import { track, type AnalyticsEvents } from '@/lib/analytics';
 import { askAssistant, historyFrom, type PanelMessage } from '@/lib/assistant/client';
 import { QUESTION_MAX, type AssistantErrorCode, type AssistantSource } from '@/lib/assistant/protocol';
 
@@ -79,10 +80,12 @@ export function AssistantPanel({ id, open, onClose }: AssistantPanelProps) {
     onClose();
   }
 
-  function ask(text: string) {
+  function ask(text: string, origin: AnalyticsEvents['assistant_question']) {
     const question = text.trim();
     const current = live.current;
     if (!question || current.controller) return;
+    // Mesure d'audience : d'où vient la question (puce ou saisie), jamais son texte.
+    track('assistant_question', origin);
     stop();
     const controller = new AbortController();
     current.controller = controller;
@@ -152,7 +155,7 @@ export function AssistantPanel({ id, open, onClose }: AssistantPanelProps) {
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    ask(input);
+    ask(input, { via: 'typed' });
   };
 
   const followSource = () => {
@@ -269,7 +272,7 @@ export function AssistantPanel({ id, open, onClose }: AssistantPanelProps) {
         {messages.length === 0 && !pending && (
           <div className="yv-ai-chips">
             {SUGGESTIONS.map((key) => (
-              <button key={key} type="button" className="yv-ai-chip" onClick={() => ask(t(`suggestions.${key}`))}>
+              <button key={key} type="button" className="yv-ai-chip" onClick={() => ask(t(`suggestions.${key}`), { via: 'suggestion', topic: key })}>
                 {t(`suggestions.${key}`)}
               </button>
             ))}

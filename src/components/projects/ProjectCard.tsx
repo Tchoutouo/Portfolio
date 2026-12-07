@@ -89,6 +89,7 @@ export function ProjectCard({ project, placeholders, span = 1, delay = 0, onDeta
               <ProjectLinkAnchor
                 link={first}
                 slug={project.slug}
+                location="card"
                 className="yv-act box-border inline-flex h-10.5 min-w-37.5 items-center justify-center rounded-full border border-[rgba(245,247,242,0.55)] bg-[rgba(16,27,32,0.72)] px-4.5 font-sans text-[14px] font-medium text-paper no-underline [--focus:#C6F15B]"
               />
             ) : null}

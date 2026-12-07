@@ -1,6 +1,7 @@
 // Fiche du nœud choisi, à droite du graphe ; région aria-live : le choix d'un nœud y est annoncé.
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { eventAttributes } from '@/lib/analytics';
 import type { Ref } from 'react';
 import type { ProjectView } from '@/lib/content/resolve';
 import { neighbors } from './physics';
@@ -93,6 +94,7 @@ export function GraphPanel({ data, selected, onSelect, onOpen, headingRef }: Gra
           <Link
             data-focus-key="see-project"
             href={{ pathname: '/projets/[slug]', params: { slug: project.slug } }}
+            {...eventAttributes('case_study_open', { slug: project.slug, location: 'graph' })}
             className="yv-btn yv-primary mt-auto inline-flex h-11 items-center self-start rounded-full bg-lime px-5 text-[14px] font-semibold text-ink no-underline"
           >
             {t('seeProject')}

@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { LogoY } from '@/components/ui/LogoY';
 import { Link } from '@/i18n/navigation';
+import { eventAttributes } from '@/lib/analytics';
 import { getContactHref, getNavItems, type PageId } from '@/lib/nav';
 import { LanguageSwitch } from './LanguageSwitch';
 import { MobileMenu } from './MobileMenu';
@@ -29,6 +30,7 @@ export function Header({ page }: { page: PageId }) {
           <ThemeToggle />
           <Link
             href={contact}
+            {...eventAttributes('contact_cta_click', { location: 'header' })}
             className="yv-btn yv-primary yv-hide-md inline-flex h-10.5 items-center gap-2 rounded-full bg-lime px-4.5 text-[14px] font-semibold text-ink no-underline [--focus:#C6F15B]"
           >
             {t('ctaNav')}

@@ -113,6 +113,7 @@ export function ProjectDialog({ project, open, onClose, placeholders }: Props) {
                   key={link.kind}
                   link={link}
                   slug={project.slug}
+                  location="dialog"
                   className="yv-btn box-border inline-flex h-12 items-center rounded-full px-5.5 text-[15px] no-underline"
                   style={
                     i === 0

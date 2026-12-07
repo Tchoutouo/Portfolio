@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
+import { eventAttributes } from '@/lib/analytics';
 import { known } from '@/lib/content/missing';
 import { getHome, getProfile } from '@/lib/content/resolve';
 import { HeroParallax } from './HeroParallax';
@@ -51,6 +52,7 @@ export async function Hero() {
           {cv !== null ? (
             <a
               href={known(cv) ?? '#'}
+              {...eventAttributes('cv_download', { location: 'hero' })}
               className="yv-btn box-border inline-flex h-13 items-center rounded-full border border-fg px-6.5 text-[16px] font-medium text-fg no-underline"
             >
               {known(cv) ? t('cv') : cv}

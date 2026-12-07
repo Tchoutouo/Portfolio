@@ -1,11 +1,12 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import type { Locale } from '@/i18n/routing';
+import { eventAttributes } from '@/lib/analytics';
 import { known } from '@/lib/content/missing';
 import { getProfile } from '@/lib/content/resolve';
 import { OnThisPage } from './OnThisPage';
 
-type QuickLink = { key: string; href: string; label: string; external: boolean; primary?: boolean };
+type QuickLink = { key: string; href: string; label: string; external: boolean; primary?: boolean; event?: Record<string, string> };
 
 /**
  * Présentation (Contact.dc.html, INTRO) : titre, deux paragraphes, repères (ville, langues,
@@ -19,7 +20,7 @@ export async function AboutHero() {
 
   const links: QuickLink[] = [];
   if (profile.cv !== null) {
-    links.push({ key: 'cv', href: known(profile.cv) ?? '#', label: known(profile.cv) ? t('about.aCv') : profile.cv, external: false, primary: true });
+    links.push({ key: 'cv', href: known(profile.cv) ?? '#', label: known(profile.cv) ? t('about.aCv') : profile.cv, external: false, primary: true, event: eventAttributes('cv_download', { location: 'about' }) });
   }
   links.push({ key: 'github', href: profile.github.href, label: 'GitHub', external: true });
   links.push({ key: 'linkedin', href: profile.linkedin.href, label: 'LinkedIn', external: true });
@@ -50,6 +51,7 @@ export async function AboutHero() {
               key={link.key}
               href={link.href}
               {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}
+              {...link.event}
               className="yv-qlink"
               style={link.primary ? { color: 'var(--link)', borderColor: 'var(--line)' } : undefined}
             >
