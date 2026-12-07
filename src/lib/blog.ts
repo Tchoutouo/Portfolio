@@ -4,7 +4,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import type { ReactElement } from 'react';
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import { articleComponents } from '@/components/blog/mdx-components';
 import type { Locale } from '@/i18n/routing';
 import { SHOW_PLACEHOLDERS } from '@/lib/content/missing';

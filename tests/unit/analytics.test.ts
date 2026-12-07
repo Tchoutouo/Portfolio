@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { eventAttributes, track, UMAMI_DEFAULT_SRC, umamiScript } from '@/lib/analytics';
+import { eventAttributes, track, UMAMI_DEFAULT_SRC, umamiOrigin, umamiScript } from '@/lib/analytics';
 
 const ID = '0b5f6a51-2c1e-4d0a-9f3e-6a7b8c9d0e1f';
 const SITE = 'https://yvaltt.com';
@@ -74,5 +74,19 @@ describe('événements portés par les liens', () => {
       'data-umami-event-location': 'card',
     });
     expect(eventAttributes('assistant_open')).toEqual({ 'data-umami-event': 'assistant_open' });
+  });
+});
+
+describe('origine du script Umami (CSP)', () => {
+  it('suit la règle du script : origine seule, par défaut celle de stats.yvaltt.com', () => {
+    expect(umamiOrigin({ websiteId: ID, src: 'https://stats.example.org/u/script.js' })).toBe('https://stats.example.org');
+    expect(umamiOrigin({ websiteId: ID })).toBe(new URL(UMAMI_DEFAULT_SRC).origin);
+  });
+
+  it('absente quand le script l’est', () => {
+    expect(umamiOrigin({})).toBeNull();
+    expect(umamiOrigin({ websiteId: 'pas-un-identifiant' })).toBeNull();
+    expect(umamiOrigin({ websiteId: ID, src: 'http://stats.yvaltt.com/script.js' })).toBeNull();
+    expect(umamiOrigin({ websiteId: ID, src: 'pas une adresse' })).toBeNull();
   });
 });

@@ -1,22 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { PAGES } from './support/site';
 
-/** Les pages du site, dans les deux langues. */
-const PAGES = [
-  '/fr',
-  '/en',
-  '/fr/projets',
-  '/en/projects',
-  '/fr/projets/kg-builder',
-  '/en/projects/goo-ai',
-  '/fr/projets/bizen',
-  '/fr/a-propos',
-  '/en/about',
-  '/fr/recherche',
-  '/en/research',
-  '/fr/blog',
-  '/en/blog',
-];
 /** Titre de chaque page (format des maquettes : « YVALTT — … »). */
 const TITLES: Record<string, string> = {
   '/fr': 'YVALTT — Yvan Tchoutouo',

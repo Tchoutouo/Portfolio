@@ -1,5 +1,5 @@
 // Règles du formulaire de contact, partagées entre le navigateur et POST /api/contact.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import { routing, type Locale } from '@/i18n/routing';
 
 export const CONTACT_SUBJECTS = ['poste', 'dev', 'ia', 'recherche', 'formation', 'autre'] as const;

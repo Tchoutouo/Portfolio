@@ -57,6 +57,20 @@ export const UMAMI_DEFAULT_SRC = 'https://stats.yvaltt.com/script.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** Script d'Umami valable : identifiant de site au format UUID, adresse https (par défaut stats.yvaltt.com). */
+function umamiSource(input: { websiteId?: string; src?: string }): { src: URL; websiteId: string } | null {
+  const websiteId = input.websiteId?.trim() ?? '';
+  if (!UUID.test(websiteId)) return null;
+  let src: URL;
+  try {
+    src = new URL(input.src?.trim() || UMAMI_DEFAULT_SRC);
+  } catch {
+    return null;
+  }
+  if (src.protocol !== 'https:') return null;
+  return { src, websiteId };
+}
+
 /**
  * Le script à insérer, ou null. L'identifiant doit être un UUID (un emplacement ou une valeur
  * vide ne charge rien) et l'adresse du script doit être en https. `domains` limite la mesure au
@@ -67,14 +81,15 @@ export function umamiScript(input: {
   src?: string;
   siteUrl: string;
 }): { src: string; websiteId: string; domains: string } | null {
-  const websiteId = input.websiteId?.trim() ?? '';
-  if (!UUID.test(websiteId)) return null;
-  let src: URL;
-  try {
-    src = new URL(input.src?.trim() || UMAMI_DEFAULT_SRC);
-  } catch {
-    return null;
-  }
-  if (src.protocol !== 'https:') return null;
-  return { src: src.href, websiteId, domains: new URL(input.siteUrl).hostname };
+  const source = umamiSource(input);
+  if (!source) return null;
+  return { src: source.src.href, websiteId: source.websiteId, domains: new URL(input.siteUrl).hostname };
+}
+
+/**
+ * Origine du script d'Umami, pour la politique de sécurité du contenu (CSP) : la même règle que
+ * `umamiScript`, pour que la CSP n'autorise que ce que la page charge vraiment.
+ */
+export function umamiOrigin(input: { websiteId?: string; src?: string }): string | null {
+  return umamiSource(input)?.src.origin ?? null;
 }

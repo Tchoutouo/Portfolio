@@ -18,7 +18,7 @@
  * Journal : des compteurs seulement. Ni question, ni réponse, ni adresse IP.
  */
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import { routing } from '@/i18n/routing';
 import { clientIp } from '@/lib/contact/client-ip';
 import { crossOrigin, readBody } from '@/lib/http/request';
