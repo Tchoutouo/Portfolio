@@ -40,6 +40,9 @@ services:
       # Adresse du visiteur : celle que Caddy écrit dans X-Forwarded-For (il ignore la valeur
       # envoyée par le client), jamais un en-tête que le visiteur pourrait forger (True-Client-IP…).
       CLIENT_IP_HEADER: x-forwarded-for
+      # Pays du visiteur : tiré de son adresse (base GeoLite incluse dans l'image), jamais des
+      # en-têtes de CDN (CF-IPCountry…) : sans CDN devant Caddy, le visiteur les écrirait lui-même.
+      SKIP_LOCATION_HEADERS: "1"
       DISABLE_TELEMETRY: "1"
     networks:
       - internal
