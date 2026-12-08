@@ -54,6 +54,32 @@ test.describe('formulaire de contact', () => {
     await expect(form(page).getByText('7/500')).toBeVisible();
   });
 
+  test('saisie faite avant le démarrage de l’application : elle compte et part avec le message', async ({ page }) => {
+    // Réseau lent : on tape pendant que les scripts arrivent. Le navigateur garde le texte à
+    // l'écran ; l'application doit le reprendre au démarrage, sans quoi le rendu suivant l'efface.
+    let release = () => {};
+    const scriptsHeld = new Promise<void>((resolve) => (release = resolve));
+    await page.route(/\/_next\/static\/chunks\/.*\.js(\?.*)?$/, async (route) => {
+      await scriptsHeld;
+      await route.continue();
+    });
+    const validation = page.waitForResponse(
+      async (response) => response.request().resourceType() === 'script' && (await response.text()).includes('$ZodString'),
+    );
+    const bodies = await answer(page, (route) => route.fulfill({ status: 200, json: { ok: true } }));
+    await page.goto('/fr', { waitUntil: 'domcontentloaded' });
+    await fillValid(page);
+    release();
+    await expect(form(page).getByText(`${message.length}/500`)).toBeVisible();
+    // Cette saisie vaut premier usage du formulaire : la validation se charge sans autre focus.
+    await validation;
+    await send(page);
+    await expect(form(page).getByRole('heading', { name: 'Message envoyé' })).toBeVisible();
+    expect(bodies).toEqual([
+      { name: 'Ada Lovelace', mail: 'ada@example.com', subj: 'dev', msg: message, ok: true, locale: 'fr' },
+    ]);
+  });
+
   test('réponse 200 : « Message envoyé », le focus et le corps envoyé', async ({ page }) => {
     const bodies = await answer(page, (route) => route.fulfill({ status: 200, json: { ok: true } }));
     await page.goto('/fr');

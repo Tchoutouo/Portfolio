@@ -131,6 +131,28 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
     element.focus();
   });
 
+  // Saisie faite avant le démarrage de l'application (réseau lent) ou pendant l'hydratation : le
+  // navigateur la garde à l'écran, mais React ne l'a pas vue passer et le rendu suivant
+  // l'effacerait. On la reprend une fois, au montage ; elle vaut premier usage du formulaire.
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const fields = formRef.current?.elements;
+    if (!fields) return;
+    const read = (name: string) => (fields.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null)?.value ?? '';
+    const subj = read('subj');
+    const typed: Values = {
+      name: read('name'),
+      mail: read('mail'),
+      subj: (CONTACT_SUBJECTS as readonly string[]).includes(subj) ? (subj as ContactSubject) : '',
+      msg: read('msg'),
+      ok: (fields.namedItem('ok') as HTMLInputElement | null)?.checked ?? false,
+    };
+    if (!typed.name && !typed.mail && !typed.subj && !typed.msg && !typed.ok) return;
+    setValues(typed);
+    setEngaged(true);
+    loadValidation().catch(() => undefined);
+  }, []);
+
   const update = (key: keyof Values) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const target = event.currentTarget;
     const value = target instanceof HTMLInputElement && target.type === 'checkbox' ? target.checked : target.value;
@@ -245,6 +267,7 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
   return (
     // Sans JavaScript, l'envoi part en POST vers l'API (jamais en GET : le message finirait dans l'adresse).
     <form
+      ref={formRef}
       method="post"
       action="/api/contact"
       noValidate
