@@ -38,9 +38,16 @@ export default async function AboutPage({ params }: PageProps<'/[locale]/a-propo
       />
       <Main>
         <AboutHero />
-        <Timeline />
-        <Education />
-        <ContactSection id="contact" />
+        {/* Sections du bas rendues à leur approche (yv-later, base.css). */}
+        <div className="yv-later">
+          <Timeline />
+        </div>
+        <div className="yv-later">
+          <Education />
+        </div>
+        <div className="yv-later">
+          <ContactSection id="contact" />
+        </div>
       </Main>
     </>
   );

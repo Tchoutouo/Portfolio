@@ -57,7 +57,7 @@ export async function ContactSection({ id }: ContactSectionProps) {
               {first} {second} <br />
               {rest.join(' ')}
             </h3>
-            <HanoiClock timeZone={profile.timeZone} city={t('cCity')} label={t('cClock')} />
+            <HanoiClock city={t('cCity')} label={t('cClock')} />
           </div>
           <span className="font-display text-[17px] font-semibold">{t('cHow')}</span>
           <ContactChannels channels={channels} />

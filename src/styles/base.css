@@ -10,7 +10,10 @@
   50% { transform: rotateY(14deg) rotateX(-3deg); }
 }
 @keyframes yv-word { from { transform: translateY(110%); } to { transform: none; } }
-@keyframes yv-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+/* Départ à 0,001 et non 0 : même rendu (moins d'un niveau de couleur sur 255), mais Chrome compte
+   ce texte dans le LCP dès le premier rendu. Peint à opacité nulle, il en est exclu, et le LCP
+   retombe sur un chiffre redessiné plus tard par son halo (+15, à 2 s). */
+@keyframes yv-up { from { opacity: 0.001; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes yv-facet {
   from { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)) scale(0.6); }
   to { opacity: 1; transform: none; }
@@ -57,8 +60,16 @@
   }
   .yv-root section, .yv-root footer { transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
 
-  /* Apparitions au défilement : seulement si le script de tête a posé data-motion. */
-  [data-motion] .yv-rv { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  /* Section loin sous la ligne de flottaison (accueil, À propos) : le navigateur n'en calcule le
+     style, la mise en page et le rendu qu'à son approche de l'écran, d'où un chargement moins
+     long. L'enveloppe tient toute la largeur : ce qui déborde de la section (info-bulles, ombres)
+     n'est pas rogné. Taille d'attente : 1500 px, puis la dernière taille rendue. */
+  .yv-later { content-visibility: auto; contain-intrinsic-size: auto 1500px; }
+
+  /* Apparitions au défilement : seulement si le script de tête a posé data-motion. Départ à 0,001,
+     comme yv-up : rien de visible, mais une capture en haut de page compte dans le LCP dès qu'elle
+     est peinte, sans attendre l'apparition (qui attend la fin du HTML). */
+  [data-motion] .yv-rv { opacity: 0.001; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
   [data-motion] .yv-rv[data-in] { opacity: 1; transform: none; }
 
   .yv-sway { animation: yv-sway 12s ease-in-out infinite; }

@@ -66,7 +66,15 @@ export function ProjectsGrid({ projects, placeholders, header }: Props) {
       </div>
       <div className="yv-pgrid grid grid-cols-[repeat(4,minmax(0,1fr))] gap-7">
         {shown.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} placeholders={placeholders} delay={(i % 4) * 70} onDetails={details} headingLevel="h2" />
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            placeholders={placeholders}
+            delay={(i % 4) * 70}
+            onDetails={details}
+            headingLevel="h2"
+            eager={i === 0}
+          />
         ))}
       </div>
       <ProjectDialog project={selected} open={selected !== null} onClose={() => setSelected(null)} placeholders={placeholders} />

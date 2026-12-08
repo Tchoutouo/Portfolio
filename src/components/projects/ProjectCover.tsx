@@ -12,15 +12,20 @@ type Props = {
   variant?: 'card' | 'dialog';
   /** Largeurs d'affichage, pour le choix de la source de l'image. */
   sizes?: string;
-  /** Image de la zone visible au chargement (LCP) : préchargée. */
+  /** Image de la zone visible au chargement (LCP) : préchargée depuis l'en-tête, en priorité haute. */
   preload?: boolean;
+  /**
+   * Image en haut d'une liste (première carte) : chargée sans attendre le défilement, en priorité
+   * haute, mais sans préchargement (selon la largeur, elle n'est pas toujours le LCP).
+   */
+  eager?: boolean;
 };
 
 /**
  * Visuel d'un projet : la capture quand elle existe, sinon un motif (graphe, blocs, vision).
  * Décoratif : le titre du projet est donné à côté.
  */
-export function ProjectCover({ cover, accent, variant = 'card', sizes = '(max-width: 759px) 80vw, 600px', preload = false }: Props) {
+export function ProjectCover({ cover, accent, variant = 'card', sizes = '(max-width: 759px) 80vw, 600px', preload = false, eager = false }: Props) {
   if (cover.type === 'image') {
     return (
       <Image
@@ -29,6 +34,9 @@ export function ProjectCover({ cover, accent, variant = 'card', sizes = '(max-wi
         fill
         sizes={sizes}
         preload={preload}
+        // Next 16 ne déduit plus la priorité de `preload` : sans elle, l'image part en priorité basse.
+        fetchPriority={preload || eager ? 'high' : undefined}
+        loading={eager && !preload ? 'eager' : undefined}
         placeholder="blur"
         className="object-cover"
         style={{ objectPosition: variant === 'dialog' ? '50% 12%' : '50% 0%' }}

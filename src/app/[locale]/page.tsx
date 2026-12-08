@@ -34,10 +34,20 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <Main>
         <Hero />
         <FeaturedProjects />
-        <SkillsTree />
-        <GraphStatic />
-        <Services />
-        <ContactSection id="travailler" />
+        {/* Sections du bas rendues à leur approche (yv-later, base.css). Le navigateur les rend à
+            un écran et demi de la vue, avant que le graphe ne se prépare (600 px, GraphActivator). */}
+        <div className="yv-later">
+          <SkillsTree />
+        </div>
+        <div className="yv-later">
+          <GraphStatic />
+        </div>
+        <div className="yv-later">
+          <Services />
+        </div>
+        <div className="yv-later">
+          <ContactSection id="travailler" />
+        </div>
       </Main>
     </>
   );

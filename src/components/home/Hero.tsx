@@ -21,6 +21,11 @@ export async function Hero() {
 
   return (
     <HeroParallax className="mx-auto flex max-w-300 flex-wrap items-center gap-x-12 gap-y-8 px-6 pt-12 pb-24">
+      {/* Premier rendu retenu jusqu'aux boutons, donc après l'accroche (Chrome 124 et suivants ;
+          React place ce lien dans <head>). Sans lui, un HTML lu en deux temps peut peindre la page
+          sans l'accroche, le plus grand texte de l'écran : le LCP vient alors après le FCP, et
+          Lighthouse le recalcule après le chargement des scripts. */}
+      <link rel="expect" href="#hero-actions" blocking="render" />
       <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-7">
         <span className="yv-up inline-flex h-7.5 items-center gap-2 self-start rounded-full border border-hair px-3 text-[13px] font-medium">
           <span className="h-2 w-2 rounded-full bg-lime shadow-[0_0_0_3px_rgba(198,241,91,0.2)]" aria-hidden="true" />
@@ -42,7 +47,7 @@ export async function Hero() {
           ))}
         </h1>
         <p className="yv-up m-0 max-w-[33em] text-[19px] leading-[1.6] text-muted [animation-delay:560ms]">{t('heroP')}</p>
-        <div className="yv-up flex flex-wrap gap-3 [animation-delay:660ms]">
+        <div id="hero-actions" className="yv-up flex flex-wrap gap-3 [animation-delay:660ms]">
           <a
             href="#travaux"
             className="yv-btn yv-primary inline-flex h-13 items-center rounded-full bg-lime px-6.5 text-[16px] font-semibold text-ink no-underline"

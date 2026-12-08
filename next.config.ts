@@ -1,8 +1,18 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { routing } from './src/i18n/routing';
 import { securityHeaders } from './src/lib/security-headers';
 
-const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+const withNextIntl = createNextIntlPlugin({
+  requestConfig: './src/i18n/request.ts',
+  experimental: {
+    // Messages compilés au build (icu-minify), dans le serveur comme dans le navigateur : celui-ci
+    // ne reçoit ni l'analyseur ICU ni la résolution de langue d'IntlMessageFormat, qui coûtaient
+    // au chargement (≈ 13 ms au premier message à variables). Les tests unitaires rejouent les
+    // messages compilés de la même façon (vitest.config.ts, projet « messages compilés »).
+    messages: { format: 'json', path: './messages', locales: routing.locales, sourceLocale: routing.defaultLocale, precompile: true },
+  },
+});
 
 const nextConfig: NextConfig = {
   // Image autonome pour le conteneur Docker du VPS.

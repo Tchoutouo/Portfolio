@@ -21,10 +21,12 @@ type Props = {
   onDetails?: (project: ProjectView, trigger: HTMLElement) => void;
   /** Niveau du titre : h2 sous le h1 de la page Projets, h3 sous un titre de section. */
   headingLevel?: 'h2' | 'h3';
+  /** Carte en tête de la page : sa capture se charge tout de suite, en priorité haute (LCP). */
+  eager?: boolean;
 };
 
 /** Carte de projet (Home.dc.html, #travaux) : visuel, actions au survol, titre, type et logos. */
-export function ProjectCard({ project, placeholders, span = 1, delay = 0, onDetails, headingLevel: Heading = 'h3' }: Props) {
+export function ProjectCard({ project, placeholders, span = 1, delay = 0, onDetails, headingLevel: Heading = 'h3', eager = false }: Props) {
   const t = useTranslations('projects');
   const tp = useTranslations('placeholders');
   const first = project.links[0];
@@ -49,6 +51,7 @@ export function ProjectCard({ project, placeholders, span = 1, delay = 0, onDeta
             <ProjectCover
               cover={project.cover}
               accent={project.accent}
+              eager={eager}
               sizes={span === 2 ? '(max-width: 759px) 80vw, (max-width: 1099px) 100vw, 600px' : '(max-width: 759px) 80vw, (max-width: 1099px) 50vw, 300px'}
             />
           </div>

@@ -19,6 +19,7 @@ test-results/
 playwright-report/
 blob-report/
 coverage/
+.lighthouseci/
 
 # outillage local
 .superpowers/

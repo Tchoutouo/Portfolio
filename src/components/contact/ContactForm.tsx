@@ -10,13 +10,32 @@ import {
   CONTACT_LIMITS,
   CONTACT_SUBJECTS,
   readContactErrors,
-  validateContact,
   type ContactData,
   type ContactErrors,
   type ContactField,
   type ContactSubject,
-} from '@/lib/contact/validate';
+} from '@/lib/contact/fields';
 import { Turnstile, type TurnstileHandle } from './Turnstile';
+
+type Validation = typeof import('@/lib/contact/validate');
+let validation: Validation | null = null;
+let validationRequest: Promise<Validation> | null = null;
+
+/**
+ * Validation du formulaire (Zod, le plus gros paquet du site) : demandée au premier focus dans le
+ * formulaire, et non avec la page. Une fois arrivée, l'envoi s'en sert sans attendre ; un échec de
+ * chargement n'est pas retenu, l'envoi suivant réessaie.
+ */
+function loadValidation(): Promise<Validation> {
+  validationRequest ??= import('@/lib/contact/validate').then(
+    (module) => (validation = module),
+    (error: unknown) => {
+      validationRequest = null;
+      throw error;
+    },
+  );
+  return validationRequest;
+}
 
 type Values = { name: string; mail: string; subj: ContactSubject | ''; msg: string; ok: boolean };
 const EMPTY: Values = { name: '', mail: '', subj: '', msg: '', ok: false };
@@ -87,7 +106,7 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>('idle');
   const [sent, setSent] = useState<ContactData | null>(null);
-  // Premier focus dans le formulaire : c'est seulement alors que Turnstile se charge.
+  // Premier focus dans le formulaire : c'est seulement alors que Turnstile et la validation se chargent.
   const [engaged, setEngaged] = useState(false);
 
   // Focus après le rendu qui fait apparaître sa cible (résumé, avis, confirmation, premier champ).
@@ -98,6 +117,8 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
   const noticeRef = useRef<HTMLDivElement>(null);
   const sentRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+  // Envoi en attente de la validation : un second envoi (double clic) est ignoré entre-temps.
+  const waiting = useRef(false);
   // Champ piège, non contrôlé : sa valeur n'est lue qu'au moment de l'envoi.
   const trapRef = useRef<HTMLInputElement>(null);
   const captcha = useRef<TurnstileHandle>(null);
@@ -124,8 +145,22 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (status === 'loading') return;
-    const result = validateContact({ ...values, locale });
+    if (status === 'loading' || waiting.current) return;
+    let rules = validation;
+    if (!rules) {
+      waiting.current = true;
+      try {
+        rules = await loadValidation();
+      } catch {
+        // Réseau coupé : on propose d'écrire directement, comme pour un envoi impossible.
+        focusNext.current = 'notice';
+        setStatus('unavailable');
+        return;
+      } finally {
+        waiting.current = false;
+      }
+    }
+    const result = rules.validateContact({ ...values, locale });
     if (!result.ok) {
       track('contact_form_submit', { result: 'invalid' });
       focusNext.current = 'summary';
@@ -214,7 +249,10 @@ export function ContactForm({ email, legalEmail, locale, page, turnstileSiteKey 
       action="/api/contact"
       noValidate
       onSubmit={submit}
-      onFocus={() => setEngaged(true)}
+      onFocus={() => {
+        setEngaged(true);
+        loadValidation().catch(() => undefined);
+      }}
       aria-labelledby="f-title"
       className="flex flex-col gap-5.5"
     >

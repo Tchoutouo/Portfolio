@@ -1,6 +1,6 @@
 # CI / déploiement continu du portfolio
-#   - toutes les branches et pull requests : tests uniquement
-#   - push sur `main` : tests, puis déploiement en production (https://yvaltt.com)
+#   - toutes les branches et pull requests : tests et Lighthouse CI uniquement
+#   - push sur `main` : tests et Lighthouse CI, puis déploiement en production (https://yvaltt.com)
 # Le VPS construit l'image et revient tout seul à la version précédente si la nouvelle
 # n'est pas en bonne santé (deploy/vps/deploy.sh). Voir deploy/README.md.
 name: CI / Déploiement
@@ -52,9 +52,38 @@ jobs:
       - name: Tests de bout en bout
         run: npm run test:e2e
 
+  # Spec § 5.10 : seuils de lighthouserc.cjs (0,95 dans les quatre catégories, cinq pages).
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-24.04
+    # Build de production, puis 5 passes sur chacune des 5 pages.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Dépendances
+        run: npm ci --no-audit --no-fund
+      - name: Lighthouse CI
+        run: npm run lighthouse
+      - name: Rapports Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: .lighthouseci
+          include-hidden-files: true
+          if-no-files-found: ignore
+
   deploy:
     name: Déploiement
-    needs: tests
+    needs: [tests, lighthouse]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     # Attente du verrou (20 min max) + construction + santé. Si le job est coupé, le

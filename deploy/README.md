@@ -7,17 +7,17 @@ celle de dlmm-agent, avec un seul environnement : la production, sur https://yva
 
 | Branche | Effet d'un push | Adresse |
 |---|---|---|
-| `dev` (et toute autre) | tests uniquement | — |
-| `main` | tests → déploiement en **production** | https://yvaltt.com |
+| `dev` (et toute autre) | tests et Lighthouse CI uniquement | — |
+| `main` | tests et Lighthouse CI → déploiement en **production** | https://yvaltt.com |
 
 ```bash
 # travail local
-git checkout dev && … && git push                         # tests seulement
+git checkout dev && … && git push                         # tests et Lighthouse CI seulement
 # mise en production
 git checkout main && git merge --ff-only dev && git push   # → yvaltt.com
 ```
 
-Si les tests échouent, rien n'est déployé. Le VPS considère la nouvelle version en bonne santé
+Si les tests ou Lighthouse CI (seuils dans `lighthouserc.cjs`) échouent, rien n'est déployé. Le VPS considère la nouvelle version en bonne santé
 quand deux conditions sont réunies :
 - son conteneur est `healthy`, c'est-à-dire que `GET /api/health` répond ;
 - `/fr` et `/en/projects` répondent 200, cette dernière adresse passant par la réécriture
