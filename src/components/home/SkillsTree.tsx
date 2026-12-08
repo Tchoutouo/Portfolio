@@ -45,7 +45,7 @@ function SkillItem({ skill, index, usage, lowerFirst }: { skill: Skill; index: n
 function CategoryCard(props: { category: Category; usage: Usage; lowerFirst: (text: string) => string }) {
   const { category } = props;
   return (
-    <div className="yv-cat box-border flex max-w-full flex-col items-center gap-4.5 rounded-[20px] border border-hair bg-[var(--card)] px-6 pt-5 pb-6.5 shadow-[var(--lift)]">
+    <div className="yv-cat box-border flex max-w-full flex-col items-center gap-4.5 rounded-[20px] border border-hair bg-[image:var(--card)] px-6 pt-5 pb-6.5 shadow-[var(--lift)]">
       <h3 className="m-0 font-display text-[17px] font-semibold tracking-[0.01em] text-accent">{category.title}</h3>
       <ul role="list" className="yv-skills m-0 flex list-none flex-wrap justify-center gap-x-2.5 gap-y-4.5 p-0">
         {category.items.map((skill, index) => (

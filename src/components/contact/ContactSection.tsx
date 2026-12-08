@@ -51,7 +51,7 @@ export async function ContactSection({ id }: ContactSectionProps) {
   const body = (
     <>
       <Reveal className="yv-contact flex items-center justify-center">
-        <div className="yv-ccard relative z-1 box-border flex min-w-0 flex-[0_1_604px] flex-col gap-4 rounded-[20px] border border-line bg-[var(--card)] px-6.5 py-6 shadow-[var(--lift)]">
+        <div className="yv-ccard relative z-1 box-border flex min-w-0 flex-[0_1_604px] flex-col gap-4 rounded-[20px] border border-line bg-[image:var(--card)] px-6.5 py-6 shadow-[var(--lift)]">
           <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2.5">
             <h3 className="yv-cname m-0 font-display text-[28px] leading-[1.05] font-bold tracking-[-0.02em] text-accent">
               {first} {second} <br />
@@ -99,7 +99,7 @@ export async function ContactSection({ id }: ContactSectionProps) {
       </div>
       <Reveal
         id="message"
-        className="yv-form mx-auto box-border w-full max-w-205 rounded-[20px] border border-hair bg-[var(--card)] p-8.5 shadow-[var(--lift)]"
+        className="yv-form mx-auto box-border w-full max-w-205 rounded-[20px] border border-hair bg-[image:var(--card)] p-8.5 shadow-[var(--lift)]"
       >
         <ContactForm
           email={profile.contactEmail}

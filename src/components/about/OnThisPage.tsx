@@ -16,7 +16,7 @@ export async function OnThisPage() {
         <a
           key={jump.key}
           href={jump.href}
-          className="yv-jump yv-up grid grid-cols-[52px_minmax(0,1fr)_20px] items-center gap-4 rounded-2xl border border-hair bg-[var(--card)] px-5 py-4.5 text-fg no-underline"
+          className="yv-jump yv-up grid grid-cols-[52px_minmax(0,1fr)_20px] items-center gap-4 rounded-2xl border border-hair bg-[image:var(--card)] px-5 py-4.5 text-fg no-underline"
           style={{ animationDelay: `${jump.delay}ms` }}
         >
           {/* Le numéro ne sert qu'à l'œil : le nom du lien commence par le titre de la section. */}

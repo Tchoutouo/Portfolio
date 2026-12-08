@@ -71,7 +71,7 @@ export async function GraphStatic() {
   const mobile = (
     <div className="yv-show-sm flex-col gap-3">
       {domains.map((domain) => (
-        <Reveal key={domain.id} className="flex flex-col gap-2.5 rounded-[16px] border border-hair bg-[var(--card)] p-4.5">
+        <Reveal key={domain.id} className="flex flex-col gap-2.5 rounded-[16px] border border-hair bg-[image:var(--card)] p-4.5">
           <h3 className="m-0 flex items-center gap-2.5 font-display text-[19px] font-semibold text-accent">
             <span className="h-3 w-3 rounded-[3px] bg-orange" aria-hidden="true" />
             {domain.label}

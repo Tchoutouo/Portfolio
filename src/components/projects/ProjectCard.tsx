@@ -43,7 +43,7 @@ export function ProjectCard({ project, placeholders, span = 1, delay = 0, onDeta
       data-card={project.slug}
       style={{ transitionDelay: `${delay}ms`, gridColumn: `span ${span}` }}
     >
-      <div className="yv-pin box-border flex h-full flex-col overflow-hidden rounded-[16px] border border-hair bg-[var(--card)]">
+      <div className="yv-pin box-border flex h-full flex-col overflow-hidden rounded-[16px] border border-hair bg-[image:var(--card)]">
         <div className="yv-cover relative overflow-hidden bg-[#0C1519]" style={{ aspectRatio: span === 2 ? '2 / 1' : '1 / 1' }}>
           <div className="yv-art2 absolute inset-0" aria-hidden="true">
             <ProjectCover

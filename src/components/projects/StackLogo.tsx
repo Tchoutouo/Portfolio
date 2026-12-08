@@ -34,7 +34,7 @@ export function StackPills({ stack, className = '' }: { stack: readonly StackLog
       {stack.map((item) => (
         <li
           key={item.label}
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-hair bg-[var(--card)] text-[14px]"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-hair bg-[image:var(--card)] text-[14px]"
           style={{ padding: `0 14px 0 ${item.pill ? 14 : 6}px` }}
         >
           {item.pill ? null : <StackCoin item={item} size={28} iconSize={15} monoSize={10} />}

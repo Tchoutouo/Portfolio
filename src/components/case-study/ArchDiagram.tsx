@@ -13,7 +13,7 @@ export function ArchDiagram({ title, rows, note }: Props) {
   return (
     <div className="flex flex-col gap-4.5">
       <h2 className={h2Class}>{title}</h2>
-      <figure className="m-0 flex flex-col gap-2.5 rounded-[20px] border border-hair bg-[var(--card)] p-6">
+      <figure className="m-0 flex flex-col gap-2.5 rounded-[20px] border border-hair bg-[image:var(--card)] p-6">
         <ol role="list" className="m-0 flex list-none flex-col gap-2.5 p-0">
           {rows.map((row, i) => (
             <li key={row.map((node) => node.label).join('|')} className="flex flex-col gap-2.5">

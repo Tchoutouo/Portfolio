@@ -44,7 +44,7 @@ export function GraphPanel({ data, selected, onSelect, onOpen, headingRef }: Gra
 
   return (
     <aside
-      className="box-border flex flex-[0_0_300px] flex-col gap-3.5 rounded-[20px] border border-hair bg-[var(--card)] p-6"
+      className="box-border flex flex-[0_0_300px] flex-col gap-3.5 rounded-[20px] border border-hair bg-[image:var(--card)] p-6"
       aria-live="polite"
     >
       <span

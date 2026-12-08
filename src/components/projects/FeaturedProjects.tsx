@@ -23,7 +23,7 @@ export async function FeaturedProjects() {
         <FeaturedGrid projects={featured} placeholders={SHOW_PLACEHOLDERS}>
           <Reveal className="yv-pcard min-w-0 [transition-delay:160ms]">
             <Link href="/projets" className="block h-full text-fg no-underline">
-              <div className="yv-pin box-border flex h-full flex-col gap-4 rounded-[16px] border border-dashed border-line bg-[var(--card)] px-5.5 py-6.5">
+              <div className="yv-pin box-border flex h-full flex-col gap-4 rounded-[16px] border border-dashed border-line bg-[image:var(--card)] px-5.5 py-6.5">
                 <span className="text-[13px] font-semibold tracking-[0.08em] text-accent uppercase">{t('allPage')}</span>
                 {total ? (
                   <span className="flex items-baseline gap-2.5">

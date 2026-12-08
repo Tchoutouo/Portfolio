@@ -22,7 +22,7 @@ export async function Services() {
       <div className="yv-sgrid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-6">
         {services.map((service, index) => (
           <Reveal key={service.id} as="article" className="yv-svc min-w-0" style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
-            <div className="yv-pin box-border flex h-full flex-col gap-3.5 rounded-[18px] border border-hair bg-[var(--card)] p-6.5">
+            <div className="yv-pin box-border flex h-full flex-col gap-3.5 rounded-[18px] border border-hair bg-[image:var(--card)] p-6.5">
               <div className="flex items-center justify-between" aria-hidden="true">
                 <span className="flex h-13 w-13 items-center justify-center rounded-[14px] bg-coin text-accent shadow-[inset_0_0_0_1px_var(--hair)]">
                   <Icon name={service.icon} size={26} />
@@ -58,7 +58,7 @@ export async function Services() {
           </Reveal>
         ))}
         <Reveal as="article" className="yv-svc min-w-0" style={{ transitionDelay: '160ms' }}>
-          <div className="yv-pin box-border flex h-full flex-col gap-4 rounded-[18px] border border-line bg-[var(--card)] p-7">
+          <div className="yv-pin box-border flex h-full flex-col gap-4 rounded-[18px] border border-line bg-[image:var(--card)] p-7">
             <span className="inline-flex h-7.5 items-center gap-2 self-start rounded-full border border-hair px-3 text-[13px] font-medium">
               <span className="h-2 w-2 rounded-full bg-lime" aria-hidden="true" />
               {t('avail')}

@@ -51,7 +51,9 @@
     .yv-link-v { display: block !important; }
     .yv-photo { width: 240px !important; height: 240px !important; align-self: center; }
     .yv-form { padding: 22px 18px !important; }
-    .yv-ccard { padding: 22px 18px !important; }
+    /* En colonne, la base de 604 px (la largeur de la carte sur grand écran) deviendrait une
+       hauteur minimale : la carte suit son contenu, 22 px sous la liste (Mobile.dc.html). */
+    .yv-ccard { padding: 22px 18px !important; flex-basis: auto !important; }
     .yv-cname { font-size: 24px !important; }
     .yv-cgrid { grid-template-columns: minmax(0, 1fr) !important; }
     .yv-stack { grid-template-columns: minmax(0, 1fr) !important; }
