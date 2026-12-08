@@ -288,6 +288,19 @@ docker compose start umami
    avant, le mot de passe d'origine serait exposé sur Internet.
 7. Mettre l'identifiant du site dans `.env.production`, puis déployer le site.
 
+## En-têtes de sécurité (CSP)
+
+Le site pose lui-même ses en-têtes de sécurité : la politique de sécurité du contenu (CSP),
+`X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` et
+`Cross-Origin-Opener-Policy` (`src/lib/security-headers.ts`). Caddy n'ajoute que HSTS.
+
+La CSP est calculée au build à partir de `.env.production` : elle n'autorise Umami et Turnstile
+que s'ils y sont configurés. Une nouvelle clé de site Turnstile ou une autre adresse d'Umami
+demande donc un nouveau build (commit sur `dev`, avance de `main`, déploiement).
+
+Ne pose jamais de CSP dans Caddy : elle écraserait celle du site, ou s'y ajouterait (le
+navigateur applique alors les deux), et ne suivrait plus `.env.production`.
+
 ## Sur le VPS
 
 ```
@@ -310,6 +323,8 @@ yvaltt.com {
 	reverse_proxy portfolio-web:3000
 }
 ```
+
+Les autres en-têtes de sécurité viennent du site (voir « En-têtes de sécurité (CSP) »).
 
 Pour revenir à la page d'attente, qui reste dans `/opt/caddy/site`, il suffit de remettre
 `root * /srv/site` et `file_server` à la place de `reverse_proxy`. Il faut ensuite recharger

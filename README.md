@@ -18,13 +18,19 @@ npm start
 npm run lint
 npm run typecheck
 npm test              # tests unitaires (Vitest), deux fois : messages sources, puis compilés comme au build
-npm run test:e2e      # tests de bout en bout (Playwright, sur le build de production)
+npm run test:e2e      # tests de bout en bout (Playwright, build de production) : Chrome, Firefox, Safari (WebKit)
 npm run lighthouse    # Lighthouse CI : build, puis 5 passes sur 5 pages (seuils dans lighthouserc.cjs)
 ```
 
-Avant le premier `test:e2e` : `npx playwright install chromium`.
+Avant le premier `test:e2e` : `npx playwright install --with-deps chromium firefox webkit` (sous Linux, `--with-deps` ajoute les bibliothèques système et demande les droits d'administration).
 
 `npm run build` enchaîne `next build` et `scripts/compile-hints.mjs`, qui demande à Chrome de compiler les scripts pendant leur téléchargement : un `next build` seul donne un site plus lent au démarrage, sans erreur. Les rapports de `npm run lighthouse` restent sur le disque, dans `.lighthouseci/` (non versionné).
+
+## Qualité
+
+- **Lighthouse CI** (`lighthouserc.cjs`) : au moins 0,95 en performance, accessibilité, bonnes pratiques et référencement, sur l'accueil, Projets, l'étude de cas Solvilo, À propos et Recherche (téléphone simulé, médiane de 5 passes). Une exception, en attente de décision : la performance de Projets et de l'étude de cas, à 0,90 (raison dans `lighthouserc.cjs`).
+- **Tests de bout en bout** (`tests/e2e/`), dans quatre configurations : Chrome sur grand écran (1440 × 900) et sur téléphone (390 × 844), Firefox sur grand écran, Safari (WebKit) sur iPhone 13. Ils couvrent entre autres le parcours au clavier, l'accessibilité (axe), le thème clair, le site sans JavaScript, les en-têtes de sécurité et la fidélité aux maquettes.
+- Les deux tournent en local et dans GitHub Actions ; un échec bloque le déploiement.
 
 ## Mise en ligne
 
