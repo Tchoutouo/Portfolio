@@ -22,8 +22,8 @@ const umami = umamiScript({
 
 /**
  * Document d'une langue, de <html> à </body> : la mise en page de app/[locale], et la 404 de cette
- * langue que rend app/not-found.tsx. L'appelant fixe la langue (setRequestLocale) et charge
- * globals.css.
+ * langue que rend app/global-not-found.tsx. L'appelant fixe la langue (setRequestLocale) et
+ * charge globals.css.
  */
 export function SiteDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
