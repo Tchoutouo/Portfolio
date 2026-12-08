@@ -15,7 +15,7 @@ export const HISTORY_MAX = 6;
 /** Longueur d'un tour d'historique : une réponse de l'assistant dépasse la limite d'une question. */
 export const TURN_MAX = 2000;
 
-/** Lien vers la page du site d'où vient la réponse ; l'adresse est un chemin du site (« /fr#contact »). */
+/** Lien vers la page du site d'où vient la réponse ; l'adresse est un chemin du site (« /fr/a-propos#contact »). */
 export type AssistantSource = { label: string; href: string };
 export type AssistantTurn = { role: 'user' | 'assistant'; text: string };
 export type AssistantErrorCode = 'invalid' | 'limit' | 'timeout' | 'unavailable';

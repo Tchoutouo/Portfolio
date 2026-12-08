@@ -6,8 +6,9 @@
  * Assistant.dc.html). Comme dans la maquette, la première entrée dont le motif reconnaît la
  * question donne la réponse.
  *
- * Seul écart : la réponse « contact » cite l'adresse du profil au lieu de contact@yvaltt.com. Cette
- * adresse n'existe pas encore (décision d'Yvan).
+ * Écarts : la réponse « contact » cite l'adresse du profil au lieu de contact@yvaltt.com, qui
+ * n'existe pas encore (décision d'Yvan) ; la source « Contact » mène au formulaire d'À propos,
+ * l'accueil du site n'ayant pas de section #contact (son bloc de contact est #travailler).
  */
 import type { Locale } from '@/i18n/routing';
 import { getProfile } from '@/lib/content/resolve';
@@ -21,7 +22,7 @@ export type SourceKey = 'competences' | 'services' | 'contact' | 'parcours' | 'f
 const SOURCES: Record<SourceKey, { fr: string; en: string; href: SeoHref; section?: string }> = {
   competences: { fr: 'Compétences', en: 'Skills', href: '/', section: 'competences' },
   services: { fr: 'Services', en: 'Services', href: '/', section: 'services' },
-  contact: { fr: 'Contact', en: 'Contact', href: '/', section: 'contact' },
+  contact: { fr: 'Contact', en: 'Contact', href: '/a-propos', section: 'contact' },
   parcours: { fr: 'Parcours', en: 'Career', href: '/a-propos', section: 'parcours' },
   formations: { fr: 'Formations', en: 'Education', href: '/a-propos', section: 'formations' },
   pubs: { fr: 'Publications', en: 'Publications', href: '/recherche' },

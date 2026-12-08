@@ -60,7 +60,8 @@ export function AssistantPanel({ id, open, onClose }: AssistantPanelProps) {
 
   const state: AvatarState = phase ?? (input ? 'listening' : 'idle');
   const status = { idle: t('aiIdle'), listening: t('aiListen'), thinking: t('aiThink'), speaking: t('aiSpeak') }[state];
-  const contact: AssistantSource = { label: common('nav.contact'), href: `${getPathname({ locale, href: '/' })}#contact` };
+  // Le formulaire de contact d'À propos, valable depuis toutes les pages (l'accueil n'a pas de #contact).
+  const contact: AssistantSource = { label: common('nav.contact'), href: `${getPathname({ locale, href: '/a-propos' })}#contact` };
 
   function later(run: () => void, ms: number) {
     const { timers } = live.current;

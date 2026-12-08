@@ -10,8 +10,9 @@ const SUGGESTIONS = [
   ['skills', 'Yvan est ingénieur logiciel et IA', '/fr#competences', 'Yvan is a software and AI engineer', '/en#competences'],
   ['solvilo', 'Solvilo est une plateforme', '/fr/projets/solvilo', 'Solvilo is an AI-assisted', '/en/projects/solvilo'],
   ['publications', 'Un article publié à PFIA 2026', '/fr/recherche', 'One paper published at PFIA 2026', '/en/research'],
-  ['available', 'Oui, Yvan est disponible', '/fr#contact', 'Yes, Yvan is available', '/en#contact'],
-  ['contact', 'Le plus simple est le formulaire', '/fr#contact', 'The easiest way is the contact form', '/en#contact'],
+  // Le formulaire de contact d'À propos : l'accueil n'a pas de section #contact (son bloc est #travailler).
+  ['available', 'Oui, Yvan est disponible', '/fr/a-propos#contact', 'Yes, Yvan is available', '/en/about#contact'],
+  ['contact', 'Le plus simple est le formulaire', '/fr/a-propos#contact', 'The easiest way is the contact form', '/en/about#contact'],
 ] as const;
 
 describe('réponses de démonstration (AI_KB de la maquette)', () => {
@@ -37,7 +38,7 @@ describe('réponses de démonstration (AI_KB de la maquette)', () => {
   it('question hors sujet : la réponse « pas dans le portfolio », avec le contact', () => {
     expect(answerFromKb('Quelle est la capitale du Pérou ?', 'fr')).toEqual({
       text: 'Je n’ai pas cette information dans le portfolio. Le mieux est d’écrire directement à Yvan avec le formulaire de contact.'.replaceAll('’', "'"),
-      sources: [{ label: 'Contact', href: '/fr#contact' }],
+      sources: [{ label: 'Contact', href: '/fr/a-propos#contact' }],
     });
     expect(answerFromKb('What is the capital of Peru?', 'en').text).toBe(
       'I do not have that information in the portfolio. The best option is to write to Yvan directly with the contact form.',

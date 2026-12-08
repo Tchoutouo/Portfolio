@@ -137,7 +137,8 @@ test.describe('widget de l’assistant', () => {
     await dialog.getByRole('button', { name: 'Est-il disponible ?' }).click();
     const bubble = dialog.getByRole('log').locator('[data-who="bot"]').last();
     await expect(bubble).toContainText('Vous avez atteint la limite de questions pour aujourd');
-    await expect(bubble.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/fr#contact');
+    // Le formulaire de contact d'À propos : l'accueil n'a pas de section #contact.
+    await expect(bubble.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/fr/a-propos#contact');
     await expect(dialog.locator('.yv-av')).toHaveAttribute('data-state', 'idle');
   });
 
@@ -148,7 +149,7 @@ test.describe('widget de l’assistant', () => {
     await dialog.getByRole('button', { name: 'Is he available?' }).click();
     const bubble = dialog.getByRole('log').locator('[data-who="bot"]').last();
     await expect(bubble).toContainText('The assistant cannot answer right now');
-    await expect(bubble.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/en#contact');
+    await expect(bubble.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/en/about#contact');
   });
 
   test('fermer pendant la réflexion abandonne la requête, sans réponse à la réouverture', async ({ page }) => {
