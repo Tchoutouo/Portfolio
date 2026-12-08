@@ -26,6 +26,16 @@ export default defineConfig({
         hasTouch: true,
       },
     },
+    // Les deux autres moteurs des visiteurs : Firefox sur grand écran, Safari (WebKit) sur
+    // téléphone (iPhone 13 : écran de 390 × 844, fenêtre de 390 × 664 sous les barres, tactile).
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['iPhone 13'] },
+    },
   ],
   webServer: {
     // Les tests tournent sur le build de production, où les emplacements sont masqués.

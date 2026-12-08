@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { revealed } from './support/motion';
 
 const HERO = "Des systèmes d'IA, livrés comme du logiciel solide.";
 
@@ -81,6 +82,7 @@ test.describe('accueil', () => {
       .nth(1)
       .getByRole('button', { name: /du projet GOO AI/ })
       .first();
+    await revealed(button);
     await button.click();
     const dialog = page.getByRole('dialog', { name: 'GOO AI' });
     await expect(dialog).toBeVisible();

@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
+import { revealed } from './support/motion';
 
 const MAIL = 'yvantchoutouo13@gmail.com';
 const message = 'Bonjour, je cherche quelqu’un pour un agent IA.';
@@ -233,10 +234,15 @@ test.describe('sans JavaScript', () => {
 });
 
 test.describe('coordonnées', () => {
-  test('« Copier » copie l’adresse et l’annonce', async ({ page, context }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  test('« Copier » copie l’adresse et l’annonce', async ({ page, context, browserName }) => {
+    // Relire le presse-papiers demande une permission propre à chaque moteur : Chromium veut la
+    // lecture et l'écriture, WebKit la lecture seule ; Firefox n'en connaît aucune et n'en a pas besoin.
+    const permissions = { chromium: ['clipboard-read', 'clipboard-write'], webkit: ['clipboard-read'], firefox: [] }[browserName];
+    await context.grantPermissions(permissions);
     await page.goto('/fr');
-    await page.getByRole('button', { name: `Copier ${MAIL}` }).click();
+    const copy = page.getByRole('button', { name: `Copier ${MAIL}` });
+    await revealed(copy);
+    await copy.click();
     await expect(page.locator('#travailler').getByRole('status')).toHaveText('Copié dans le presse-papiers.');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(MAIL);
   });

@@ -152,17 +152,19 @@ test.describe('contenu visible quand l’application ne démarre pas', () => {
     await expect(page.locator('#travaux article').first()).toHaveCSS('opacity', '1');
   });
 
+  // Défilement demandé à la page elle-même, comme une ancre : dans WebKit, scrollIntoViewIfNeeded
+  // de Playwright ne défile pas vers un élément d'une section encore non rendue (content-visibility).
   test('les entrées du parcours apparaissent au défilement', async ({ page }) => {
     await page.goto('/fr/a-propos');
     const last = page.locator('#parcours .yv-tlcard').last();
-    await last.scrollIntoViewIfNeeded();
+    await last.evaluate((card) => card.scrollIntoView({ block: 'center' }));
     await expect(last).toHaveCSS('opacity', '1');
   });
 
   test('les compétences de l’accueil apparaissent au défilement', async ({ page }) => {
     await page.goto('/fr');
     const skill = page.locator('#competences .yv-skill').first();
-    await skill.scrollIntoViewIfNeeded();
+    await skill.evaluate((item) => item.scrollIntoView({ block: 'center' }));
     await expect(skill).toHaveCSS('opacity', '1');
   });
 });

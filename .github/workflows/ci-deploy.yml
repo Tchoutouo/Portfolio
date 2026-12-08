@@ -47,8 +47,8 @@ jobs:
           bash deploy/vps/tests/test_deploy_flow.sh
           bash deploy/umami/tests/test_backup.sh
 
-      - name: Chromium pour les tests de bout en bout
-        run: npx playwright install --with-deps chromium
+      - name: Navigateurs pour les tests de bout en bout (Chromium, Firefox, WebKit)
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Tests de bout en bout
         run: npm run test:e2e
 

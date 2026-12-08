@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { collectCspViolations } from './support/csp';
+import { revealed } from './support/motion';
 import { PAGES } from './support/site';
 
 /**
@@ -59,7 +60,9 @@ test.describe('sécurité', () => {
     // Fenêtre « Détails » d'un projet.
     await page.goto('/fr/projets');
     const card = page.locator('.yv-pgrid article').filter({ has: page.getByRole('heading', { name: 'Solvilo' }) }).first();
-    await card.getByRole('button', { name: 'Détails du projet Solvilo' }).first().click();
+    const details = card.getByRole('button', { name: 'Détails du projet Solvilo' }).first();
+    await revealed(details);
+    await details.click();
     await expect(page.getByRole('dialog', { name: 'Solvilo' })).toBeVisible();
     await record('/fr/projets (Détails)');
 

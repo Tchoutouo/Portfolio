@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { revealed } from './support/motion';
 
 const section = (page: Page) => page.locator('#travaux');
 const cards = (page: Page) => section(page).locator('.yv-pgrid article');
@@ -46,6 +47,7 @@ test.describe('page Projets', () => {
     await page.goto('/fr/projets');
     const card = cards(page).filter({ has: page.getByRole('heading', { name: 'Solvilo' }) });
     const open = card.getByRole('button', { name: 'Détails du projet Solvilo' }).first();
+    await revealed(open);
     await open.click();
     const dialog = page.getByRole('dialog', { name: 'Solvilo' });
     await expect(dialog).toBeVisible();

@@ -149,9 +149,11 @@ test.describe('chargement', () => {
         page.locator(`#${id} h2`).first().evaluate((title) => title.checkVisibility({ contentVisibilityAuto: true }));
       // Loin de l'écran au chargement : ni style, ni mise en page, ni rendu (content-visibility: auto).
       for (const id of ids) expect(await rendered(id), `#${id} au chargement`).toBe(false);
-      // À son approche, la section est rendue comme les autres.
+      // À son approche, la section est rendue comme les autres. Défilement demandé à la page, comme
+      // une ancre : dans WebKit, scrollIntoViewIfNeeded de Playwright ne défile pas vers une section
+      // encore non rendue.
       const last = ids[ids.length - 1];
-      await page.locator(`#${last}`).scrollIntoViewIfNeeded();
+      await page.locator(`#${last}`).evaluate((section) => section.scrollIntoView({ block: 'start' }));
       await expect.poll(() => rendered(last), `#${last} à l'écran`).toBe(true);
     });
   }

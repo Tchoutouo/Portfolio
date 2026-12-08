@@ -206,7 +206,9 @@ test.describe('widget sur petit écran', () => {
     expect([box?.width, box?.height]).toEqual([56, 56]);
     await launcher.click();
     await expect(dialog).toBeVisible();
-    expect(await dialog.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
+    // Toute la fenêtre, quelle que soit sa hauteur (Safari d'iPhone : barres comprises, 664 px sur 844).
+    const { width, height } = page.viewportSize()!;
+    expect(await dialog.boundingBox()).toEqual({ x: 0, y: 0, width, height });
     await expect(dialog.getByRole('textbox')).toBeInViewport();
   });
 

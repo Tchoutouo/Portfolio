@@ -53,7 +53,7 @@ async function inspectFocus(page: Page): Promise<Stop | null> {
 
 test.describe('clavier', () => {
   for (const path of WALK_PAGES) {
-    test(`${path} : parcours au clavier, indicateur visible, jamais masqué`, async ({ page }) => {
+    test(`${path} : parcours au clavier, indicateur visible, jamais masqué`, async ({ page, browserName }) => {
       test.setTimeout(90_000);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(path);
@@ -61,9 +61,13 @@ test.describe('clavier', () => {
       await snapshotFocusables(page);
 
       const problems: string[] = [];
+      // Le WebKit de Playwright (WPE, Linux) ne fait pas défiler la page vers l'élément qui prend le
+      // focus au clavier : jamais pour un champ de texte, même sur une page sans le CSS ni le
+      // JavaScript du site, et par intermittence pour un bouton. On n'y vérifie que l'indicateur.
+      const checkHidden = browserName !== 'webkit';
       const check = (stop: Stop, direction: string) => {
         if (!stop.indicator) problems.push(`${direction} sans indicateur : ${stop.label}`);
-        if (!stop.visible) problems.push(`${direction} masqué : ${stop.label}`);
+        if (checkHidden && !stop.visible) problems.push(`${direction} masqué : ${stop.label}`);
       };
 
       let first: string | null = null;

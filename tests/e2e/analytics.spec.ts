@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
+import { revealed } from './support/motion';
 
 /**
  * Mesure d'audience. Les tests tournent sans identifiant de site (playwright.config.ts) : aucun
@@ -75,7 +76,9 @@ test.describe('mesure d’audience', () => {
     await page.goto('/fr/projets');
     const card = page.locator('.yv-pgrid article').filter({ has: page.getByRole('heading', { name: 'Solvilo' }) }).first();
     await expectEvent(card.locator('a[href="/fr/projets/solvilo"]'), 'case_study_open', { slug: 'solvilo', location: 'card' });
-    await card.getByRole('button', { name: 'Détails du projet Solvilo' }).first().click();
+    const details = card.getByRole('button', { name: 'Détails du projet Solvilo' }).first();
+    await revealed(details);
+    await details.click();
     const dialog = page.getByRole('dialog', { name: 'Solvilo' });
     await expectEvent(dialog.locator('a[href="/fr/projets/solvilo"]'), 'case_study_open', { slug: 'solvilo', location: 'dialog' });
 
