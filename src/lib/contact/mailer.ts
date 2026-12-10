@@ -6,7 +6,7 @@ import type { ContactData } from './validate';
 
 export type MailAddress = { name: string; address: string };
 export type MailMessage = {
-  from: string;
+  from: MailAddress;
   to: string | MailAddress;
   replyTo?: MailAddress;
   subject: string;
@@ -71,7 +71,8 @@ export async function sendContactEmails(
     greetingTimeout: 10_000,
     socketTimeout: 20_000,
   });
-  const from = `"Yvan Tchoutouo" <${smtp.from}>`;
+  // Objet adresse : Nodemailer met lui-même le nom entre guillemets si besoin.
+  const from: MailAddress = { name: smtp.from.name, address: smtp.from.address };
   const visitor: MailAddress = { name: data.name.replace(/\s+/g, ' ').trim(), address: data.mail };
   try {
     try {

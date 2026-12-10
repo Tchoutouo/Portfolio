@@ -71,7 +71,9 @@ profil. Pour qu'il envoie les messages :
    SMTP_USER=<adresse Gmail qui envoie>
    SMTP_PASS=<mot de passe d'application>
    # Facultatifs :
-   # SMTP_FROM=<expéditeur, si différent de SMTP_USER : un alias vérifié dans Gmail>
+   # SMTP_FROM="<nom> <<adresse>>" (ou une adresse seule, ou un nom seul ; par défaut :
+   #   « Yvan Tchoutouo » et SMTP_USER). Une autre adresse que SMTP_USER doit être un alias
+   #   vérifié dans Gmail (Envoyer des e-mails en tant que), sinon Gmail met SMTP_USER.
    # CONTACT_TO=<destinataire des messages ; par défaut, l'adresse de contact du profil>
    ```
 3. **Redéployer** le commit en ligne : même image, mais le conteneur est recréé avec la nouvelle

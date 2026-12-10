@@ -107,7 +107,9 @@ describe('excerpt', () => {
 });
 
 describe('sendContactEmails', () => {
-  const smtp = { host: 'smtp.example.com', port: 465, secure: true, user: 'moi@example.com', pass: 'x', from: 'moi@example.com' };
+  // Expéditeur tiré de la configuration (SMTP_FROM), jamais écrit en dur.
+  const sender = { name: 'YVALTT', address: 'contact@example.com' };
+  const smtp = { host: 'smtp.example.com', port: 465, secure: true, user: 'moi@example.com', pass: 'x', from: sender };
   const config = { smtp, to: 'yvan@example.com', ...options };
 
   function fakeTransport(failOn?: 'notification' | 'acknowledgment') {
@@ -132,13 +134,13 @@ describe('sendContactEmails', () => {
       expect.objectContaining({ host: 'smtp.example.com', port: 465, secure: true, auth: { user: 'moi@example.com', pass: 'x' } }),
     );
     expect(fake.sent[0]).toMatchObject({
-      from: '"Yvan Tchoutouo" <moi@example.com>',
+      from: sender,
       to: 'yvan@example.com',
       replyTo: { name: 'Ada Lovelace', address: 'ada@example.com' },
       subject: 'Nouveau message de Ada Lovelace · Une mission de développement logiciel',
     });
     expect(fake.sent[1]).toMatchObject({
-      from: '"Yvan Tchoutouo" <moi@example.com>',
+      from: sender,
       to: { name: 'Ada Lovelace', address: 'ada@example.com' },
       subject: 'Votre message à Yvan Tchoutouo est bien arrivé',
     });

@@ -18,7 +18,7 @@ describe('readContactConfig', () => {
       secure: true,
       user: 'moi@gmail.com',
       pass: 'secret-de-test',
-      from: 'moi@gmail.com',
+      from: { name: 'Yvan Tchoutouo', address: 'moi@gmail.com' },
     });
   });
 
@@ -27,8 +27,19 @@ describe('readContactConfig', () => {
       { ...SMTP, SMTP_PORT: '587', SMTP_FROM: 'contact@yvaltt.com', CONTACT_TO: 'boite@example.com' },
       '',
     );
-    expect(config.smtp).toMatchObject({ port: 587, secure: false, from: 'contact@yvaltt.com' });
+    expect(config.smtp).toMatchObject({ port: 587, secure: false, from: { name: 'Yvan Tchoutouo', address: 'contact@yvaltt.com' } });
     expect(config.to).toBe('boite@example.com');
+  });
+
+  it('SMTP_FROM « Nom <adresse> » : le nom et l’adresse de l’expéditeur', () => {
+    const from = (value: string) => readContactConfig({ ...SMTP, SMTP_FROM: value }, '').smtp?.from;
+    expect(from('YVALTT <yvantchoutouo13@gmail.com>')).toEqual({ name: 'YVALTT', address: 'yvantchoutouo13@gmail.com' });
+    expect(from('"YVALTT" <contact@yvaltt.com>')).toEqual({ name: 'YVALTT', address: 'contact@yvaltt.com' });
+    expect(from('<contact@yvaltt.com>')).toEqual({ name: 'Yvan Tchoutouo', address: 'contact@yvaltt.com' });
+  });
+
+  it('SMTP_FROM sans adresse : un nom seul, envoyé depuis SMTP_USER', () => {
+    expect(readContactConfig({ ...SMTP, SMTP_FROM: 'YVALTT' }, '').smtp?.from).toEqual({ name: 'YVALTT', address: 'moi@gmail.com' });
   });
 
   it('port illisible : 465', () => {

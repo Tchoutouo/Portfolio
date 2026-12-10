@@ -3,7 +3,7 @@ import type { ContactConfig } from '@/lib/contact/config';
 import { createContactHandler, type ContactDeps } from '@/lib/contact/handler';
 import { ContactSendError } from '@/lib/contact/mailer';
 
-const SMTP = { host: 'smtp.example.com', port: 465, secure: true, user: 'u@example.com', pass: 'p', from: 'u@example.com' };
+const SMTP = { host: 'smtp.example.com', port: 465, secure: true, user: 'u@example.com', pass: 'p', from: { name: 'Yvan Tchoutouo', address: 'u@example.com' } };
 const CONFIGURED: ContactConfig = { smtp: SMTP, to: 'yvan@example.com', turnstile: null };
 const WITH_TURNSTILE: ContactConfig = { ...CONFIGURED, turnstile: { siteKey: 'site', secret: 'secret' } };
 const IP = '203.0.113.7';

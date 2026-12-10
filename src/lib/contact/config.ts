@@ -7,7 +7,10 @@ import { profile } from '@content/profile';
  */
 export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
-export type SmtpConfig = { host: string; port: number; secure: boolean; user: string; pass: string; from: string };
+/** Expéditeur des deux e-mails : le nom affiché et l'adresse. */
+export type SmtpSender = { name: string; address: string };
+
+export type SmtpConfig = { host: string; port: number; secure: boolean; user: string; pass: string; from: SmtpSender };
 
 export type ContactConfig = {
   /** null : SMTP non configuré, l'API répond 503 et le formulaire propose d'écrire directement. */
@@ -21,6 +24,18 @@ export type ContactConfig = {
 type Env = Record<string, string | undefined>;
 
 const value = (env: Env, key: string) => env[key]?.trim() || '';
+
+/**
+ * SMTP_FROM : « Nom <adresse> », une adresse seule ou un nom seul. Sans nom, celui du profil ;
+ * sans adresse, SMTP_USER. Avec Gmail, une adresse autre que SMTP_USER doit être un alias
+ * vérifié du compte, sinon Gmail la remplace par SMTP_USER.
+ */
+function readSender(raw: string, user: string): SmtpSender {
+  const named = raw.match(/^(.*?)\s*<\s*([^<>\s]+@[^<>\s]+)\s*>$/);
+  if (named) return { name: named[1].replace(/^"(.*)"$/, '$1').trim() || profile.shortName, address: named[2] };
+  if (raw.includes('@')) return { name: profile.shortName, address: raw };
+  return { name: raw || profile.shortName, address: user };
+}
 
 function readPort(raw: string): number {
   const port = Number.parseInt(raw, 10);
@@ -36,7 +51,7 @@ export function readContactConfig(env: Env = process.env, siteKey: string = TURN
   const site = siteKey.trim();
   return {
     // Port 465 : TLS dès la connexion ; sinon (587) STARTTLS.
-    smtp: host && user && pass ? { host, port, secure: port === 465, user, pass, from: value(env, 'SMTP_FROM') || user } : null,
+    smtp: host && user && pass ? { host, port, secure: port === 465, user, pass, from: readSender(value(env, 'SMTP_FROM'), user) } : null,
     to: value(env, 'CONTACT_TO') || profile.contactEmail,
     turnstile: site && secret ? { siteKey: site, secret } : null,
   };
